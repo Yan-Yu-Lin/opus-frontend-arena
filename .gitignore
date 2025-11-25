@@ -1,0 +1,23 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Archives
+*.zip
+*.tar.gz
+*.rar
+
+# Claude Code
+.claude/
+
+# IDE
+.idea/
+.vscode/
+*.sublime-*
+
+# Misc
+*.log
+.env
+.env.*
