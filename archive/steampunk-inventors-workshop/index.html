@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professor Archibald's Mechanized Curiosities — Victorian Workshop of Wonders</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated gears background -->
+    <div class="gears-background">
+        <div class="gear gear-1"></div>
+        <div class="gear gear-2"></div>
+        <div class="gear gear-3"></div>
+        <div class="gear gear-4"></div>
+        <div class="gear gear-5"></div>
+        <div class="gear gear-6"></div>
+    </div>
+
+    <!-- Steam particles -->
+    <div class="steam-container" id="steamContainer"></div>
+
+    <!-- Main header with ornate design -->
+    <header class="main-header">
+        <div class="header-ornament top"></div>
+        <div class="bulb-container">
+            <div class="edison-bulb" id="bulb1"></div>
+            <div class="edison-bulb" id="bulb2"></div>
+            <div class="edison-bulb" id="bulb3"></div>
+        </div>
+        <h1 class="workshop-title">
+            <span class="title-line">Professor Archibald's</span>
+            <span class="title-line main">Mechanized Curiosities</span>
+            <span class="title-line subtitle">EST. 1887 • LONDON</span>
+        </h1>
+        <div class="header-ornament bottom"></div>
+        <p class="workshop-motto">Where Steam Meets Ingenuity</p>
+    </header>
+
+    <!-- Navigation with brass plate design -->
+    <nav class="brass-nav">
+        <div class="nav-plate">
+            <a href="#inventions" class="nav-rivet">Inventions</a>
+            <a href="#workshop" class="nav-rivet">Workshop</a>
+            <a href="#blueprints" class="nav-rivet">Blueprints</a>
+            <a href="#contact" class="nav-rivet">Telegraph</a>
+        </div>
+    </nav>
+
+    <!-- Hero section with mechanical animation -->
+    <section class="hero-section">
+        <div class="blueprint-overlay"></div>
+        <div class="hero-content">
+            <div class="pressure-gauge">
+                <div class="gauge-needle" id="gaugeNeedle"></div>
+                <div class="gauge-reading">PSI</div>
+            </div>
+            <div class="hero-text">
+                <h2 class="hero-heading">Extraordinary Mechanical Marvels</h2>
+                <p class="hero-description">Handcrafted contraptions and automatons for the discerning gentleman and lady of distinction. Each piece a testament to Victorian innovation and mechanical artistry.</p>
+                <button class="brass-button" id="steamButton">
+                    <span class="button-text">Activate Workshop</span>
+                    <span class="button-glow"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Inventions showcase -->
+    <section id="inventions" class="inventions-section">
+        <div class="section-header">
+            <h2 class="section-title">Gallery of Inventions</h2>
+            <div class="title-underline"></div>
+        </div>
+
+        <div class="inventions-grid">
+            <article class="invention-card">
+                <div class="card-frame">
+                    <div class="card-corner tl"></div>
+                    <div class="card-corner tr"></div>
+                    <div class="card-corner bl"></div>
+                    <div class="card-corner br"></div>
+                    <div class="invention-icon">⚙️</div>
+                    <h3 class="invention-name">Differential Analytical Engine</h3>
+                    <p class="invention-description">A brass-encased computing marvel capable of calculating trajectories and navigational charts with unprecedented precision.</p>
+                    <div class="invention-specs">
+                        <span class="spec">142 precision gears</span>
+                        <span class="spec">Mahogany housing</span>
+                        <span class="spec">Steam-powered</span>
+                    </div>
+                    <button class="toggle-switch" data-state="off">
+                        <span class="toggle-lever"></span>
+                    </button>
+                </div>
+            </article>
+
+            <article class="invention-card">
+                <div class="card-frame">
+                    <div class="card-corner tl"></div>
+                    <div class="card-corner tr"></div>
+                    <div class="card-corner bl"></div>
+                    <div class="card-corner br"></div>
+                    <div class="invention-icon">🔭</div>
+                    <h3 class="invention-name">Aetheric Telescope</h3>
+                    <p class="invention-description">Peer beyond the celestial veil with this magnificent brass telescope, featuring rotating aperture rings and crystal lenses.</p>
+                    <div class="invention-specs">
+                        <span class="spec">Triple lens array</span>
+                        <span class="spec">Copper fittings</span>
+                        <span class="spec">Rotating mount</span>
+                    </div>
+                    <button class="toggle-switch" data-state="off">
+                        <span class="toggle-lever"></span>
+                    </button>
+                </div>
+            </article>
+
+            <article class="invention-card">
+                <div class="card-frame">
+                    <div class="card-corner tl"></div>
+                    <div class="card-corner tr"></div>
+                    <div class="card-corner bl"></div>
+                    <div class="card-corner br"></div>
+                    <div class="invention-icon">⚡</div>
+                    <h3 class="invention-name">Tesla Resonance Coil</h3>
+                    <p class="invention-description">Harness the power of electromagnetic aether with this towering coil apparatus, capable of wireless energy transmission.</p>
+                    <div class="invention-specs">
+                        <span class="spec">High-voltage core</span>
+                        <span class="spec">Brass conductor</span>
+                        <span class="spec">Arc generator</span>
+                    </div>
+                    <button class="toggle-switch" data-state="off">
+                        <span class="toggle-lever"></span>
+                    </button>
+                </div>
+            </article>
+
+            <article class="invention-card">
+                <div class="card-frame">
+                    <div class="card-corner tl"></div>
+                    <div class="card-corner tr"></div>
+                    <div class="card-corner bl"></div>
+                    <div class="card-corner br"></div>
+                    <div class="invention-icon">🎩</div>
+                    <h3 class="invention-name">Clockwork Automaton Butler</h3>
+                    <p class="invention-description">A sophisticated mechanical servant featuring articulated limbs, phonograph voice box, and impeccable manners subroutines.</p>
+                    <div class="invention-specs">
+                        <span class="spec">Self-winding mechanism</span>
+                        <span class="spec">Voice synthesis</span>
+                        <span class="spec">Brass skeleton</span>
+                    </div>
+                    <button class="toggle-switch" data-state="off">
+                        <span class="toggle-lever"></span>
+                    </button>
+                </div>
+            </article>
+
+            <article class="invention-card">
+                <div class="card-frame">
+                    <div class="card-corner tl"></div>
+                    <div class="card-corner tr"></div>
+                    <div class="card-corner bl"></div>
+                    <div class="card-corner br"></div>
+                    <div class="invention-icon">⏰</div>
+                    <h3 class="invention-name">Perpetual Motion Chronometer</h3>
+                    <p class="invention-description">An ornate timepiece that defies conventional physics, powered by carefully balanced gravitational pendulums and magnetic fields.</p>
+                    <div class="invention-specs">
+                        <span class="spec">Gold-plated gears</span>
+                        <span class="spec">Jeweled bearings</span>
+                        <span class="spec">Perpetual design</span>
+                    </div>
+                    <button class="toggle-switch" data-state="off">
+                        <span class="toggle-lever"></span>
+                    </button>
+                </div>
+            </article>
+
+            <article class="invention-card">
+                <div class="card-frame">
+                    <div class="card-corner tl"></div>
+                    <div class="card-corner tr"></div>
+                    <div class="card-corner bl"></div>
+                    <div class="card-corner br"></div>
+                    <div class="invention-icon">🚂</div>
+                    <h3 class="invention-name">Miniature Locomotive Engine</h3>
+                    <p class="invention-description">A perfectly scaled steam engine complete with working pistons, pressure valves, and authentic whistle mechanisms.</p>
+                    <div class="invention-specs">
+                        <span class="spec">Working steam system</span>
+                        <span class="spec">Copper boiler</span>
+                        <span class="spec">Hand-riveted</span>
+                    </div>
+                    <button class="toggle-switch" data-state="off">
+                        <span class="toggle-lever"></span>
+                    </button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Workshop tools section -->
+    <section id="workshop" class="workshop-section">
+        <div class="section-header">
+            <h2 class="section-title">The Workshop Arsenal</h2>
+            <div class="title-underline"></div>
+        </div>
+
+        <div class="tools-display">
+            <div class="tool-bench">
+                <div class="tool-item" data-tool="lathe">
+                    <div class="tool-icon rotating">🔧</div>
+                    <h4>Precision Lathe</h4>
+                    <p>Cast-iron masterpiece for turning brass and copper components</p>
+                </div>
+                <div class="tool-item" data-tool="forge">
+                    <div class="tool-icon pulsing">🔥</div>
+                    <h4>Coal-Fired Forge</h4>
+                    <p>For tempering metal and shaping intricate mechanical parts</p>
+                </div>
+                <div class="tool-item" data-tool="vice">
+                    <div class="tool-icon">🗜️</div>
+                    <h4>Engineer's Vice</h4>
+                    <p>Heavy brass vice with micro-adjustment screws</p>
+                </div>
+                <div class="tool-item" data-tool="calipers">
+                    <div class="tool-icon">📏</div>
+                    <h4>Vernier Calipers</h4>
+                    <p>Measuring instruments accurate to one-thousandth of an inch</p>
+                </div>
+                <div class="tool-item" data-tool="drill">
+                    <div class="tool-icon rotating">⚙️</div>
+                    <h4>Drill Press</h4>
+                    <p>Belt-driven drilling apparatus for precision bore work</p>
+                </div>
+                <div class="tool-item" data-tool="anvil">
+                    <div class="tool-icon">⚒️</div>
+                    <h4>Sheffield Anvil</h4>
+                    <p>150-pound forged steel anvil, heirloom quality</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="workshop-stats">
+            <div class="stat-meter">
+                <div class="meter-dial" data-value="87"></div>
+                <span class="meter-label">Workshop Efficiency</span>
+            </div>
+            <div class="stat-meter">
+                <div class="meter-dial" data-value="94"></div>
+                <span class="meter-label">Steam Pressure</span>
+            </div>
+            <div class="stat-meter">
+                <div class="meter-dial" data-value="76"></div>
+                <span class="meter-label">Gear Integrity</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blueprints section -->
+    <section id="blueprints" class="blueprints-section">
+        <div class="section-header">
+            <h2 class="section-title">Technical Schematics</h2>
+            <div class="title-underline"></div>
+        </div>
+
+        <div class="blueprints-grid">
+            <div class="blueprint-card">
+                <div class="blueprint-content">
+                    <div class="blueprint-header">
+                        <span class="blueprint-number">SCHEMATIC No. 001</span>
+                        <span class="blueprint-date">12 March 1887</span>
+                    </div>
+                    <h4 class="blueprint-title">Differential Gear Assembly</h4>
+                    <div class="blueprint-diagram">
+                        <svg viewBox="0 0 200 200" class="technical-drawing">
+                            <circle cx="100" cy="100" r="60" stroke="#2a1810" stroke-width="1.5" fill="none"/>
+                            <circle cx="100" cy="100" r="45" stroke="#2a1810" stroke-width="1" fill="none"/>
+                            <circle cx="100" cy="100" r="30" stroke="#2a1810" stroke-width="1" fill="none"/>
+                            <line x1="100" y1="40" x2="100" y2="160" stroke="#2a1810" stroke-width="1"/>
+                            <line x1="40" y1="100" x2="160" y2="100" stroke="#2a1810" stroke-width="1"/>
+                            <line x1="65" y1="65" x2="135" y2="135" stroke="#2a1810" stroke-width="1"/>
+                            <line x1="135" y1="65" x2="65" y2="135" stroke="#2a1810" stroke-width="1"/>
+                            <circle cx="100" cy="100" r="8" fill="#2a1810"/>
+                            <text x="100" y="190" text-anchor="middle" font-size="8" fill="#2a1810">GEAR RATIO 3:1</text>
+                        </svg>
+                    </div>
+                    <div class="blueprint-notes">
+                        <p>Interlocking cogwheel system for power transmission</p>
+                        <p>Material: Brass & Steel Alloy</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="blueprint-card">
+                <div class="blueprint-content">
+                    <div class="blueprint-header">
+                        <span class="blueprint-number">SCHEMATIC No. 002</span>
+                        <span class="blueprint-date">28 April 1887</span>
+                    </div>
+                    <h4 class="blueprint-title">Steam Piston Mechanism</h4>
+                    <div class="blueprint-diagram">
+                        <svg viewBox="0 0 200 200" class="technical-drawing">
+                            <rect x="60" y="80" width="80" height="40" stroke="#2a1810" stroke-width="1.5" fill="none"/>
+                            <rect x="80" y="85" width="40" height="30" fill="#d4a574" opacity="0.3"/>
+                            <line x1="100" y1="120" x2="100" y2="160" stroke="#2a1810" stroke-width="2"/>
+                            <circle cx="100" cy="165" r="8" fill="#2a1810"/>
+                            <line x1="100" y1="165" x2="140" y2="140" stroke="#2a1810" stroke-width="2"/>
+                            <circle cx="140" cy="140" r="5" fill="#2a1810"/>
+                            <line x1="40" y1="100" x2="60" y2="100" stroke="#2a1810" stroke-width="1.5"/>
+                            <text x="30" y="105" font-size="8" fill="#2a1810">STEAM</text>
+                            <text x="100" y="190" text-anchor="middle" font-size="8" fill="#2a1810">DOUBLE-ACTING PISTON</text>
+                        </svg>
+                    </div>
+                    <div class="blueprint-notes">
+                        <p>High-pressure cylinder design for maximum efficiency</p>
+                        <p>Operating Pressure: 120 PSI</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="blueprint-card">
+                <div class="blueprint-content">
+                    <div class="blueprint-header">
+                        <span class="blueprint-number">SCHEMATIC No. 003</span>
+                        <span class="blueprint-date">15 June 1887</span>
+                    </div>
+                    <h4 class="blueprint-title">Clockwork Escapement</h4>
+                    <div class="blueprint-diagram">
+                        <svg viewBox="0 0 200 200" class="technical-drawing">
+                            <circle cx="100" cy="100" r="50" stroke="#2a1810" stroke-width="1" fill="none"/>
+                            <path d="M 100 50 L 110 60 L 100 70 L 90 60 Z" fill="#2a1810"/>
+                            <path d="M 150 100 L 140 110 L 130 100 L 140 90 Z" fill="#2a1810"/>
+                            <path d="M 100 150 L 110 140 L 100 130 L 90 140 Z" fill="#2a1810"/>
+                            <path d="M 50 100 L 60 110 L 70 100 L 60 90 Z" fill="#2a1810"/>
+                            <line x1="100" y1="100" x2="100" y2="60" stroke="#2a1810" stroke-width="2"/>
+                            <line x1="100" y1="100" x2="130" y2="120" stroke="#2a1810" stroke-width="1.5"/>
+                            <circle cx="100" cy="100" r="5" fill="#2a1810"/>
+                            <text x="100" y="190" text-anchor="middle" font-size="8" fill="#2a1810">ANCHOR ESCAPEMENT</text>
+                        </svg>
+                    </div>
+                    <div class="blueprint-notes">
+                        <p>Precision timing mechanism with jeweled bearings</p>
+                        <p>Accuracy: ±2 seconds per day</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="blueprint-card">
+                <div class="blueprint-content">
+                    <div class="blueprint-header">
+                        <span class="blueprint-number">SCHEMATIC No. 004</span>
+                        <span class="blueprint-date">03 August 1887</span>
+                    </div>
+                    <h4 class="blueprint-title">Pressure Relief Valve</h4>
+                    <div class="blueprint-diagram">
+                        <svg viewBox="0 0 200 200" class="technical-drawing">
+                            <rect x="70" y="120" width="60" height="40" stroke="#2a1810" stroke-width="1.5" fill="none"/>
+                            <circle cx="100" cy="90" r="20" stroke="#2a1810" stroke-width="1.5" fill="none"/>
+                            <line x1="100" y1="110" x2="100" y2="120" stroke="#2a1810" stroke-width="2"/>
+                            <path d="M 85 70 L 100 50 L 115 70" stroke="#2a1810" stroke-width="1.5" fill="none"/>
+                            <line x1="100" y1="50" x2="100" y2="30" stroke="#2a1810" stroke-width="1"/>
+                            <text x="105" y="35" font-size="8" fill="#2a1810">RELEASE</text>
+                            <line x1="50" y1="140" x2="70" y2="140" stroke="#2a1810" stroke-width="1.5"/>
+                            <text x="30" y="145" font-size="8" fill="#2a1810">INLET</text>
+                            <text x="100" y="190" text-anchor="middle" font-size="8" fill="#2a1810">SAFETY VALVE ASSEMBLY</text>
+                        </svg>
+                    </div>
+                    <div class="blueprint-notes">
+                        <p>Spring-loaded safety mechanism for over-pressure protection</p>
+                        <p>Release Threshold: 150 PSI</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact section -->
+    <section id="contact" class="contact-section">
+        <div class="section-header">
+            <h2 class="section-title">Telegraph Communication</h2>
+            <div class="title-underline"></div>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="info-plate">
+                    <h3>Workshop Location</h3>
+                    <p>42 Cogsworth Lane</p>
+                    <p>Mechanical Quarter, London</p>
+                    <p>England, SW1A 1AA</p>
+                </div>
+
+                <div class="info-plate">
+                    <h3>Operating Hours</h3>
+                    <p>Monday - Friday: 9:00 - 18:00</p>
+                    <p>Saturday: 10:00 - 16:00</p>
+                    <p>Sunday: Closed for maintenance</p>
+                </div>
+
+                <div class="info-plate">
+                    <h3>Telegraph & Post</h3>
+                    <p>Telegraph: ARCHIBALD-LONDON</p>
+                    <p>Telephone: MAYfair 1887</p>
+                    <p>Post: professor@mechanized.co.uk</p>
+                </div>
+            </div>
+
+            <div class="telegraph-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telegraph">Telegraph Address</label>
+                        <input type="email" id="telegraph" name="telegraph" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject of Inquiry</label>
+                        <select id="subject" name="subject">
+                            <option value="commission">Commission Request</option>
+                            <option value="repair">Repair Service</option>
+                            <option value="consultation">Technical Consultation</option>
+                            <option value="other">General Inquiry</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="6" required></textarea>
+                    </div>
+                    <button type="submit" class="brass-button submit-btn">
+                        <span class="button-text">Send Telegraph</span>
+                        <span class="button-glow"></span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-ornament"></div>
+        <p class="footer-text">
+            <span class="footer-line">Professor Archibald's Mechanized Curiosities</span>
+            <span class="footer-line">Purveyors of Fine Mechanical Apparatus Since 1887</span>
+            <span class="footer-line">All Inventions Handcrafted in London, England</span>
+        </p>
+        <div class="footer-seal">
+            <div class="seal-outer">
+                <div class="seal-inner">
+                    <span class="seal-text">EST<br>1887</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIDE MECHANICA - North Sea Tidal Research Lab</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Alert Banner -->
+    <div class="alert-banner">
+        <div class="alert-content">
+            <span class="alert-pulse"></span>
+            <span class="alert-text">ANOMALY DETECTED: SECTOR 7-NORTH</span>
+            <span class="alert-code">ERR_TIDAL_VARIANCE_02:47:13</span>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="masthead">
+        <div class="masthead-grid">
+            <div class="station-id">
+                <div class="station-label">RESEARCH STATION</div>
+                <h1 class="station-name">TIDE MECHANICA</h1>
+                <div class="station-coords">56°28'N 3°11'E • NORTH SEA SECTOR</div>
+            </div>
+            <div class="status-board">
+                <div class="status-item">
+                    <div class="status-label">TIDAL PHASE</div>
+                    <div class="status-value" id="tidalPhase">FLOOD</div>
+                </div>
+                <div class="status-item">
+                    <div class="status-label">SWELL HEIGHT</div>
+                    <div class="status-value" id="swellHeight">3.7M</div>
+                </div>
+                <div class="status-item">
+                    <div class="status-label">STATION TIME</div>
+                    <div class="status-value" id="stationTime">--:--:--</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Radar Sweep Background -->
+    <div class="radar-container">
+        <svg class="radar-sweep" viewBox="0 0 400 400">
+            <defs>
+                <linearGradient id="sweepGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#d0ff00;stop-opacity:0" />
+                    <stop offset="50%" style="stop-color:#d0ff00;stop-opacity:0.3" />
+                    <stop offset="100%" style="stop-color:#d0ff00;stop-opacity:0" />
+                </linearGradient>
+            </defs>
+            <circle cx="200" cy="200" r="180" fill="none" stroke="rgba(208, 255, 0, 0.1)" stroke-width="1"/>
+            <circle cx="200" cy="200" r="120" fill="none" stroke="rgba(208, 255, 0, 0.1)" stroke-width="1"/>
+            <circle cx="200" cy="200" r="60" fill="none" stroke="rgba(208, 255, 0, 0.1)" stroke-width="1"/>
+            <line x1="200" y1="200" x2="200" y2="20" stroke="url(#sweepGradient)" stroke-width="2" class="sweep-line"/>
+        </svg>
+    </div>
+
+    <!-- Dashboard Grid -->
+    <main class="dashboard">
+        <!-- Tide Map -->
+        <section class="module tide-map" data-anim-delay="0">
+            <div class="module-header">
+                <h2 class="module-title">TIDAL CARTOGRAPHY</h2>
+                <div class="module-controls">
+                    <button class="toggle-btn active" data-view="live">LIVE</button>
+                    <button class="toggle-btn" data-view="forecast">FORECAST</button>
+                </div>
+            </div>
+            <div class="tide-map-canvas">
+                <svg class="tide-svg" viewBox="0 0 600 400">
+                    <defs>
+                        <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(208, 255, 0, 0.15)" stroke-width="0.5"/>
+                        </pattern>
+                    </defs>
+                    <rect width="600" height="400" fill="url(#grid)"/>
+                    <!-- Coastline -->
+                    <path class="coastline" d="M 50 100 Q 150 80, 250 120 T 550 100" stroke="#0d9488" stroke-width="3" fill="none"/>
+                    <!-- Tidal zones -->
+                    <circle class="tidal-marker active" cx="180" cy="200" r="8"/>
+                    <circle class="tidal-marker" cx="320" cy="180" r="8"/>
+                    <circle class="tidal-marker warning" cx="420" cy="240" r="8"/>
+                    <circle class="tidal-marker" cx="240" cy="280" r="8"/>
+                    <!-- Wave patterns -->
+                    <path class="wave-pattern" d="M 100 250 Q 120 240, 140 250 T 180 250" stroke="rgba(208, 255, 0, 0.4)" stroke-width="2" fill="none"/>
+                    <path class="wave-pattern" d="M 300 200 Q 320 190, 340 200 T 380 200" stroke="rgba(208, 255, 0, 0.4)" stroke-width="2" fill="none"/>
+                </svg>
+                <div class="map-overlay">
+                    <div class="coord-display">LAT: 56.47°N</div>
+                    <div class="coord-display">LON: 3.18°E</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Swell Feed -->
+        <section class="module swell-feed" data-anim-delay="1">
+            <div class="module-header">
+                <h2 class="module-title">SWELL ANALYSIS</h2>
+                <div class="feed-indicator"></div>
+            </div>
+            <div class="swell-readings">
+                <div class="swell-item">
+                    <div class="swell-time">02:47:13</div>
+                    <div class="swell-data">
+                        <span class="swell-height">3.7M</span>
+                        <span class="swell-period">8.2s</span>
+                        <span class="swell-direction">NNE</span>
+                    </div>
+                </div>
+                <div class="swell-item">
+                    <div class="swell-time">02:42:13</div>
+                    <div class="swell-data">
+                        <span class="swell-height">3.5M</span>
+                        <span class="swell-period">8.1s</span>
+                        <span class="swell-direction">NNE</span>
+                    </div>
+                </div>
+                <div class="swell-item">
+                    <div class="swell-time">02:37:13</div>
+                    <div class="swell-data">
+                        <span class="swell-height">3.4M</span>
+                        <span class="swell-period">8.0s</span>
+                        <span class="swell-direction">NE</span>
+                    </div>
+                </div>
+                <div class="swell-item">
+                    <div class="swell-time">02:32:13</div>
+                    <div class="swell-data">
+                        <span class="swell-height">3.2M</span>
+                        <span class="swell-period">7.9s</span>
+                        <span class="swell-direction">NE</span>
+                    </div>
+                </div>
+                <div class="swell-item">
+                    <div class="swell-time">02:27:13</div>
+                    <div class="swell-data">
+                        <span class="swell-height">3.1M</span>
+                        <span class="swell-period">7.8s</span>
+                        <span class="swell-direction">NE</span>
+                    </div>
+                </div>
+            </div>
+            <div class="wave-graph">
+                <canvas id="waveCanvas" width="400" height="100"></canvas>
+            </div>
+        </section>
+
+        <!-- Control Panel -->
+        <section class="module control-panel" data-anim-delay="2">
+            <div class="module-header">
+                <h2 class="module-title">SYSTEM CONTROLS</h2>
+            </div>
+            <div class="controls-grid">
+                <div class="control-dial">
+                    <div class="dial-outer">
+                        <div class="dial-inner" data-dial="sensitivity">
+                            <div class="dial-marker"></div>
+                        </div>
+                    </div>
+                    <div class="dial-label">SENSITIVITY</div>
+                    <div class="dial-value">67%</div>
+                </div>
+                <div class="control-dial">
+                    <div class="dial-outer">
+                        <div class="dial-inner" data-dial="threshold">
+                            <div class="dial-marker"></div>
+                        </div>
+                    </div>
+                    <div class="dial-label">THRESHOLD</div>
+                    <div class="dial-value">82%</div>
+                </div>
+                <div class="control-switches">
+                    <div class="switch-row">
+                        <span class="switch-label">SONAR</span>
+                        <button class="switch-toggle active">
+                            <span class="switch-slider"></span>
+                        </button>
+                    </div>
+                    <div class="switch-row">
+                        <span class="switch-label">BUOYS</span>
+                        <button class="switch-toggle active">
+                            <span class="switch-slider"></span>
+                        </button>
+                    </div>
+                    <div class="switch-row">
+                        <span class="switch-label">ALERTS</span>
+                        <button class="switch-toggle active">
+                            <span class="switch-slider"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Crew Log -->
+        <section class="module crew-log" data-anim-delay="3">
+            <div class="module-header">
+                <h2 class="module-title">STATION LOG</h2>
+                <div class="log-filter">
+                    <button class="filter-btn active">ALL</button>
+                    <button class="filter-btn">ALERTS</button>
+                </div>
+            </div>
+            <div class="log-entries">
+                <div class="log-entry alert">
+                    <span class="log-timestamp">02:47:13</span>
+                    <span class="log-author">SYS</span>
+                    <span class="log-message">Anomaly detected in Sector 7-North - variance exceeds threshold</span>
+                </div>
+                <div class="log-entry">
+                    <span class="log-timestamp">02:45:02</span>
+                    <span class="log-author">J.HANSEN</span>
+                    <span class="log-message">Buoy array 3 reporting nominal conditions</span>
+                </div>
+                <div class="log-entry">
+                    <span class="log-timestamp">02:38:44</span>
+                    <span class="log-author">M.KOWOLSKI</span>
+                    <span class="log-message">Tidal phase shift to flood confirmed</span>
+                </div>
+                <div class="log-entry">
+                    <span class="log-timestamp">02:31:17</span>
+                    <span class="log-author">SYS</span>
+                    <span class="log-message">Sonar sweep cycle 247 completed</span>
+                </div>
+                <div class="log-entry">
+                    <span class="log-timestamp">02:22:08</span>
+                    <span class="log-author">T.MORRISON</span>
+                    <span class="log-message">Weather system approaching from northwest</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Anomalies Tape -->
+        <section class="module anomalies-tape" data-anim-delay="4">
+            <div class="module-header">
+                <h2 class="module-title">ANOMALY TRACKER</h2>
+                <div class="anomaly-count">
+                    <span class="count-number">3</span>
+                    <span class="count-label">ACTIVE</span>
+                </div>
+            </div>
+            <div class="anomaly-list">
+                <div class="anomaly-item critical">
+                    <div class="anomaly-indicator"></div>
+                    <div class="anomaly-details">
+                        <div class="anomaly-id">ANM-047-ALPHA</div>
+                        <div class="anomaly-desc">Tidal variance +2.3σ • Sector 7-North</div>
+                        <div class="anomaly-meta">Detected 02:47:13 • Severity: CRITICAL</div>
+                    </div>
+                    <button class="anomaly-action">INVESTIGATE</button>
+                </div>
+                <div class="anomaly-item warning">
+                    <div class="anomaly-indicator"></div>
+                    <div class="anomaly-details">
+                        <div class="anomaly-id">ANM-046-BETA</div>
+                        <div class="anomaly-desc">Unusual current patterns • Sector 4-East</div>
+                        <div class="anomaly-meta">Detected 01:23:47 • Severity: WARNING</div>
+                    </div>
+                    <button class="anomaly-action">INVESTIGATE</button>
+                </div>
+                <div class="anomaly-item info">
+                    <div class="anomaly-indicator"></div>
+                    <div class="anomaly-details">
+                        <div class="anomaly-id">ANM-045-GAMMA</div>
+                        <div class="anomaly-desc">Temperature delta -1.2°C • Sector 2-West</div>
+                        <div class="anomaly-meta">Detected 00:14:52 • Severity: INFO</div>
+                    </div>
+                    <button class="anomaly-action">INVESTIGATE</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Stream -->
+        <section class="module data-stream" data-anim-delay="5">
+            <div class="module-header">
+                <h2 class="module-title">TELEMETRY STREAM</h2>
+            </div>
+            <div class="stream-display">
+                <div class="stream-line" id="streamLine"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Info -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <span class="footer-label">STATION ID:</span>
+                <span class="footer-value">TM-NSR-001</span>
+            </div>
+            <div class="footer-section">
+                <span class="footer-label">OPERATIONAL STATUS:</span>
+                <span class="footer-value status-active">ACTIVE</span>
+            </div>
+            <div class="footer-section">
+                <span class="footer-label">NETWORK:</span>
+                <span class="footer-value">NORTH SEA RESEARCH COLLECTIVE</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

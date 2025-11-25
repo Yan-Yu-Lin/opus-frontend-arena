@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | MAISON</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Header -->
+        <header class="header">
+            <a href="#" class="logo">MAISON</a>
+            <nav class="nav">
+                <a href="#">Shop</a>
+                <a href="#">Collections</a>
+                <a href="#">About</a>
+            </nav>
+            <div class="header-actions">
+                <button class="icon-btn" aria-label="Search">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                    </svg>
+                </button>
+                <button class="icon-btn cart-icon" aria-label="Cart">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M6 6h15l-1.5 9h-12z"/>
+                        <circle cx="9" cy="20" r="1"/>
+                        <circle cx="18" cy="20" r="1"/>
+                        <path d="M6 6L5 3H2"/>
+                    </svg>
+                    <span class="cart-count">3</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Progress Indicator -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="steps">
+                    <div class="step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <span class="step-label">Cart</span>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <span class="step-label">Shipping</span>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <span class="step-label">Payment</span>
+                    </div>
+                    <div class="step" data-step="4">
+                        <div class="step-number">4</div>
+                        <span class="step-label">Review</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checkout-layout">
+                <!-- Left Column - Steps -->
+                <div class="checkout-main">
+                    <!-- Step 1: Cart -->
+                    <section class="checkout-step active" id="step1">
+                        <div class="step-header">
+                            <h1>Your Cart</h1>
+                            <p class="step-subtitle">Review your selections before proceeding</p>
+                        </div>
+
+                        <div class="cart-items" id="cartItems">
+                            <!-- Cart items will be rendered by JS -->
+                        </div>
+
+                        <div class="promo-section">
+                            <div class="promo-input-group">
+                                <input type="text" id="promoCode" placeholder="Enter promo code" class="promo-input">
+                                <button class="promo-btn" id="applyPromo">Apply</button>
+                            </div>
+                            <div class="promo-message" id="promoMessage"></div>
+                        </div>
+
+                        <div class="step-actions">
+                            <a href="#" class="btn-link">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                                </svg>
+                                Continue Shopping
+                            </a>
+                            <button class="btn-primary" data-next="2">Proceed to Shipping</button>
+                        </div>
+                    </section>
+
+                    <!-- Step 2: Shipping -->
+                    <section class="checkout-step" id="step2">
+                        <div class="step-header">
+                            <h1>Shipping Details</h1>
+                            <p class="step-subtitle">Where should we send your order?</p>
+                        </div>
+
+                        <form class="shipping-form" id="shippingForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name</label>
+                                    <input type="text" id="firstName" name="firstName" required>
+                                    <span class="error-message">Please enter your first name</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name</label>
+                                    <input type="text" id="lastName" name="lastName" required>
+                                    <span class="error-message">Please enter your last name</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" required>
+                                <span class="error-message">Please enter a valid email address</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" required>
+                                <span class="error-message">Please enter your phone number</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="address">Street Address</label>
+                                <input type="text" id="address" name="address" required>
+                                <span class="error-message">Please enter your street address</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="address2">Apartment, suite, etc. (optional)</label>
+                                <input type="text" id="address2" name="address2">
+                            </div>
+
+                            <div class="form-row form-row-3">
+                                <div class="form-group">
+                                    <label for="city">City</label>
+                                    <input type="text" id="city" name="city" required>
+                                    <span class="error-message">Please enter your city</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="state">State</label>
+                                    <select id="state" name="state" required>
+                                        <option value="">Select</option>
+                                        <option value="CA">California</option>
+                                        <option value="NY">New York</option>
+                                        <option value="TX">Texas</option>
+                                        <option value="FL">Florida</option>
+                                        <option value="WA">Washington</option>
+                                    </select>
+                                    <span class="error-message">Please select a state</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="zip">ZIP Code</label>
+                                    <input type="text" id="zip" name="zip" required pattern="[0-9]{5}">
+                                    <span class="error-message">Enter a valid ZIP</span>
+                                </div>
+                            </div>
+
+                            <div class="shipping-options">
+                                <h3>Shipping Method</h3>
+                                <div class="shipping-option selected" data-shipping="standard">
+                                    <div class="option-radio">
+                                        <div class="radio-dot"></div>
+                                    </div>
+                                    <div class="option-details">
+                                        <span class="option-name">Standard Shipping</span>
+                                        <span class="option-time">5-7 business days</span>
+                                    </div>
+                                    <span class="option-price">Free</span>
+                                </div>
+                                <div class="shipping-option" data-shipping="express">
+                                    <div class="option-radio">
+                                        <div class="radio-dot"></div>
+                                    </div>
+                                    <div class="option-details">
+                                        <span class="option-name">Express Shipping</span>
+                                        <span class="option-time">2-3 business days</span>
+                                    </div>
+                                    <span class="option-price">$15.00</span>
+                                </div>
+                                <div class="shipping-option" data-shipping="overnight">
+                                    <div class="option-radio">
+                                        <div class="radio-dot"></div>
+                                    </div>
+                                    <div class="option-details">
+                                        <span class="option-name">Overnight Shipping</span>
+                                        <span class="option-time">Next business day</span>
+                                    </div>
+                                    <span class="option-price">$25.00</span>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div class="step-actions">
+                            <button class="btn-secondary" data-prev="1">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                                </svg>
+                                Back to Cart
+                            </button>
+                            <button class="btn-primary" data-next="3">Continue to Payment</button>
+                        </div>
+                    </section>
+
+                    <!-- Step 3: Payment -->
+                    <section class="checkout-step" id="step3">
+                        <div class="step-header">
+                            <h1>Payment Method</h1>
+                            <p class="step-subtitle">All transactions are secure and encrypted</p>
+                        </div>
+
+                        <div class="payment-methods">
+                            <div class="payment-option selected" data-payment="card">
+                                <div class="option-radio">
+                                    <div class="radio-dot"></div>
+                                </div>
+                                <div class="payment-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <rect x="2" y="5" width="20" height="14" rx="2"/>
+                                        <path d="M2 10h20"/>
+                                    </svg>
+                                </div>
+                                <span class="option-name">Credit / Debit Card</span>
+                                <div class="card-brands">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/200px-Mastercard-logo.svg.png" alt="Mastercard" class="card-brand">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Visa_Inc._logo.svg/200px-Visa_Inc._logo.svg.png" alt="Visa" class="card-brand">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/American_Express_logo_%282018%29.svg/200px-American_Express_logo_%282018%29.svg.png" alt="Amex" class="card-brand">
+                                </div>
+                            </div>
+
+                            <div class="card-form" id="cardForm">
+                                <div class="form-group">
+                                    <label for="cardNumber">Card Number</label>
+                                    <div class="card-input-wrapper">
+                                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                                        <svg class="card-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                            <rect x="2" y="5" width="20" height="14" rx="2"/>
+                                            <path d="M2 10h20"/>
+                                        </svg>
+                                    </div>
+                                    <span class="error-message">Please enter a valid card number</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="cardName">Name on Card</label>
+                                    <input type="text" id="cardName" placeholder="John Doe" required>
+                                    <span class="error-message">Please enter the name on card</span>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="expiry">Expiry Date</label>
+                                        <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" required>
+                                        <span class="error-message">Enter a valid date</span>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="cvv">CVV</label>
+                                        <div class="cvv-wrapper">
+                                            <input type="text" id="cvv" placeholder="123" maxlength="4" required>
+                                            <div class="cvv-tooltip">
+                                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                                    <circle cx="12" cy="12" r="10"/>
+                                                    <path d="M12 16v-4M12 8h.01"/>
+                                                </svg>
+                                                <div class="tooltip-content">3 or 4 digit security code on the back of your card</div>
+                                            </div>
+                                        </div>
+                                        <span class="error-message">Enter CVV</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="payment-option" data-payment="paypal">
+                                <div class="option-radio">
+                                    <div class="radio-dot"></div>
+                                </div>
+                                <div class="payment-icon paypal">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M7.076 21.337H2.47a.641.641 0 0 1-.633-.74L4.944 2.494a.78.78 0 0 1 .77-.656h6.598c2.185 0 3.938.568 5.21 1.69 1.31 1.154 1.903 2.811 1.764 4.926-.143 2.163-.972 3.937-2.468 5.276-1.47 1.315-3.424 1.982-5.815 1.982H8.465a.78.78 0 0 0-.77.656l-.619 4.969z"/>
+                                    </svg>
+                                </div>
+                                <span class="option-name">PayPal</span>
+                            </div>
+
+                            <div class="payment-option" data-payment="apple">
+                                <div class="option-radio">
+                                    <div class="radio-dot"></div>
+                                </div>
+                                <div class="payment-icon apple">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+                                    </svg>
+                                </div>
+                                <span class="option-name">Apple Pay</span>
+                            </div>
+                        </div>
+
+                        <div class="security-badges">
+                            <div class="badge">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                    <path d="m9 12 2 2 4-4"/>
+                                </svg>
+                                <span>Secure Checkout</span>
+                            </div>
+                            <div class="badge">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                </svg>
+                                <span>256-bit SSL</span>
+                            </div>
+                        </div>
+
+                        <div class="step-actions">
+                            <button class="btn-secondary" data-prev="2">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                                </svg>
+                                Back to Shipping
+                            </button>
+                            <button class="btn-primary" data-next="4">Review Order</button>
+                        </div>
+                    </section>
+
+                    <!-- Step 4: Review -->
+                    <section class="checkout-step" id="step4">
+                        <div class="step-header">
+                            <h1>Review Your Order</h1>
+                            <p class="step-subtitle">Please confirm all details before placing your order</p>
+                        </div>
+
+                        <div class="review-sections">
+                            <div class="review-section">
+                                <div class="review-header">
+                                    <h3>Shipping Address</h3>
+                                    <button class="edit-btn" data-edit="2">Edit</button>
+                                </div>
+                                <div class="review-content" id="reviewShipping">
+                                    <!-- Filled by JS -->
+                                </div>
+                            </div>
+
+                            <div class="review-section">
+                                <div class="review-header">
+                                    <h3>Payment Method</h3>
+                                    <button class="edit-btn" data-edit="3">Edit</button>
+                                </div>
+                                <div class="review-content" id="reviewPayment">
+                                    <!-- Filled by JS -->
+                                </div>
+                            </div>
+
+                            <div class="review-section">
+                                <div class="review-header">
+                                    <h3>Order Items</h3>
+                                    <button class="edit-btn" data-edit="1">Edit</button>
+                                </div>
+                                <div class="review-items" id="reviewItems">
+                                    <!-- Filled by JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="terms-agreement">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="termsCheck">
+                                <span class="checkmark"></span>
+                                <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+                            </label>
+                        </div>
+
+                        <div class="step-actions">
+                            <button class="btn-secondary" data-prev="3">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                                </svg>
+                                Back to Payment
+                            </button>
+                            <button class="btn-primary btn-place-order" id="placeOrderBtn">
+                                <span>Place Order</span>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Success State -->
+                    <section class="checkout-step success-step" id="stepSuccess">
+                        <div class="success-content">
+                            <div class="success-icon">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="m9 12 2 2 4-4"/>
+                                </svg>
+                            </div>
+                            <h1>Thank You!</h1>
+                            <p class="success-message">Your order has been placed successfully.</p>
+                            <p class="order-number">Order #<span id="orderNumber">MN-2024-78392</span></p>
+                            <p class="confirmation-text">A confirmation email has been sent to your email address.</p>
+                            <div class="success-actions">
+                                <button class="btn-primary" onclick="location.reload()">Continue Shopping</button>
+                                <button class="btn-secondary">Track Order</button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Right Column - Order Summary -->
+                <aside class="order-summary" id="orderSummary">
+                    <h2>Order Summary</h2>
+
+                    <div class="summary-items" id="summaryItems">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <div class="summary-details">
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row" id="discountRow" style="display: none;">
+                            <span>Discount <span class="promo-tag" id="appliedPromo"></span></span>
+                            <span class="discount" id="discountAmount">-$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping</span>
+                            <span id="shippingCost">Free</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Estimated Tax</span>
+                            <span id="taxAmount">$0.00</span>
+                        </div>
+                        <div class="summary-divider"></div>
+                        <div class="summary-row total">
+                            <span>Total</span>
+                            <span id="totalAmount">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="guarantee-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        <div>
+                            <strong>Satisfaction Guaranteed</strong>
+                            <p>30-day free returns on all orders</p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#">Help & Support</a>
+                    <a href="#">Returns Policy</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+                <p class="copyright">&copy; 2024 MAISON. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

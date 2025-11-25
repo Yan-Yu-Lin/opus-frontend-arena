@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TERRE | Considered Living</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Karla:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <p>Complimentary shipping on orders over $150 | Thoughtfully crafted, consciously delivered</p>
+  </div>
+
+  <!-- Navigation -->
+  <header class="header">
+    <nav class="nav">
+      <button class="nav-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links nav-links--left">
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#new">New Arrivals</a></li>
+        <li><a href="#essentials">Essentials</a></li>
+      </ul>
+
+      <a href="/" class="logo">
+        <span class="logo-text">TERRE</span>
+        <span class="logo-tagline">Considered Living</span>
+      </a>
+
+      <ul class="nav-links nav-links--right">
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#journal">Journal</a></li>
+        <li><a href="#stores">Stores</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="nav-action" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="M21 21l-4.35-4.35"/>
+          </svg>
+        </button>
+        <button class="nav-action" aria-label="Account">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </button>
+        <button class="nav-action cart-btn" aria-label="Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-count">2</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+      <ul class="mobile-nav-links">
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#new">New Arrivals</a></li>
+        <li><a href="#essentials">Essentials</a></li>
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#journal">Journal</a></li>
+        <li><a href="#stores">Stores</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-media">
+      <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=1800&q=80" alt="Autumn Collection" class="hero-image">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <span class="hero-label">Autumn / Winter 2025</span>
+      <h1 class="hero-title">
+        <span class="hero-title-line">Quiet</span>
+        <span class="hero-title-line">Luxury</span>
+      </h1>
+      <p class="hero-description">A return to timeless silhouettes. Natural fibers. Unhurried craft.</p>
+      <a href="#collections" class="btn btn--primary">Explore the Collection</a>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Featured Collections -->
+  <section id="collections" class="collections">
+    <div class="section-header">
+      <span class="section-label">01</span>
+      <h2 class="section-title">Collections</h2>
+      <p class="section-description">Curated ensembles for considered living</p>
+    </div>
+
+    <div class="collections-grid">
+      <article class="collection-card collection-card--large">
+        <a href="#" class="collection-link">
+          <div class="collection-image-wrap">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=900&q=80" alt="The Foundational Edit" class="collection-image">
+          </div>
+          <div class="collection-info">
+            <h3 class="collection-name">The Foundational Edit</h3>
+            <span class="collection-count">24 pieces</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="collection-card">
+        <a href="#" class="collection-link">
+          <div class="collection-image-wrap">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Linen Stories" class="collection-image">
+          </div>
+          <div class="collection-info">
+            <h3 class="collection-name">Linen Stories</h3>
+            <span class="collection-count">18 pieces</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="collection-card">
+        <a href="#" class="collection-link">
+          <div class="collection-image-wrap">
+            <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&q=80" alt="Evening Hours" class="collection-image">
+          </div>
+          <div class="collection-info">
+            <h3 class="collection-name">Evening Hours</h3>
+            <span class="collection-count">12 pieces</span>
+          </div>
+        </a>
+      </article>
+
+      <article class="collection-card collection-card--wide">
+        <a href="#" class="collection-link">
+          <div class="collection-image-wrap">
+            <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?w=1200&q=80" alt="Wool & Cashmere" class="collection-image">
+          </div>
+          <div class="collection-info">
+            <h3 class="collection-name">Wool & Cashmere</h3>
+            <span class="collection-count">16 pieces</span>
+          </div>
+        </a>
+      </article>
+    </div>
+  </section>
+
+  <!-- New Arrivals Carousel -->
+  <section id="new" class="new-arrivals">
+    <div class="section-header section-header--inline">
+      <div class="section-header-left">
+        <span class="section-label">02</span>
+        <h2 class="section-title">New Arrivals</h2>
+      </div>
+      <div class="carousel-controls">
+        <button class="carousel-btn carousel-btn--prev" aria-label="Previous">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <button class="carousel-btn carousel-btn--next" aria-label="Next">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="carousel-container">
+      <div class="carousel-track">
+        <article class="product-card">
+          <a href="#" class="product-link">
+            <div class="product-image-wrap">
+              <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&q=80" alt="Relaxed Wool Coat" class="product-image">
+              <span class="product-badge">New</span>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Relaxed Wool Coat</h3>
+              <p class="product-color">Oatmeal</p>
+              <span class="product-price">$385</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="product-card">
+          <a href="#" class="product-link">
+            <div class="product-image-wrap">
+              <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500&q=80" alt="Cashmere Crewneck" class="product-image">
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Cashmere Crewneck</h3>
+              <p class="product-color">Stone</p>
+              <span class="product-price">$195</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="product-card">
+          <a href="#" class="product-link">
+            <div class="product-image-wrap">
+              <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=500&q=80" alt="Organic Cotton Tee" class="product-image">
+              <span class="product-badge">Restocked</span>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Organic Cotton Tee</h3>
+              <p class="product-color">Bone White</p>
+              <span class="product-price">$48</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="product-card">
+          <a href="#" class="product-link">
+            <div class="product-image-wrap">
+              <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=500&q=80" alt="Wide Leg Trousers" class="product-image">
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Wide Leg Trousers</h3>
+              <p class="product-color">Charcoal</p>
+              <span class="product-price">$165</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="product-card">
+          <a href="#" class="product-link">
+            <div class="product-image-wrap">
+              <img src="https://images.unsplash.com/photo-1578932750294-f5075e85f44a?w=500&q=80" alt="Merino Cardigan" class="product-image">
+              <span class="product-badge">New</span>
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Merino Cardigan</h3>
+              <p class="product-color">Espresso</p>
+              <span class="product-price">$225</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="product-card">
+          <a href="#" class="product-link">
+            <div class="product-image-wrap">
+              <img src="https://images.unsplash.com/photo-1485968579169-a6f0bb9e2d07?w=500&q=80" alt="Linen Blend Shirt" class="product-image">
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Linen Blend Shirt</h3>
+              <p class="product-color">Sand</p>
+              <span class="product-price">$98</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="product-card">
+          <a href="#" class="product-link">
+            <div class="product-image-wrap">
+              <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=500&q=80" alt="Leather Belt" class="product-image">
+            </div>
+            <div class="product-info">
+              <h3 class="product-name">Leather Belt</h3>
+              <p class="product-color">Tan</p>
+              <span class="product-price">$75</span>
+            </div>
+          </a>
+        </article>
+      </div>
+    </div>
+
+    <div class="carousel-progress">
+      <div class="carousel-progress-bar"></div>
+    </div>
+  </section>
+
+  <!-- Brand Story -->
+  <section id="story" class="brand-story">
+    <div class="story-content">
+      <div class="story-left">
+        <span class="section-label">03</span>
+        <h2 class="story-title">Our Philosophy</h2>
+      </div>
+      <div class="story-right">
+        <blockquote class="story-quote">
+          <p>"We believe in the quiet power of well-made things. Each piece is designed to become a lasting part of your story, not a fleeting chapter."</p>
+        </blockquote>
+        <div class="story-text">
+          <p>Founded in Copenhagen in 2018, TERRE began with a simple belief: that clothing should honour both the wearer and the world. We partner with artisan workshops across Europe, using natural fibers and time-honoured techniques.</p>
+          <p>Our approach is unhurried. We release two collections each year, allowing each design the consideration it deserves. No trends. No excess. Just pieces that endure.</p>
+        </div>
+        <a href="#" class="link-underline">Read our full story</a>
+      </div>
+    </div>
+    <div class="story-image-wrap">
+      <img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=1400&q=80" alt="TERRE Atelier" class="story-image">
+    </div>
+  </section>
+
+  <!-- Editorial Feature -->
+  <section class="editorial">
+    <div class="editorial-grid">
+      <div class="editorial-image-wrap editorial-image--left">
+        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&q=80" alt="Editorial 1" class="editorial-image">
+      </div>
+      <div class="editorial-content">
+        <span class="editorial-label">Journal</span>
+        <h3 class="editorial-title">The Art of Layering</h3>
+        <p class="editorial-excerpt">Exploring the nuanced balance between warmth and elegance as the seasons shift.</p>
+        <a href="#" class="link-underline">Read Article</a>
+      </div>
+      <div class="editorial-image-wrap editorial-image--right">
+        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=80" alt="Editorial 2" class="editorial-image">
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <div class="newsletter-content">
+      <div class="newsletter-text">
+        <h2 class="newsletter-title">Stay Considered</h2>
+        <p class="newsletter-description">Join our community for early access to new collections, styling thoughts, and stories from our makers.</p>
+      </div>
+      <form class="newsletter-form" id="newsletter-form">
+        <div class="form-group">
+          <input type="email" id="email" name="email" placeholder="Your email address" required class="form-input">
+          <button type="submit" class="btn btn--secondary">Subscribe</button>
+        </div>
+        <p class="form-note">We respect your inbox. Expect only meaningful updates.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo">
+          <span class="logo-text">TERRE</span>
+          <span class="logo-tagline">Considered Living</span>
+        </a>
+        <p class="footer-tagline">Timeless pieces for the considered wardrobe.</p>
+      </div>
+
+      <div class="footer-links-grid">
+        <div class="footer-column">
+          <h4 class="footer-heading">Shop</h4>
+          <ul class="footer-list">
+            <li><a href="#">New Arrivals</a></li>
+            <li><a href="#">Collections</a></li>
+            <li><a href="#">Essentials</a></li>
+            <li><a href="#">Accessories</a></li>
+            <li><a href="#">Gift Cards</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4 class="footer-heading">About</h4>
+          <ul class="footer-list">
+            <li><a href="#">Our Story</a></li>
+            <li><a href="#">Sustainability</a></li>
+            <li><a href="#">Materials</a></li>
+            <li><a href="#">Journal</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4 class="footer-heading">Help</h4>
+          <ul class="footer-list">
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">Returns</a></li>
+            <li><a href="#">Size Guide</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h4 class="footer-heading">Connect</h4>
+          <ul class="footer-list footer-social">
+            <li>
+              <a href="#" aria-label="Instagram">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+                Instagram
+              </a>
+            </li>
+            <li>
+              <a href="#" aria-label="Pinterest">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M8 12a4 4 0 1 1 8 0c0 4-8 4-8 0"/>
+                  <path d="M9 17v3"/>
+                  <circle cx="12" cy="12" r="10"/>
+                </svg>
+                Pinterest
+              </a>
+            </li>
+            <li>
+              <a href="#" aria-label="LinkedIn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                  <rect x="2" y="9" width="4" height="12"/>
+                  <circle cx="4" cy="4" r="2"/>
+                </svg>
+                LinkedIn
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="copyright">&copy; 2025 TERRE. All rights reserved.</p>
+      <ul class="footer-legal">
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Accessibility</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

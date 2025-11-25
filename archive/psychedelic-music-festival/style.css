@@ -1,0 +1,1152 @@
+/* ===================================
+   PSYCHEDELIC FESTIVAL STYLESHEET
+   60s/70s Inspired Cosmic Experience
+   =================================== */
+
+:root {
+    /* Psychedelic Color Palette */
+    --electric-purple: #9D4EDD;
+    --hot-pink: #FF006E;
+    --cosmic-orange: #FF6B35;
+    --acid-green: #ADFF2F;
+    --sky-blue: #3A86FF;
+    --sunshine-yellow: #FFD60A;
+    --deep-purple: #5A189A;
+    --neon-pink: #FF5D8F;
+
+    /* Gradients */
+    --rainbow-gradient: linear-gradient(45deg,
+        var(--electric-purple),
+        var(--hot-pink),
+        var(--cosmic-orange),
+        var(--sunshine-yellow),
+        var(--acid-green),
+        var(--sky-blue));
+
+    --sunset-gradient: linear-gradient(135deg,
+        #FF006E 0%,
+        #FF6B35 25%,
+        #FFD60A 50%,
+        #9D4EDD 75%,
+        #5A189A 100%);
+
+    --cosmic-gradient: radial-gradient(circle at 50% 50%,
+        #FF006E,
+        #9D4EDD,
+        #3A86FF,
+        #10002B);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Bebas Neue', cursive;
+    background: #10002B;
+    color: #FFF;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* ===================================
+   ANIMATED BLOB BACKGROUND
+   =================================== */
+
+.blob-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    filter: blur(60px);
+    opacity: 0.5;
+    animation: morph 20s ease-in-out infinite, float 30s ease-in-out infinite;
+    mix-blend-mode: screen;
+}
+
+.blob-1 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--electric-purple), var(--hot-pink));
+    top: -200px;
+    left: -200px;
+    animation-delay: 0s;
+}
+
+.blob-2 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--cosmic-orange), var(--sunshine-yellow));
+    top: 50%;
+    right: -150px;
+    animation-delay: -5s;
+}
+
+.blob-3 {
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, var(--sky-blue), var(--electric-purple));
+    bottom: -250px;
+    left: 30%;
+    animation-delay: -10s;
+}
+
+.blob-4 {
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, var(--acid-green), var(--sky-blue));
+    top: 20%;
+    left: 50%;
+    animation-delay: -15s;
+}
+
+.blob-5 {
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle, var(--neon-pink), var(--deep-purple));
+    bottom: 10%;
+    right: 20%;
+    animation-delay: -7s;
+}
+
+@keyframes morph {
+    0%, 100% {
+        border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    }
+    25% {
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    }
+    50% {
+        border-radius: 30% 70% 50% 50% / 50% 60% 40% 60%;
+    }
+    75% {
+        border-radius: 70% 30% 60% 40% / 30% 70% 50% 50%;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    25% {
+        transform: translate(100px, -100px) scale(1.1) rotate(90deg);
+    }
+    50% {
+        transform: translate(-50px, 100px) scale(0.9) rotate(180deg);
+    }
+    75% {
+        transform: translate(-100px, -50px) scale(1.05) rotate(270deg);
+    }
+}
+
+/* ===================================
+   KALEIDOSCOPE EFFECT
+   =================================== */
+
+.kaleidoscope {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.15;
+    background:
+        repeating-conic-gradient(from 0deg at 50% 50%,
+            transparent 0deg,
+            var(--hot-pink) 15deg,
+            transparent 30deg,
+            var(--electric-purple) 45deg,
+            transparent 60deg),
+        repeating-conic-gradient(from 30deg at 50% 50%,
+            transparent 0deg,
+            var(--cosmic-orange) 20deg,
+            transparent 40deg,
+            var(--sky-blue) 60deg,
+            transparent 80deg);
+    animation: kaleidoscope-spin 40s linear infinite;
+    mix-blend-mode: overlay;
+}
+
+@keyframes kaleidoscope-spin {
+    0% {
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        transform: rotate(180deg) scale(1.2);
+    }
+    100% {
+        transform: rotate(360deg) scale(1);
+    }
+}
+
+/* ===================================
+   MAIN CONTENT WRAPPER
+   =================================== */
+
+.content-wrapper {
+    position: relative;
+    z-index: 10;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* ===================================
+   HERO SECTION
+   =================================== */
+
+.hero {
+    text-align: center;
+    padding: 80px 20px 120px;
+    position: relative;
+    animation: fadeInDown 1.5s ease-out;
+}
+
+.peace-sign {
+    font-size: 120px;
+    animation: spin-peace 10s linear infinite, rainbow-shift 5s ease-in-out infinite;
+    display: inline-block;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 30px var(--hot-pink));
+}
+
+@keyframes spin-peace {
+    0%, 100% {
+        transform: rotate(0deg) scale(1);
+    }
+    50% {
+        transform: rotate(180deg) scale(1.2);
+    }
+}
+
+@keyframes rainbow-shift {
+    0% {
+        filter: drop-shadow(0 0 30px var(--hot-pink)) hue-rotate(0deg);
+    }
+    50% {
+        filter: drop-shadow(0 0 50px var(--electric-purple)) hue-rotate(180deg);
+    }
+    100% {
+        filter: drop-shadow(0 0 30px var(--hot-pink)) hue-rotate(360deg);
+    }
+}
+
+.main-title {
+    font-family: 'Righteous', cursive;
+    font-size: clamp(60px, 12vw, 140px);
+    font-weight: 900;
+    line-height: 0.9;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: -3px;
+}
+
+.title-word {
+    display: block;
+    background: var(--rainbow-gradient);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: rainbow-flow 8s ease infinite, wave-text 3s ease-in-out infinite;
+    text-shadow:
+        0 0 40px rgba(255, 0, 110, 0.6),
+        0 0 80px rgba(157, 78, 221, 0.4);
+}
+
+.title-word:nth-child(1) {
+    animation-delay: 0s, 0s;
+}
+
+.title-word:nth-child(2) {
+    animation-delay: -2s, -0.5s;
+}
+
+.title-word:nth-child(3) {
+    animation-delay: -4s, -1s;
+}
+
+@keyframes rainbow-flow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes wave-text {
+    0%, 100% {
+        transform: translateY(0px) skewX(0deg);
+    }
+    50% {
+        transform: translateY(-10px) skewX(-2deg);
+    }
+}
+
+.hero-details {
+    margin: 30px 0;
+    animation: fadeIn 2s ease-out 0.5s both;
+}
+
+.hero-date,
+.hero-location {
+    font-family: 'Abril Fatface', cursive;
+    font-size: clamp(24px, 4vw, 36px);
+    color: var(--sunshine-yellow);
+    text-shadow:
+        0 0 20px rgba(255, 214, 10, 0.8),
+        0 0 40px rgba(255, 107, 53, 0.5);
+    letter-spacing: 2px;
+    margin: 10px 0;
+}
+
+.wavy-line {
+    width: 80%;
+    max-width: 600px;
+    height: 6px;
+    margin: 40px auto;
+    background: var(--rainbow-gradient);
+    background-size: 200% 200%;
+    animation: rainbow-flow 4s ease infinite, wave-line 2s ease-in-out infinite;
+    border-radius: 10px;
+    box-shadow: 0 0 30px rgba(255, 0, 110, 0.6);
+}
+
+@keyframes wave-line {
+    0%, 100% {
+        transform: scaleX(1) translateY(0);
+    }
+    50% {
+        transform: scaleX(1.1) translateY(-5px);
+    }
+}
+
+.hero-tagline {
+    font-family: 'Bebas Neue', cursive;
+    font-size: clamp(18px, 3vw, 28px);
+    color: #FFF;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    animation: fadeIn 2s ease-out 1s both, glow-pulse 3s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+    0%, 100% {
+        text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+    50% {
+        text-shadow:
+            0 0 20px rgba(173, 255, 47, 0.8),
+            0 0 40px rgba(58, 134, 255, 0.6);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===================================
+   SECTION STYLING
+   =================================== */
+
+.section {
+    margin: 120px 0;
+    padding: 60px 20px;
+    position: relative;
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section-title {
+    font-family: 'Monoton', cursive;
+    font-size: clamp(48px, 8vw, 80px);
+    text-align: center;
+    margin-bottom: 60px;
+    background: var(--sunset-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    animation: title-glow 4s ease-in-out infinite;
+    position: relative;
+    display: inline-block;
+    width: 100%;
+}
+
+@keyframes title-glow {
+    0%, 100% {
+        filter: drop-shadow(0 0 20px rgba(255, 0, 110, 0.6));
+    }
+    50% {
+        filter: drop-shadow(0 0 40px rgba(157, 78, 221, 0.8));
+    }
+}
+
+.title-decoration {
+    display: inline-block;
+    animation: spin-decoration 8s linear infinite;
+    font-size: 0.6em;
+    margin: 0 20px;
+}
+
+@keyframes spin-decoration {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ===================================
+   LINEUP SECTION
+   =================================== */
+
+.lineup-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 60px;
+}
+
+.artist-card {
+    background: rgba(157, 78, 221, 0.15);
+    border: 3px solid var(--electric-purple);
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(10px);
+    animation: card-float 6s ease-in-out infinite;
+}
+
+.artist-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        var(--hot-pink) 60deg,
+        transparent 120deg,
+        var(--cosmic-orange) 180deg,
+        transparent 240deg,
+        var(--electric-purple) 300deg,
+        transparent 360deg
+    );
+    animation: card-spin 8s linear infinite;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.artist-card:hover::before {
+    opacity: 0.3;
+}
+
+.artist-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    border-color: var(--hot-pink);
+    box-shadow:
+        0 20px 60px rgba(255, 0, 110, 0.4),
+        0 0 40px rgba(157, 78, 221, 0.6);
+}
+
+@keyframes card-float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes card-spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.artist-card.headliner {
+    background: rgba(255, 0, 110, 0.2);
+    border: 4px solid var(--hot-pink);
+    border-style: double;
+    box-shadow:
+        0 10px 40px rgba(255, 0, 110, 0.3),
+        inset 0 0 30px rgba(157, 78, 221, 0.2);
+}
+
+.artist-name {
+    font-family: 'Righteous', cursive;
+    font-size: clamp(28px, 4vw, 38px);
+    color: #FFF;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 0 20px rgba(255, 107, 53, 0.8);
+}
+
+.artist-genre {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 20px;
+    color: var(--sunshine-yellow);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.artist-day {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 18px;
+    color: var(--acid-green);
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===================================
+   VIBES SECTION
+   =================================== */
+
+.vibes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    margin-top: 60px;
+}
+
+.vibe-card {
+    background: linear-gradient(135deg,
+        rgba(157, 78, 221, 0.2) 0%,
+        rgba(58, 134, 255, 0.15) 100%);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    padding: 50px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s ease;
+    backdrop-filter: blur(15px);
+}
+
+.vibe-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--rainbow-gradient);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+}
+
+.vibe-card:hover::after {
+    opacity: 0.3;
+}
+
+.vibe-card:hover {
+    transform: scale(1.05) rotate(1deg);
+    border-color: var(--hot-pink);
+    box-shadow: 0 20px 60px rgba(255, 0, 110, 0.4);
+}
+
+.vibe-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: bounce-icon 2s ease-in-out infinite;
+    display: inline-block;
+    filter: drop-shadow(0 0 20px rgba(255, 214, 10, 0.6));
+}
+
+@keyframes bounce-icon {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-15px) rotate(5deg);
+    }
+}
+
+.vibe-title {
+    font-family: 'Abril Fatface', cursive;
+    font-size: 32px;
+    color: var(--sunshine-yellow);
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px rgba(255, 214, 10, 0.6);
+}
+
+.vibe-description {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 18px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 0.5px;
+}
+
+/* ===================================
+   TICKETS SECTION
+   =================================== */
+
+.tickets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    margin-top: 60px;
+}
+
+.ticket-card {
+    background: linear-gradient(135deg,
+        rgba(90, 24, 154, 0.3) 0%,
+        rgba(16, 0, 43, 0.6) 100%);
+    border: 3px solid var(--deep-purple);
+    border-radius: 25px;
+    padding: 50px 35px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.5s ease;
+    backdrop-filter: blur(10px);
+}
+
+.ticket-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent);
+    transition: left 0.7s ease;
+}
+
+.ticket-card:hover::before {
+    left: 100%;
+}
+
+.ticket-card:hover {
+    transform: translateY(-15px);
+    border-color: var(--hot-pink);
+    box-shadow:
+        0 30px 80px rgba(255, 0, 110, 0.5),
+        0 0 60px rgba(157, 78, 221, 0.4);
+}
+
+.ticket-card.featured {
+    background: linear-gradient(135deg,
+        rgba(255, 0, 110, 0.3) 0%,
+        rgba(157, 78, 221, 0.3) 100%);
+    border: 4px solid var(--hot-pink);
+    border-style: double;
+    transform: scale(1.05);
+    box-shadow:
+        0 20px 60px rgba(255, 0, 110, 0.4),
+        inset 0 0 40px rgba(157, 78, 221, 0.2);
+}
+
+.ticket-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--sunset-gradient);
+    color: #FFF;
+    font-family: 'Righteous', cursive;
+    font-size: 14px;
+    padding: 8px 16px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    animation: pulse-badge 2s ease-in-out infinite;
+    box-shadow: 0 0 20px rgba(255, 214, 10, 0.8);
+}
+
+@keyframes pulse-badge {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.ticket-type {
+    font-family: 'Righteous', cursive;
+    font-size: 36px;
+    color: #FFF;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(255, 107, 53, 0.8);
+}
+
+.ticket-price {
+    font-family: 'Monoton', cursive;
+    font-size: 56px;
+    background: var(--rainbow-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 30px;
+    animation: price-glow 3s ease-in-out infinite;
+}
+
+@keyframes price-glow {
+    0%, 100% {
+        filter: drop-shadow(0 0 20px rgba(255, 0, 110, 0.6));
+    }
+    50% {
+        filter: drop-shadow(0 0 40px rgba(173, 255, 47, 0.8));
+    }
+}
+
+.ticket-features {
+    list-style: none;
+    margin: 30px 0;
+    text-align: left;
+}
+
+.ticket-features li {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.9);
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    letter-spacing: 1px;
+    position: relative;
+    padding-left: 30px;
+}
+
+.ticket-features li::before {
+    content: '✨';
+    position: absolute;
+    left: 0;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+    }
+    50% {
+        transform: scale(1.3) rotate(180deg);
+    }
+}
+
+.ticket-button {
+    font-family: 'Righteous', cursive;
+    font-size: 22px;
+    color: #FFF;
+    background: var(--sunset-gradient);
+    border: none;
+    padding: 18px 40px;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(255, 0, 110, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.ticket-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.ticket-button:hover::before {
+    width: 400px;
+    height: 400px;
+}
+
+.ticket-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 50px rgba(255, 0, 110, 0.7);
+}
+
+.ticket-button:active {
+    transform: scale(0.95);
+}
+
+.tickets-note {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+    margin-top: 40px;
+    letter-spacing: 1px;
+}
+
+/* ===================================
+   CAMPING SECTION
+   =================================== */
+
+.camping-content {
+    margin-top: 60px;
+}
+
+.camping-option {
+    background: linear-gradient(135deg,
+        rgba(58, 134, 255, 0.15) 0%,
+        rgba(157, 78, 221, 0.15) 100%);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    padding: 40px;
+    margin-bottom: 30px;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(10px);
+}
+
+.camping-option:hover {
+    transform: translateX(10px);
+    border-color: var(--cosmic-orange);
+    box-shadow: 0 15px 40px rgba(255, 107, 53, 0.3);
+}
+
+.camping-option.featured {
+    background: linear-gradient(135deg,
+        rgba(255, 214, 10, 0.2) 0%,
+        rgba(255, 107, 53, 0.2) 100%);
+    border: 3px solid var(--sunshine-yellow);
+    box-shadow:
+        0 10px 40px rgba(255, 214, 10, 0.3),
+        inset 0 0 30px rgba(255, 107, 53, 0.1);
+}
+
+.camping-title {
+    font-family: 'Abril Fatface', cursive;
+    font-size: 32px;
+    color: var(--sunshine-yellow);
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(255, 214, 10, 0.6);
+}
+
+.camping-description {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 18px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+
+.camping-price {
+    font-family: 'Righteous', cursive;
+    font-size: 28px;
+    color: var(--hot-pink);
+    text-shadow: 0 0 15px rgba(255, 0, 110, 0.6);
+}
+
+.camping-info {
+    background: rgba(16, 0, 43, 0.5);
+    border: 2px solid rgba(173, 255, 47, 0.3);
+    border-radius: 20px;
+    padding: 40px;
+    margin-top: 50px;
+    backdrop-filter: blur(10px);
+}
+
+.camping-info h4 {
+    font-family: 'Abril Fatface', cursive;
+    font-size: 26px;
+    color: var(--acid-green);
+    margin: 30px 0 20px 0;
+    text-shadow: 0 0 15px rgba(173, 255, 47, 0.6);
+}
+
+.camping-info h4:first-child {
+    margin-top: 0;
+}
+
+.camping-info ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.camping-info li {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.9);
+    padding: 10px 0;
+    padding-left: 30px;
+    position: relative;
+    letter-spacing: 0.5px;
+}
+
+.camping-info li::before {
+    content: '☮';
+    position: absolute;
+    left: 0;
+    color: var(--hot-pink);
+    animation: pulse-peace 2s ease-in-out infinite;
+}
+
+@keyframes pulse-peace {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* ===================================
+   FOOTER
+   =================================== */
+
+.footer {
+    text-align: center;
+    padding: 80px 20px 40px;
+    margin-top: 100px;
+    border-top: 3px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--rainbow-gradient);
+    animation: rainbow-flow 6s ease infinite;
+}
+
+.footer-peace {
+    font-family: 'Righteous', cursive;
+    font-size: 36px;
+    margin-bottom: 30px;
+    background: var(--rainbow-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: rainbow-flow 8s ease infinite;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 20px;
+    color: var(--sunshine-yellow);
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.footer-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--hot-pink);
+    transition: width 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--hot-pink);
+    text-shadow: 0 0 15px rgba(255, 0, 110, 0.8);
+}
+
+.footer-links a:hover::after {
+    width: 100%;
+}
+
+.footer-text {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 15px 0;
+    letter-spacing: 1px;
+}
+
+.footer-icons {
+    margin-top: 30px;
+    font-size: 32px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.footer-icon {
+    display: inline-block;
+    animation: float-icon 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px rgba(255, 107, 53, 0.6));
+}
+
+.footer-icon:nth-child(1) { animation-delay: 0s; }
+.footer-icon:nth-child(2) { animation-delay: -0.6s; }
+.footer-icon:nth-child(3) { animation-delay: -1.2s; }
+.footer-icon:nth-child(4) { animation-delay: -1.8s; }
+.footer-icon:nth-child(5) { animation-delay: -2.4s; }
+
+@keyframes float-icon {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-15px) rotate(10deg);
+    }
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 60px 20px 80px;
+    }
+
+    .peace-sign {
+        font-size: 80px;
+    }
+
+    .lineup-grid,
+    .vibes-grid,
+    .tickets-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .ticket-card.featured {
+        transform: scale(1);
+    }
+
+    .section {
+        margin: 80px 0;
+        padding: 40px 15px;
+    }
+
+    .blob {
+        filter: blur(40px);
+    }
+
+    .footer-links {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-title {
+        letter-spacing: -1px;
+    }
+
+    .artist-card,
+    .vibe-card,
+    .ticket-card,
+    .camping-option {
+        padding: 30px 20px;
+    }
+
+    .camping-info {
+        padding: 25px;
+    }
+}
+
+/* ===================================
+   ACCESSIBILITY & PERFORMANCE
+   =================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Focus states for accessibility */
+a:focus,
+button:focus {
+    outline: 3px solid var(--sunshine-yellow);
+    outline-offset: 3px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .blob {
+        opacity: 0.3;
+    }
+
+    .kaleidoscope {
+        opacity: 0.05;
+    }
+}

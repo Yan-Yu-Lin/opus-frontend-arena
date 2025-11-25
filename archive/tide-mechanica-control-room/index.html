@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tide Mechanica | North Sea Control Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grain"></div>
+  <div class="grid-lines"></div>
+  <header class="hero">
+    <div class="hero__left reveal">
+      <p class="eyebrow">North Sea Ops / Sector EUL-74</p>
+      <h1>Tide Mechanica</h1>
+      <p class="lede">Industrial maritime command desk for live tidal surveillance, anomaly interception, and crew routing. Engineered to read the sea's pulse.</p>
+      <div class="hero__actions">
+        <button class="btn btn-primary">Arm Sonar Sweep</button>
+        <button class="btn btn-ghost">Dispatch Drone Buoy</button>
+      </div>
+      <div class="hero__status">
+        <span class="dot dot-live"></span> Live Telemetry &bull; 312 nodes linked
+      </div>
+    </div>
+    <div class="hero__right reveal">
+      <div class="radar">
+        <div class="radar__sweep"></div>
+        <div class="radar__ring ring-1"></div>
+        <div class="radar__ring ring-2"></div>
+        <div class="radar__ring ring-3"></div>
+        <div class="radar__ping ping-a"></div>
+        <div class="radar__ping ping-b"></div>
+        <div class="radar__ping ping-c"></div>
+      </div>
+      <div class="dial">
+        <div class="dial__label">Swell Load</div>
+        <div class="dial__needle"></div>
+        <div class="dial__ticks"></div>
+        <div class="dial__core"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="deck">
+    <section class="card deck__wide reveal">
+      <div class="card__header">
+        <span class="pill">Tidal Map</span>
+        <span class="card__meta">Grid 05 / Last sync 00:12</span>
+      </div>
+      <div class="map">
+        <div class="map__mesh"></div>
+        <div class="map__current"></div>
+        <div class="map__buoy map__buoy--lime">DRN-12</div>
+        <div class="map__buoy">STN-04</div>
+        <div class="map__buoy map__buoy--amber">ECHO-9</div>
+        <div class="map__label">Shetland Drift</div>
+      </div>
+    </section>
+
+    <section class="card deck__stack reveal">
+      <div class="card__header">
+        <span class="pill pill-amber">Swell Feed</span>
+        <span class="card__meta">Waveform Ingest / 8kHz</span>
+      </div>
+      <div class="feed" id="feed"></div>
+    </section>
+
+    <section class="card deck__stack reveal">
+      <div class="card__header">
+        <span class="pill">Crew Log</span>
+        <span class="card__meta">Rotation Delta -02:14</span>
+      </div>
+      <ul class="log" id="log">
+        <li><span class="tag">Bridge</span><span>Chief Anders calibrating beacon lattice.</span><time>00:11</time></li>
+        <li><span class="tag">Dock</span><span>Skiff 7 refueled, ballast check green.</span><time>00:09</time></li>
+        <li><span class="tag">Ops</span><span>Nadir drone dispatched to shelf canyon.</span><time>00:06</time></li>
+        <li><span class="tag tag-amber">Alert</span><span>Foam signature spike near EUL-74.</span><time>00:02</time></li>
+      </ul>
+    </section>
+
+    <section class="card deck__wide reveal anomalies">
+      <div class="card__header">
+        <span class="pill pill-danger">Anomalies Tape</span>
+        <span class="card__meta">Auto-recording</span>
+      </div>
+      <div class="marquee" id="marquee">
+        <div class="marquee__inner" id="marqueeInner">
+          <span>ANOM-221: rogue swell corridor &bull; vector 14 NE</span>
+          <span>ANOM-228: trawl ghost return &bull; 3.2m amplitude</span>
+          <span>ANOM-235: pressure dip at trench gate &bull; -0.7 bar</span>
+          <span>ANOM-241: metallic echo &bull; non-harmonic</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer reveal">
+    <div class="footer__left">
+      <span class="dot dot-live"></span> Tide Mechanica Ops Grid / Draught 18m / Hull temp 4°C
+    </div>
+    <div class="footer__right">
+      <button class="btn btn-ghost small">Export Report</button>
+      <button class="btn btn-primary small">Lockdown</button>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

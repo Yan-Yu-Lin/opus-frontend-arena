@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON ARCADE • Retro Gaming Paradise</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Press+Start+2P&family=Righteous&family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Scanline CRT effect overlay -->
+    <div class="crt-overlay"></div>
+    <div class="scanlines"></div>
+
+    <!-- Retro grid background -->
+    <div class="retro-grid"></div>
+
+    <!-- Floating pixels -->
+    <div class="pixel-container" id="pixelContainer"></div>
+
+    <!-- Header Navigation -->
+    <header class="arcade-header">
+        <nav class="nav-container">
+            <div class="logo-container">
+                <h1 class="neon-logo">
+                    <span class="glitch" data-text="NEON">NEON</span>
+                    <span class="arcade-text">ARCADE</span>
+                </h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#games" class="nav-link">GAMES</a></li>
+                <li><a href="#events" class="nav-link">EVENTS</a></li>
+                <li><a href="#location" class="nav-link">LOCATION</a></li>
+                <li><a href="#tokens" class="nav-link pixel-btn">GET TOKENS</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-badge">EST. 1985 • PIXEL PERFECT</div>
+            <h2 class="hero-title">
+                <span class="title-line-1">INSERT COIN</span>
+                <span class="title-line-2">TO CONTINUE</span>
+            </h2>
+            <p class="hero-subtitle">Step into the golden age of arcade gaming. 50+ classic machines, neon vibes, and endless quarters.</p>
+            <div class="hero-buttons">
+                <button class="cta-primary">PLAYER 1 START</button>
+                <button class="cta-secondary">VIEW HIGHSCORES</button>
+            </div>
+            <div class="arcade-stats">
+                <div class="stat-item">
+                    <div class="stat-number" data-target="52">0</div>
+                    <div class="stat-label">MACHINES</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="1985">0</div>
+                    <div class="stat-label">SINCE</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number" data-target="24">0</div>
+                    <div class="stat-label">HRS OPEN</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="arcade-machine">
+                <div class="machine-screen">
+                    <div class="screen-content">
+                        <div class="pixel-art-game"></div>
+                    </div>
+                </div>
+                <div class="machine-controls">
+                    <div class="joystick"></div>
+                    <div class="buttons">
+                        <span class="game-btn red"></span>
+                        <span class="game-btn yellow"></span>
+                        <span class="game-btn blue"></span>
+                    </div>
+                </div>
+                <div class="machine-coin-slot">INSERT COIN</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Games Section -->
+    <section id="games" class="games-section">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="pixel-bracket">[</span>
+                FEATURED GAMES
+                <span class="pixel-bracket">]</span>
+            </h2>
+            <p class="section-subtitle">Classic cabinets. Retro vibes. Maximum nostalgia.</p>
+        </div>
+
+        <div class="games-grid">
+            <div class="game-card" data-game="pacman">
+                <div class="game-card-glow"></div>
+                <div class="game-screen">
+                    <div class="game-title-screen">PAC-MAN</div>
+                    <div class="game-label">LEVEL 256</div>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-name">PAC-MAN</h3>
+                    <p class="game-desc">Chase ghosts, eat dots, become a legend</p>
+                    <div class="game-meta">
+                        <span class="game-year">1980</span>
+                        <span class="game-players">1-2 PLAYERS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-card" data-game="space">
+                <div class="game-card-glow"></div>
+                <div class="game-screen">
+                    <div class="game-title-screen">SPACE INVADERS</div>
+                    <div class="game-label">HI-SCORE: 99999</div>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-name">SPACE INVADERS</h3>
+                    <p class="game-desc">Defend Earth from pixelated aliens</p>
+                    <div class="game-meta">
+                        <span class="game-year">1978</span>
+                        <span class="game-players">1 PLAYER</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-card" data-game="donkey">
+                <div class="game-card-glow"></div>
+                <div class="game-screen">
+                    <div class="game-title-screen">DONKEY KONG</div>
+                    <div class="game-label">STAGE 1</div>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-name">DONKEY KONG</h3>
+                    <p class="game-desc">Jump barrels, save the princess</p>
+                    <div class="game-meta">
+                        <span class="game-year">1981</span>
+                        <span class="game-players">1-2 PLAYERS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-card" data-game="galaga">
+                <div class="game-card-glow"></div>
+                <div class="game-screen">
+                    <div class="game-title-screen">GALAGA</div>
+                    <div class="game-label">STAGE 1</div>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-name">GALAGA</h3>
+                    <p class="game-desc">Shoot 'em up space combat classic</p>
+                    <div class="game-meta">
+                        <span class="game-year">1981</span>
+                        <span class="game-players">1-2 PLAYERS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-card" data-game="tetris">
+                <div class="game-card-glow"></div>
+                <div class="game-screen">
+                    <div class="game-title-screen">TETRIS</div>
+                    <div class="game-label">LINES: 0</div>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-name">TETRIS</h3>
+                    <p class="game-desc">Stack blocks, clear lines, achieve zen</p>
+                    <div class="game-meta">
+                        <span class="game-year">1984</span>
+                        <span class="game-players">1 PLAYER</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-card" data-game="street">
+                <div class="game-card-glow"></div>
+                <div class="game-screen">
+                    <div class="game-title-screen">STREET FIGHTER II</div>
+                    <div class="game-label">ROUND 1</div>
+                </div>
+                <div class="game-info">
+                    <h3 class="game-name">STREET FIGHTER II</h3>
+                    <p class="game-desc">Hadouken your way to victory</p>
+                    <div class="game-meta">
+                        <span class="game-year">1991</span>
+                        <span class="game-players">1-2 PLAYERS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="events-section">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="pixel-bracket">[</span>
+                UPCOMING EVENTS
+                <span class="pixel-bracket">]</span>
+            </h2>
+            <p class="section-subtitle">Tournaments, parties, and retro gaming madness</p>
+        </div>
+
+        <div class="events-container">
+            <div class="event-card featured">
+                <div class="event-badge">FEATURED</div>
+                <div class="event-date">
+                    <div class="date-day">SAT</div>
+                    <div class="date-num">23</div>
+                    <div class="date-month">NOV</div>
+                </div>
+                <div class="event-content">
+                    <h3 class="event-title">80s NEON NIGHT</h3>
+                    <p class="event-desc">Dress in your best 80s gear and play all night. Free tokens for best costume!</p>
+                    <div class="event-details">
+                        <span class="event-time">8PM - 2AM</span>
+                        <span class="event-price">$15 ENTRY</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="event-card">
+                <div class="event-date">
+                    <div class="date-day">FRI</div>
+                    <div class="date-num">29</div>
+                    <div class="date-month">NOV</div>
+                </div>
+                <div class="event-content">
+                    <h3 class="event-title">PAC-MAN CHAMPIONSHIP</h3>
+                    <p class="event-desc">Compete for the high score and win a vintage PAC-MAN cabinet!</p>
+                    <div class="event-details">
+                        <span class="event-time">7PM START</span>
+                        <span class="event-price">$25 ENTRY</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="event-card">
+                <div class="event-date">
+                    <div class="date-day">SAT</div>
+                    <div class="date-num">07</div>
+                    <div class="date-month">DEC</div>
+                </div>
+                <div class="event-content">
+                    <h3 class="event-title">STREET FIGHTER SHOWDOWN</h3>
+                    <p class="event-desc">16-player tournament. Single elimination. One champion.</p>
+                    <div class="event-details">
+                        <span class="event-time">6PM - 11PM</span>
+                        <span class="event-price">$20 ENTRY</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="location-section">
+        <div class="location-content">
+            <div class="location-info">
+                <h2 class="section-title">
+                    <span class="pixel-bracket">[</span>
+                    VISIT US
+                    <span class="pixel-bracket">]</span>
+                </h2>
+                <div class="info-group">
+                    <h3 class="info-label">ADDRESS</h3>
+                    <p class="info-text">256 Pixel Boulevard<br>Neon City, NC 80085</p>
+                </div>
+                <div class="info-group">
+                    <h3 class="info-label">HOURS</h3>
+                    <p class="info-text">
+                        MON - THU: 2PM - 12AM<br>
+                        FRI - SAT: 12PM - 2AM<br>
+                        SUNDAY: 12PM - 11PM
+                    </p>
+                </div>
+                <div class="info-group">
+                    <h3 class="info-label">CONTACT</h3>
+                    <p class="info-text">
+                        PHONE: (555) 80S-GAME<br>
+                        EMAIL: PLAY@NEONARCADE.COM
+                    </p>
+                </div>
+                <div class="info-group">
+                    <h3 class="info-label">PRICING</h3>
+                    <p class="info-text">
+                        $1 = 4 TOKENS<br>
+                        $5 = 25 TOKENS<br>
+                        $20 = 120 TOKENS
+                    </p>
+                </div>
+            </div>
+            <div class="location-map">
+                <div class="map-placeholder">
+                    <div class="map-grid"></div>
+                    <div class="map-marker">
+                        <div class="marker-pulse"></div>
+                        <div class="marker-icon">⬢</div>
+                    </div>
+                    <div class="map-label">NEON ARCADE</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="arcade-footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h3 class="footer-brand">NEON ARCADE</h3>
+                <p class="footer-tagline">Keep the 80s alive, one quarter at a time</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-col">
+                    <h4>NAVIGATE</h4>
+                    <ul>
+                        <li><a href="#games">Games</a></li>
+                        <li><a href="#events">Events</a></li>
+                        <li><a href="#location">Location</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>CONNECT</h4>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Facebook</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>INFO</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Private Events</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="copyright">© 1985-2025 NEON ARCADE • ALL RIGHTS RESERVED</p>
+            <p class="credits">GAME OVER? PRESS START TO CONTINUE</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

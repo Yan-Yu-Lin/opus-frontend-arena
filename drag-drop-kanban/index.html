@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flow Board</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="grain-overlay"></div>
+
+    <header class="header">
+        <div class="header-left">
+            <h1 class="logo">Flow<span class="logo-accent">.</span></h1>
+            <p class="tagline">Organize your thoughts</p>
+        </div>
+        <div class="header-right">
+            <span class="date-display"></span>
+        </div>
+    </header>
+
+    <main class="board-container">
+        <div class="board" id="board">
+            <!-- Columns will be rendered here -->
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="cardModal">
+            <div class="modal-header">
+                <h2>New Task</h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <form id="cardForm">
+                <div class="form-group">
+                    <label for="cardTitle">Title</label>
+                    <input type="text" id="cardTitle" placeholder="What needs to be done?" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="cardDescription">Description <span class="optional">(optional)</span></label>
+                    <textarea id="cardDescription" placeholder="Add some details..." rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Priority</label>
+                    <div class="priority-selector">
+                        <label class="priority-option">
+                            <input type="radio" name="priority" value="low">
+                            <span class="priority-badge priority-low">Low</span>
+                        </label>
+                        <label class="priority-option">
+                            <input type="radio" name="priority" value="medium" checked>
+                            <span class="priority-badge priority-medium">Medium</span>
+                        </label>
+                        <label class="priority-option">
+                            <input type="radio" name="priority" value="high">
+                            <span class="priority-badge priority-high">High</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Task</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="delete-zone" id="deleteZone">
+        <div class="delete-zone-content">
+            <svg class="delete-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3,6 5,6 21,6"></polyline>
+                <path d="M19,6v14a2,2 0 0,1-2,2H7a2,2 0 0,1-2-2V6m3,0V4a2,2 0 0,1 2-2h4a2,2 0 0,1 2,2v2"></path>
+            </svg>
+            <span>Drop to delete</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

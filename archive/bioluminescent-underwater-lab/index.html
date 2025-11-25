@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abyssal Research Station • Deep Ocean Bioluminescence Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Ambient Elements -->
+    <div class="ocean-ambient">
+        <div class="depth-gradient"></div>
+        <div class="caustics"></div>
+        <canvas id="particleCanvas"></canvas>
+        <div class="jellyfish-container" id="jellyfishContainer"></div>
+        <div class="bubble-stream" id="bubbleStream"></div>
+    </div>
+
+    <!-- Sonar Pulse Effect -->
+    <div class="sonar-pulse" id="sonarPulse"></div>
+
+    <!-- Pressure Gauge HUD -->
+    <div class="hud-overlay">
+        <div class="pressure-gauge">
+            <div class="gauge-label">DEPTH</div>
+            <div class="gauge-value" id="depthValue">2847m</div>
+            <div class="gauge-bar">
+                <div class="gauge-fill" id="depthBar"></div>
+            </div>
+        </div>
+        <div class="oxygen-indicator">
+            <div class="indicator-dot"></div>
+            <span>O₂ STABLE</span>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">◬</div>
+                <div class="logo-text">
+                    <div class="logo-main">ABYSSAL</div>
+                    <div class="logo-sub">Research Station Alpha</div>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#research">Research</a></li>
+                <li><a href="#specimens">Specimens</a></li>
+                <li><a href="#facilities">Facilities</a></li>
+                <li><a href="#team">Dive Team</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="porthole-view">
+            <div class="porthole-frame">
+                <div class="porthole-glass">
+                    <div class="glass-reflection"></div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="title-line" data-delay="0">Exploring the</span>
+                <span class="title-line glow-text" data-delay="0.2">Luminescent Abyss</span>
+            </h1>
+            <p class="hero-subtitle" data-delay="0.4">
+                3,000 meters beneath the surface, we study the ocean's most mysterious light-producing organisms
+            </p>
+            <div class="hero-stats" data-delay="0.6">
+                <div class="stat">
+                    <div class="stat-value">847</div>
+                    <div class="stat-label">Species Catalogued</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">2.8km</div>
+                    <div class="stat-label">Operating Depth</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">24/7</div>
+                    <div class="stat-label">Active Research</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+            <span>Descend</span>
+        </div>
+    </section>
+
+    <!-- Research Projects -->
+    <section id="research" class="research-section">
+        <div class="section-header">
+            <h2 class="section-title">Active Research Initiatives</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="research-grid">
+            <div class="research-card" data-glow="cyan">
+                <div class="card-number">01</div>
+                <div class="card-icon">⬢</div>
+                <h3 class="card-title">Bioluminescent Genomics</h3>
+                <p class="card-description">
+                    Mapping the genetic sequences responsible for light production in deep-sea organisms.
+                    Our team has identified 47 novel luciferin-luciferase systems.
+                </p>
+                <div class="card-meta">
+                    <span class="meta-tag">Genomics</span>
+                    <span class="meta-tag">Biochemistry</span>
+                </div>
+                <div class="card-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 73%"></div>
+                    </div>
+                    <span class="progress-label">73% Complete</span>
+                </div>
+            </div>
+
+            <div class="research-card" data-glow="blue">
+                <div class="card-number">02</div>
+                <div class="card-icon">◈</div>
+                <h3 class="card-title">Chemiluminescence Synthesis</h3>
+                <p class="card-description">
+                    Developing sustainable bio-lighting technology by replicating deep-sea bioluminescence
+                    mechanisms for commercial and medical applications.
+                </p>
+                <div class="card-meta">
+                    <span class="meta-tag">Applied Science</span>
+                    <span class="meta-tag">Biotech</span>
+                </div>
+                <div class="card-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 58%"></div>
+                    </div>
+                    <span class="progress-label">58% Complete</span>
+                </div>
+            </div>
+
+            <div class="research-card" data-glow="teal">
+                <div class="card-number">03</div>
+                <div class="card-icon">◇</div>
+                <h3 class="card-title">Deep-Sea Communication</h3>
+                <p class="card-description">
+                    Studying bioluminescent signaling patterns and their role in predator-prey dynamics,
+                    mating rituals, and inter-species communication networks.
+                </p>
+                <div class="card-meta">
+                    <span class="meta-tag">Marine Biology</span>
+                    <span class="meta-tag">Behavioral</span>
+                </div>
+                <div class="card-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 91%"></div>
+                    </div>
+                    <span class="progress-label">91% Complete</span>
+                </div>
+            </div>
+
+            <div class="research-card" data-glow="purple">
+                <div class="card-number">04</div>
+                <div class="card-icon">◆</div>
+                <h3 class="card-title">Pressure Adaptation Studies</h3>
+                <p class="card-description">
+                    Investigating how bioluminescent organisms maintain light production under extreme
+                    pressure conditions at abyssal depths.
+                </p>
+                <div class="card-meta">
+                    <span class="meta-tag">Physiology</span>
+                    <span class="meta-tag">Extremophiles</span>
+                </div>
+                <div class="card-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 45%"></div>
+                    </div>
+                    <span class="progress-label">45% Complete</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marine Specimens -->
+    <section id="specimens" class="specimens-section">
+        <div class="section-header">
+            <h2 class="section-title">Notable Specimens</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="specimens-showcase">
+            <div class="specimen-item" data-specimen="jellyfish">
+                <div class="specimen-visual">
+                    <div class="specimen-glow jellyfish-glow"></div>
+                    <div class="specimen-label">SPECIMEN-A47</div>
+                </div>
+                <div class="specimen-info">
+                    <h3 class="specimen-name">Atolla Wyvillei</h3>
+                    <p class="specimen-common">Alarm Jellyfish</p>
+                    <p class="specimen-description">
+                        Produces dramatic bioluminescent "pinwheel" display when threatened.
+                        Light emission wavelength: 470nm (blue). Defense mechanism designed to attract larger predators.
+                    </p>
+                    <div class="specimen-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Depth Range</span>
+                            <span class="stat-value">1,000-4,000m</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Light Intensity</span>
+                            <span class="stat-value">High</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Pattern</span>
+                            <span class="stat-value">Rotating Pulses</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="specimen-item" data-specimen="squid">
+                <div class="specimen-visual">
+                    <div class="specimen-glow squid-glow"></div>
+                    <div class="specimen-label">SPECIMEN-B23</div>
+                </div>
+                <div class="specimen-info">
+                    <h3 class="specimen-name">Vampyroteuthis Infernalis</h3>
+                    <p class="specimen-common">Vampire Squid</p>
+                    <p class="specimen-description">
+                        Bioluminescent photophores cover entire body. Can produce glowing mucus clouds as defensive smokescreen.
+                        Unique cloak-like webbing creates mesmerizing light displays.
+                    </p>
+                    <div class="specimen-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Depth Range</span>
+                            <span class="stat-value">600-1,200m</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Light Intensity</span>
+                            <span class="stat-value">Medium</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Pattern</span>
+                            <span class="stat-value">Cloud Emission</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="specimen-item" data-specimen="anglerfish">
+                <div class="specimen-visual">
+                    <div class="specimen-glow anglerfish-glow"></div>
+                    <div class="specimen-label">SPECIMEN-C91</div>
+                </div>
+                <div class="specimen-info">
+                    <h3 class="specimen-name">Melanocetus Johnsonii</h3>
+                    <p class="specimen-common">Humpback Anglerfish</p>
+                    <p class="specimen-description">
+                        Symbiotic bacteria in esca (lure) produce steady bioluminescence.
+                        Uses light to attract prey in complete darkness. Wavelength: 490nm (blue-green).
+                    </p>
+                    <div class="specimen-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Depth Range</span>
+                            <span class="stat-value">300-3,000m</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Light Intensity</span>
+                            <span class="stat-value">Focused</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Pattern</span>
+                            <span class="stat-value">Steady Glow</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities -->
+    <section id="facilities" class="facilities-section">
+        <div class="section-header">
+            <h2 class="section-title">Laboratory Facilities</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="facilities-layout">
+            <div class="facility-card">
+                <div class="facility-header">
+                    <div class="facility-icon">⬣</div>
+                    <h3>Observation Dome</h3>
+                </div>
+                <p>
+                    360° reinforced acrylic viewing chamber with night-vision capabilities.
+                    Equipped with 4K recording systems and spectral analysis equipment.
+                </p>
+                <ul class="facility-features">
+                    <li>Pressure-rated to 5,000m</li>
+                    <li>Temperature-controlled environment</li>
+                    <li>Real-time organism tracking</li>
+                </ul>
+            </div>
+
+            <div class="facility-card">
+                <div class="facility-header">
+                    <div class="facility-icon">⬢</div>
+                    <h3>Containment Labs</h3>
+                </div>
+                <p>
+                    Pressure-simulation tanks maintaining exact deep-sea conditions.
+                    Specimen observation without environmental stress.
+                </p>
+                <ul class="facility-features">
+                    <li>12 isolated containment units</li>
+                    <li>Adjustable pressure: 0-600 bar</li>
+                    <li>Temperature range: 2-4°C</li>
+                </ul>
+            </div>
+
+            <div class="facility-card">
+                <div class="facility-header">
+                    <div class="facility-icon">◈</div>
+                    <h3>Genomics Suite</h3>
+                </div>
+                <p>
+                    State-of-the-art DNA sequencing and protein analysis laboratory.
+                    Specialized in bioluminescent pathway research.
+                </p>
+                <ul class="facility-features">
+                    <li>Next-gen sequencing platform</li>
+                    <li>Protein crystallography</li>
+                    <li>Enzyme synthesis chambers</li>
+                </ul>
+            </div>
+
+            <div class="facility-card">
+                <div class="facility-header">
+                    <div class="facility-icon">◇</div>
+                    <h3>Submersible Bay</h3>
+                </div>
+                <p>
+                    Deployment station for deep-sea research vessels.
+                    Wet-dock system allows direct ocean access.
+                </p>
+                <ul class="facility-features">
+                    <li>3 deep-dive submersibles</li>
+                    <li>ROV fleet (8 units)</li>
+                    <li>Rapid deployment system</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dive Team -->
+    <section id="team" class="team-section">
+        <div class="section-header">
+            <h2 class="section-title">Research Team</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="member-avatar">
+                    <div class="avatar-glow"></div>
+                    <div class="avatar-initial">DR</div>
+                </div>
+                <h3 class="member-name">Dr. Reyna Castellanos</h3>
+                <p class="member-role">Principal Investigator</p>
+                <p class="member-specialty">Marine Bioluminescence • Biochemistry</p>
+                <div class="member-stats">
+                    <div class="stat-badge">127 Publications</div>
+                    <div class="stat-badge">18 Years Experience</div>
+                </div>
+            </div>
+
+            <div class="team-member">
+                <div class="member-avatar">
+                    <div class="avatar-glow"></div>
+                    <div class="avatar-initial">MK</div>
+                </div>
+                <h3 class="member-name">Dr. Mikhail Kozlov</h3>
+                <p class="member-role">Lead Geneticist</p>
+                <p class="member-specialty">Molecular Biology • Genomic Sequencing</p>
+                <div class="member-stats">
+                    <div class="stat-badge">89 Publications</div>
+                    <div class="stat-badge">12 Years Experience</div>
+                </div>
+            </div>
+
+            <div class="team-member">
+                <div class="member-avatar">
+                    <div class="avatar-glow"></div>
+                    <div class="avatar-initial">AN</div>
+                </div>
+                <h3 class="member-name">Amara Nkosi</h3>
+                <p class="member-role">Senior Marine Biologist</p>
+                <p class="member-specialty">Deep-Sea Ecology • Species Behavior</p>
+                <div class="member-stats">
+                    <div class="stat-badge">64 Publications</div>
+                    <div class="stat-badge">15 Years Experience</div>
+                </div>
+            </div>
+
+            <div class="team-member">
+                <div class="member-avatar">
+                    <div class="avatar-glow"></div>
+                    <div class="avatar-initial">JC</div>
+                </div>
+                <h3 class="member-name">Commander Jin Chen</h3>
+                <p class="member-role">Submersible Operations</p>
+                <p class="member-specialty">Deep-Dive Pilot • Underwater Engineering</p>
+                <div class="member-stats">
+                    <div class="stat-badge">1,247 Dives</div>
+                    <div class="stat-badge">22 Years Experience</div>
+                </div>
+            </div>
+
+            <div class="team-member">
+                <div class="member-avatar">
+                    <div class="avatar-glow"></div>
+                    <div class="avatar-initial">LP</div>
+                </div>
+                <h3 class="member-name">Dr. Lars Petersen</h3>
+                <p class="member-role">Optical Systems Engineer</p>
+                <p class="member-specialty">Spectroscopy • Photonics</p>
+                <div class="member-stats">
+                    <div class="stat-badge">43 Publications</div>
+                    <div class="stat-badge">9 Years Experience</div>
+                </div>
+            </div>
+
+            <div class="team-member">
+                <div class="member-avatar">
+                    <div class="avatar-glow"></div>
+                    <div class="avatar-initial">SK</div>
+                </div>
+                <h3 class="member-name">Dr. Sakura Kimura</h3>
+                <p class="member-role">Microbiologist</p>
+                <p class="member-specialty">Symbiotic Bacteria • Bioluminescent Culture</p>
+                <div class="member-stats">
+                    <div class="stat-badge">71 Publications</div>
+                    <div class="stat-badge">11 Years Experience</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Abyssal Research Station</h4>
+                <p>Advancing our understanding of deep-sea bioluminescence through cutting-edge research and exploration.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Location</h4>
+                <p>Pacific Ocean<br>27°N, 142°W<br>Depth: 2,847 meters</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>research@abyssal-station.org<br>Emergency: Channel 16 VHF<br>+1 (555) 0-ABYSS</p>
+            </div>
+            <div class="footer-section">
+                <h4>Operations</h4>
+                <p>24/7 Research Facility<br>Established 2019<br>ISO 9001 Certified</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Abyssal Research Station Alpha. All rights reserved.</p>
+            <div class="footer-badges">
+                <span class="badge">NSF Funded</span>
+                <span class="badge">NOAA Partner</span>
+                <span class="badge">UNESCO Marine Heritage</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIDE MECHANICA :: North Sea Research Station</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Radar sweep overlay -->
+    <div class="radar-sweep"></div>
+
+    <!-- Grid overlay -->
+    <div class="grid-overlay"></div>
+
+    <!-- Alert band -->
+    <div class="alert-band">
+        <div class="alert-content">
+            <span class="alert-icon">⚠</span>
+            <span class="alert-text">ANOMALY DETECTED :: GRID-SECTOR 47N :: TIDAL VARIANCE +2.4M</span>
+            <span class="alert-icon">⚠</span>
+            <span class="alert-text">PRESSURE DIFFERENTIAL :: ZONE BRAVO-3 :: ACTIVE MONITORING</span>
+            <span class="alert-icon">⚠</span>
+            <span class="alert-text">ANOMALY DETECTED :: GRID-SECTOR 47N :: TIDAL VARIANCE +2.4M</span>
+        </div>
+    </div>
+
+    <!-- Main container -->
+    <div class="container">
+        <!-- Masthead -->
+        <header class="masthead">
+            <div class="station-id">
+                <div class="station-code">NS-047</div>
+                <div class="station-name">TIDE MECHANICA</div>
+            </div>
+            <div class="status-bar">
+                <div class="status-item">
+                    <span class="status-label">SYSTEM</span>
+                    <span class="status-value online">OPERATIONAL</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">CREW</span>
+                    <span class="status-value">12/14</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">DEPTH</span>
+                    <span class="status-value">-42.7M</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard grid -->
+        <div class="dashboard">
+            <!-- Tide map -->
+            <div class="panel tide-map-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">TIDAL PROJECTION</h2>
+                    <div class="panel-controls">
+                        <button class="dial-btn" data-dial="1"></button>
+                        <button class="dial-btn" data-dial="2"></button>
+                        <button class="dial-btn active" data-dial="3"></button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="tide-map">
+                        <svg viewBox="0 0 400 300" class="map-svg">
+                            <!-- Coastline -->
+                            <path class="coastline" d="M 50 50 Q 100 30, 150 50 T 250 50 L 250 250 Q 200 270, 150 250 T 50 250 Z" />
+
+                            <!-- Grid lines -->
+                            <g class="grid-lines">
+                                <line x1="0" y1="75" x2="400" y2="75" />
+                                <line x1="0" y1="150" x2="400" y2="150" />
+                                <line x1="0" y1="225" x2="400" y2="225" />
+                                <line x1="100" y1="0" x2="100" y2="300" />
+                                <line x1="200" y1="0" x2="200" y2="300" />
+                                <line x1="300" y1="0" x2="300" y2="300" />
+                            </g>
+
+                            <!-- Tide zones -->
+                            <circle class="tide-zone high" cx="150" cy="120" r="30" />
+                            <circle class="tide-zone medium" cx="280" cy="180" r="40" />
+                            <circle class="tide-zone low" cx="320" cy="80" r="25" />
+
+                            <!-- Station marker -->
+                            <g class="station-marker" transform="translate(150, 120)">
+                                <circle r="8" class="marker-pulse" />
+                                <circle r="4" class="marker-core" />
+                            </g>
+                        </svg>
+
+                        <div class="map-legend">
+                            <div class="legend-item">
+                                <span class="legend-color high"></span>
+                                <span class="legend-text">HIGH SURGE</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color medium"></span>
+                                <span class="legend-text">MODERATE</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color low"></span>
+                                <span class="legend-text">NOMINAL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Swell feed -->
+            <div class="panel swell-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">SWELL ANALYSIS</h2>
+                    <div class="timestamp">18:47:23 UTC</div>
+                </div>
+                <div class="panel-body">
+                    <div class="swell-feed">
+                        <div class="swell-item">
+                            <div class="swell-time">18:45</div>
+                            <div class="swell-data">
+                                <div class="swell-height">3.2M</div>
+                                <div class="swell-direction">NW 315°</div>
+                            </div>
+                            <div class="swell-graph">
+                                <div class="wave-bar" style="height: 64%"></div>
+                            </div>
+                        </div>
+                        <div class="swell-item">
+                            <div class="swell-time">18:30</div>
+                            <div class="swell-data">
+                                <div class="swell-height">2.8M</div>
+                                <div class="swell-direction">NW 310°</div>
+                            </div>
+                            <div class="swell-graph">
+                                <div class="wave-bar" style="height: 56%"></div>
+                            </div>
+                        </div>
+                        <div class="swell-item">
+                            <div class="swell-time">18:15</div>
+                            <div class="swell-data">
+                                <div class="swell-height">2.4M</div>
+                                <div class="swell-direction">N 305°</div>
+                            </div>
+                            <div class="swell-graph">
+                                <div class="wave-bar" style="height: 48%"></div>
+                            </div>
+                        </div>
+                        <div class="swell-item">
+                            <div class="swell-time">18:00</div>
+                            <div class="swell-data">
+                                <div class="swell-height">2.1M</div>
+                                <div class="swell-direction">N 300°</div>
+                            </div>
+                            <div class="swell-graph">
+                                <div class="wave-bar" style="height: 42%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Crew log -->
+            <div class="panel crew-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">CREW LOG</h2>
+                    <div class="panel-indicator"></div>
+                </div>
+                <div class="panel-body">
+                    <div class="crew-log">
+                        <div class="log-entry">
+                            <div class="log-avatar">KM</div>
+                            <div class="log-content">
+                                <div class="log-header">
+                                    <span class="log-name">K. MORRISON</span>
+                                    <span class="log-time">18:42</span>
+                                </div>
+                                <div class="log-message">Pressure sensors recalibrated. Zone Delta readings stable.</div>
+                            </div>
+                        </div>
+                        <div class="log-entry">
+                            <div class="log-avatar">TH</div>
+                            <div class="log-content">
+                                <div class="log-header">
+                                    <span class="log-name">T. HANSEN</span>
+                                    <span class="log-time">18:31</span>
+                                </div>
+                                <div class="log-message">Anomaly investigation underway. Dispatching probe to grid 47N.</div>
+                            </div>
+                        </div>
+                        <div class="log-entry">
+                            <div class="log-avatar">RL</div>
+                            <div class="log-content">
+                                <div class="log-header">
+                                    <span class="log-name">R. LARSEN</span>
+                                    <span class="log-time">18:15</span>
+                                </div>
+                                <div class="log-message">Evening shift commenced. All systems nominal.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diagnostics -->
+            <div class="panel diagnostics-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">SYSTEM DIAGNOSTICS</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="diagnostics-grid">
+                        <div class="diagnostic-item">
+                            <div class="diagnostic-label">PRESSURE</div>
+                            <div class="diagnostic-value">847 kPa</div>
+                            <div class="diagnostic-bar">
+                                <div class="diagnostic-fill" style="width: 78%"></div>
+                            </div>
+                        </div>
+                        <div class="diagnostic-item">
+                            <div class="diagnostic-label">TEMPERATURE</div>
+                            <div class="diagnostic-value">4.2°C</div>
+                            <div class="diagnostic-bar">
+                                <div class="diagnostic-fill" style="width: 42%"></div>
+                            </div>
+                        </div>
+                        <div class="diagnostic-item">
+                            <div class="diagnostic-label">SALINITY</div>
+                            <div class="diagnostic-value">35.4 PSU</div>
+                            <div class="diagnostic-bar">
+                                <div class="diagnostic-fill" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div class="diagnostic-item">
+                            <div class="diagnostic-label">TURBIDITY</div>
+                            <div class="diagnostic-value">12.7 NTU</div>
+                            <div class="diagnostic-bar">
+                                <div class="diagnostic-fill" style="width: 65%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Anomalies tape -->
+            <div class="panel anomalies-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">ANOMALY FEED</h2>
+                    <div class="anomaly-count">3 ACTIVE</div>
+                </div>
+                <div class="panel-body">
+                    <div class="anomalies-tape">
+                        <div class="anomaly-item critical">
+                            <div class="anomaly-icon">!</div>
+                            <div class="anomaly-details">
+                                <div class="anomaly-code">ANM-47N-03</div>
+                                <div class="anomaly-desc">Tidal variance +2.4m in grid sector 47N</div>
+                                <div class="anomaly-time">Detected: 17:23 UTC</div>
+                            </div>
+                            <div class="anomaly-status">ACTIVE</div>
+                        </div>
+                        <div class="anomaly-item warning">
+                            <div class="anomaly-icon">!</div>
+                            <div class="anomaly-details">
+                                <div class="anomaly-code">ANM-B3-02</div>
+                                <div class="anomaly-desc">Pressure differential in Zone Bravo-3</div>
+                                <div class="anomaly-time">Detected: 16:54 UTC</div>
+                            </div>
+                            <div class="anomaly-status">MONITOR</div>
+                        </div>
+                        <div class="anomaly-item warning">
+                            <div class="anomaly-icon">!</div>
+                            <div class="anomaly-details">
+                                <div class="anomaly-code">ANM-D1-01</div>
+                                <div class="anomaly-desc">Sensor calibration drift in Delta-1</div>
+                                <div class="anomaly-time">Detected: 16:12 UTC</div>
+                            </div>
+                            <div class="anomaly-status">RESOLVED</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Control toggles -->
+            <div class="panel controls-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">MANUAL CONTROLS</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="controls-grid">
+                        <div class="control-group">
+                            <label class="toggle-label">PROBE ARRAY</label>
+                            <button class="toggle-switch active" data-control="probe">
+                                <span class="toggle-slider"></span>
+                            </button>
+                        </div>
+                        <div class="control-group">
+                            <label class="toggle-label">SONAR SCAN</label>
+                            <button class="toggle-switch active" data-control="sonar">
+                                <span class="toggle-slider"></span>
+                            </button>
+                        </div>
+                        <div class="control-group">
+                            <label class="toggle-label">DATA RELAY</label>
+                            <button class="toggle-switch" data-control="relay">
+                                <span class="toggle-slider"></span>
+                            </button>
+                        </div>
+                        <div class="control-group">
+                            <label class="toggle-label">AUXILIARY</label>
+                            <button class="toggle-switch" data-control="aux">
+                                <span class="toggle-slider"></span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="dial-controls">
+                        <div class="dial-control">
+                            <div class="dial" data-dial="depth">
+                                <div class="dial-inner">
+                                    <div class="dial-notch"></div>
+                                </div>
+                            </div>
+                            <div class="dial-label">DEPTH</div>
+                        </div>
+                        <div class="dial-control">
+                            <div class="dial" data-dial="sensitivity">
+                                <div class="dial-inner">
+                                    <div class="dial-notch"></div>
+                                </div>
+                            </div>
+                            <div class="dial-label">SENSITIVITY</div>
+                        </div>
+                        <div class="dial-control">
+                            <div class="dial" data-dial="range">
+                                <div class="dial-inner">
+                                    <div class="dial-notch"></div>
+                                </div>
+                            </div>
+                            <div class="dial-label">RANGE</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <span class="footer-label">FACILITY</span>
+                    <span class="footer-value">North Sea Research Station NS-047</span>
+                </div>
+                <div class="footer-section">
+                    <span class="footer-label">COORDINATES</span>
+                    <span class="footer-value">57.2°N 3.4°E</span>
+                </div>
+                <div class="footer-section">
+                    <span class="footer-label">UPTIME</span>
+                    <span class="footer-value">847:23:14</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

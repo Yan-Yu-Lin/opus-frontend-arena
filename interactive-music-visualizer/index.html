@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEBULA | Audio Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@100;300;600&family=JetBrains+Mono:wght@300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="grain-overlay"></div>
+
+    <canvas id="visualizer"></canvas>
+
+    <header class="header">
+        <div class="logo">
+            <span class="logo-mark"></span>
+            <span class="logo-text">NEBULA</span>
+        </div>
+        <div class="status-indicator">
+            <span class="status-dot"></span>
+            <span class="status-text">STANDBY</span>
+        </div>
+    </header>
+
+    <main class="controls-panel">
+        <div class="controls-inner">
+            <div class="control-group primary-controls">
+                <button id="startBtn" class="btn btn-primary" aria-label="Start visualizer">
+                    <svg class="btn-icon play-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="5,3 19,12 5,21"/>
+                    </svg>
+                    <svg class="btn-icon pause-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <rect x="5" y="3" width="4" height="18"/>
+                        <rect x="15" y="3" width="4" height="18"/>
+                    </svg>
+                    <span class="btn-text">INITIATE</span>
+                </button>
+
+                <button id="modeBtn" class="btn btn-secondary" aria-label="Toggle mode">
+                    <span class="mode-indicator">
+                        <span class="mode-mic">MIC</span>
+                        <span class="mode-demo">DEMO</span>
+                    </span>
+                </button>
+            </div>
+
+            <div class="control-group slider-controls">
+                <div class="slider-container">
+                    <label class="slider-label">
+                        <span class="label-text">SENSITIVITY</span>
+                        <span class="label-value" id="sensitivityValue">1.0x</span>
+                    </label>
+                    <input type="range" id="sensitivity" class="slider" min="0.2" max="3" step="0.1" value="1">
+                    <div class="slider-track"></div>
+                </div>
+
+                <div class="slider-container">
+                    <label class="slider-label">
+                        <span class="label-text">PARTICLE DENSITY</span>
+                        <span class="label-value" id="densityValue">500</span>
+                    </label>
+                    <input type="range" id="density" class="slider" min="100" max="1500" step="50" value="500">
+                    <div class="slider-track"></div>
+                </div>
+
+                <div class="slider-container">
+                    <label class="slider-label">
+                        <span class="label-text">CHAOS</span>
+                        <span class="label-value" id="chaosValue">50%</span>
+                    </label>
+                    <input type="range" id="chaos" class="slider" min="0" max="100" step="5" value="50">
+                    <div class="slider-track"></div>
+                </div>
+            </div>
+
+            <div class="control-group visualization-modes">
+                <span class="group-label">RENDER MODE</span>
+                <div class="mode-buttons">
+                    <button class="mode-btn active" data-mode="nebula">NEBULA</button>
+                    <button class="mode-btn" data-mode="aurora">AURORA</button>
+                    <button class="mode-btn" data-mode="pulse">PULSE</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="frequency-display">
+            <div class="freq-bars" id="freqBars"></div>
+            <div class="freq-labels">
+                <span>SUB</span>
+                <span>BASS</span>
+                <span>LOW</span>
+                <span>MID</span>
+                <span>HIGH</span>
+                <span>ULTRA</span>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="audio-level">
+            <span class="level-label">AMPLITUDE</span>
+            <div class="level-meter">
+                <div class="level-fill" id="levelFill"></div>
+            </div>
+            <span class="level-db" id="levelDb">-60 dB</span>
+        </div>
+        <div class="frame-counter">
+            <span id="fps">60</span> FPS
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

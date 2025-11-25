@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunset Tides Beach Bar & Grill - Paradise Found</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Pacifico&family=Righteous&family=Titan+One&family=Archivo+Black&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Wave Background Animation -->
+    <div class="ocean-waves">
+        <div class="wave wave-1"></div>
+        <div class="wave wave-2"></div>
+        <div class="wave wave-3"></div>
+    </div>
+
+    <!-- Floating Tiki Elements -->
+    <div class="floating-elements">
+        <div class="palm-leaf palm-1">🌴</div>
+        <div class="palm-leaf palm-2">🥥</div>
+        <div class="palm-leaf palm-3">🍹</div>
+        <div class="palm-leaf palm-4">🌺</div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-text">Sunset Tides</span>
+                <span class="logo-tagline">Beach Bar & Grill</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#hero" class="nav-link">Home</a></li>
+                <li><a href="#cocktails" class="nav-link">Cocktails</a></li>
+                <li><a href="#food" class="nav-link">Food</a></li>
+                <li><a href="#events" class="nav-link">Events</a></li>
+                <li><a href="#location" class="nav-link">Location</a></li>
+            </ul>
+            <button class="music-toggle" id="musicToggle">
+                <span class="music-icon">🎵</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-stamp">EST. 2024</div>
+            <h1 class="hero-title">
+                <span class="title-line-1">Paradise</span>
+                <span class="title-line-2">Found</span>
+            </h1>
+            <p class="hero-subtitle">Where the sun melts into the sea & the drinks are always cold</p>
+            <div class="hero-badges">
+                <div class="badge">🌅 Sunset Views</div>
+                <div class="badge">🍹 Handcrafted Cocktails</div>
+                <div class="badge">🎵 Live Music</div>
+            </div>
+            <button class="cta-button">
+                <span class="cta-text">Explore Menu</span>
+                <span class="cta-icon">→</span>
+            </button>
+        </div>
+        <div class="hero-decoration">
+            <div class="sun-circle"></div>
+        </div>
+    </section>
+
+    <!-- Happy Hour Banner -->
+    <section class="happy-hour-banner">
+        <div class="banner-content">
+            <div class="banner-icon">⚡</div>
+            <div class="banner-text">
+                <h3>HAPPY HOUR PARADISE</h3>
+                <p>4PM - 7PM Daily • 50% Off All Cocktails • $5 Appetizers • Sunset Guarantee</p>
+            </div>
+            <div class="banner-icon">⚡</div>
+        </div>
+    </section>
+
+    <!-- Cocktails Section -->
+    <section class="cocktails-section" id="cocktails">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="title-decoration">✦</span>
+                Signature Cocktails
+                <span class="title-decoration">✦</span>
+            </h2>
+            <p class="section-subtitle">Mixed with love, served with a sunset</p>
+        </div>
+
+        <div class="cocktails-grid">
+            <div class="cocktail-card" data-color="#FF6B35">
+                <div class="cocktail-glass">🍹</div>
+                <h3 class="cocktail-name">Mango Tango Sunset</h3>
+                <p class="cocktail-desc">Fresh mango purée, coconut rum, lime, passion fruit foam</p>
+                <span class="cocktail-price">$14</span>
+                <div class="cocktail-tag">BESTSELLER</div>
+            </div>
+
+            <div class="cocktail-card" data-color="#00D9FF">
+                <div class="cocktail-glass">🥥</div>
+                <h3 class="cocktail-name">Turquoise Wave</h3>
+                <p class="cocktail-desc">Blue curaçao, coconut cream, pineapple, served in fresh coconut</p>
+                <span class="cocktail-price">$16</span>
+                <div class="cocktail-tag">SIGNATURE</div>
+            </div>
+
+            <div class="cocktail-card" data-color="#FF1654">
+                <div class="cocktail-glass">🍓</div>
+                <h3 class="cocktail-name">Hibiscus Dream</h3>
+                <p class="cocktail-desc">Hibiscus-infused vodka, strawberry, elderflower, champagne</p>
+                <span class="cocktail-price">$15</span>
+                <div class="cocktail-tag">NEW</div>
+            </div>
+
+            <div class="cocktail-card" data-color="#FFD23F">
+                <div class="cocktail-glass">🍋</div>
+                <h3 class="cocktail-name">Golden Palms</h3>
+                <p class="cocktail-desc">Aged rum, fresh pineapple, turmeric, honey, lime</p>
+                <span class="cocktail-price">$13</span>
+                <div class="cocktail-tag">SPICY</div>
+            </div>
+
+            <div class="cocktail-card" data-color="#9D4EDD">
+                <div class="cocktail-glass">🌺</div>
+                <h3 class="cocktail-name">Purple Paradise</h3>
+                <p class="cocktail-desc">Butterfly pea gin, lychee, violet liqueur, tonic</p>
+                <span class="cocktail-price">$14</span>
+                <div class="cocktail-tag">MAGICAL</div>
+            </div>
+
+            <div class="cocktail-card" data-color="#06FFA5">
+                <div class="cocktail-glass">🥃</div>
+                <h3 class="cocktail-name">Tiki Thunder</h3>
+                <p class="cocktail-desc">Dark rum, overproof rum, orgeat, citrus, served flaming</p>
+                <span class="cocktail-price">$17</span>
+                <div class="cocktail-tag">STRONG</div>
+            </div>
+
+            <div class="cocktail-card" data-color="#FF8C42">
+                <div class="cocktail-glass">🍑</div>
+                <h3 class="cocktail-name">Coral Crush</h3>
+                <p class="cocktail-desc">Peach schnapps, guava juice, prosecco, fresh mint</p>
+                <span class="cocktail-price">$12</span>
+                <div class="cocktail-tag">REFRESHING</div>
+            </div>
+
+            <div class="cocktail-card" data-color="#00E5E5">
+                <div class="cocktail-glass">🌊</div>
+                <h3 class="cocktail-name">Ocean Breeze</h3>
+                <p class="cocktail-desc">Mezcal, cucumber, jalapeño, agave, sea salt rim</p>
+                <span class="cocktail-price">$15</span>
+                <div class="cocktail-tag">SMOKY</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Section -->
+    <section class="food-section" id="food">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="title-decoration">★</span>
+                Beach Grill Favorites
+                <span class="title-decoration">★</span>
+            </h2>
+            <p class="section-subtitle">Fresh catches & island flavors</p>
+        </div>
+
+        <div class="food-menu">
+            <div class="menu-column">
+                <h3 class="menu-category">From the Grill</h3>
+                <div class="menu-item">
+                    <div class="item-header">
+                        <h4 class="item-name">Coconut Lime Shrimp Skewers</h4>
+                        <span class="item-price">$18</span>
+                    </div>
+                    <p class="item-desc">Grilled jumbo shrimp, coconut marinade, lime aioli</p>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header">
+                        <h4 class="item-name">Jerk Chicken Platter</h4>
+                        <span class="item-price">$22</span>
+                    </div>
+                    <p class="item-desc">Spicy jerk-rubbed chicken, pineapple salsa, rice & beans</p>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header">
+                        <h4 class="item-name">Mahi-Mahi Fish Tacos</h4>
+                        <span class="item-price">$16</span>
+                    </div>
+                    <p class="item-desc">Blackened mahi, mango slaw, avocado crema, three tacos</p>
+                </div>
+                <div class="menu-item featured">
+                    <div class="item-header">
+                        <h4 class="item-name">Surf & Turf Paradise</h4>
+                        <span class="item-price">$32</span>
+                    </div>
+                    <p class="item-desc">Grilled ribeye, lobster tail, garlic butter, tropical veg</p>
+                    <span class="featured-badge">CHEF'S SPECIAL</span>
+                </div>
+            </div>
+
+            <div class="menu-column">
+                <h3 class="menu-category">Small Plates & Shares</h3>
+                <div class="menu-item">
+                    <div class="item-header">
+                        <h4 class="item-name">Poke Bowl</h4>
+                        <span class="item-price">$15</span>
+                    </div>
+                    <p class="item-desc">Ahi tuna, edamame, avocado, sesame, soy ginger dressing</p>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header">
+                        <h4 class="item-name">Loaded Nachos Grande</h4>
+                        <span class="item-price">$14</span>
+                    </div>
+                    <p class="item-desc">Chorizo, black beans, jalapeños, cheese, guac, sour cream</p>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header">
+                        <h4 class="item-name">Crispy Calamari</h4>
+                        <span class="item-price">$13</span>
+                    </div>
+                    <p class="item-desc">Fried squid rings, spicy mayo, lemon wedges</p>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header">
+                        <h4 class="item-name">Tropical Fruit Platter</h4>
+                        <span class="item-price">$12</span>
+                    </div>
+                    <p class="item-desc">Pineapple, mango, papaya, dragon fruit, chili lime salt</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events-section" id="events">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="title-decoration">♫</span>
+                Live Music & Events
+                <span class="title-decoration">♫</span>
+            </h2>
+            <p class="section-subtitle">Every night is a celebration</p>
+        </div>
+
+        <div class="events-grid">
+            <div class="event-card">
+                <div class="event-day">MONDAY</div>
+                <div class="event-name">Reggae Nights</div>
+                <div class="event-time">7PM - 10PM</div>
+                <div class="event-detail">Island vibes with DJ Marley</div>
+            </div>
+
+            <div class="event-card highlight">
+                <div class="event-day">TUESDAY</div>
+                <div class="event-name">Taco Tuesday</div>
+                <div class="event-time">5PM - 9PM</div>
+                <div class="event-detail">$2 tacos + live acoustic</div>
+            </div>
+
+            <div class="event-card">
+                <div class="event-day">WEDNESDAY</div>
+                <div class="event-name">Wine Down</div>
+                <div class="event-time">6PM - 9PM</div>
+                <div class="event-detail">Half-price wine bottles</div>
+            </div>
+
+            <div class="event-card">
+                <div class="event-day">THURSDAY</div>
+                <div class="event-name">Sunset Jazz</div>
+                <div class="event-time">6:30PM - 9:30PM</div>
+                <div class="event-detail">Live jazz quartet</div>
+            </div>
+
+            <div class="event-card highlight">
+                <div class="event-day">FRIDAY</div>
+                <div class="event-name">Beach Party</div>
+                <div class="event-time">8PM - 12AM</div>
+                <div class="event-detail">DJ + fire dancers</div>
+            </div>
+
+            <div class="event-card highlight">
+                <div class="event-day">SATURDAY</div>
+                <div class="event-name">Surf & Sound</div>
+                <div class="event-time">2PM - 11PM</div>
+                <div class="event-detail">Live bands all day</div>
+            </div>
+
+            <div class="event-card">
+                <div class="event-day">SUNDAY</div>
+                <div class="event-name">Brunch Beats</div>
+                <div class="event-time">11AM - 3PM</div>
+                <div class="event-detail">Bottomless mimosas</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location-section" id="location">
+        <div class="location-content">
+            <div class="location-info">
+                <h2 class="section-title">Find Your Paradise</h2>
+                <div class="info-block">
+                    <div class="info-icon">📍</div>
+                    <div class="info-text">
+                        <h4>Location</h4>
+                        <p>2500 Oceanfront Drive<br>Paradise Cove, CA 90265</p>
+                    </div>
+                </div>
+                <div class="info-block">
+                    <div class="info-icon">🕐</div>
+                    <div class="info-text">
+                        <h4>Hours</h4>
+                        <p>Mon-Thu: 11AM - 11PM<br>Fri-Sun: 11AM - 1AM</p>
+                    </div>
+                </div>
+                <div class="info-block">
+                    <div class="info-icon">📞</div>
+                    <div class="info-text">
+                        <h4>Contact</h4>
+                        <p>(555) 789-TIKI<br>info@sunsettides.com</p>
+                    </div>
+                </div>
+                <div class="info-block">
+                    <div class="info-icon">🏖️</div>
+                    <div class="info-text">
+                        <h4>Beach Access</h4>
+                        <p>Direct beach access<br>Free parking with validation</p>
+                    </div>
+                </div>
+            </div>
+            <div class="location-map">
+                <div class="map-placeholder">
+                    <div class="map-marker">📍</div>
+                    <p class="map-text">Sunset Tides Beach Bar & Grill</p>
+                    <p class="map-subtext">Right on the sand • Can't miss us</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 class="footer-logo">Sunset Tides</h3>
+                <p class="footer-tagline">Where every hour is happy hour</p>
+                <div class="social-links">
+                    <a href="#" class="social-link">Instagram</a>
+                    <a href="#" class="social-link">Facebook</a>
+                    <a href="#" class="social-link">TikTok</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#cocktails">Cocktails</a></li>
+                    <li><a href="#food">Food Menu</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#location">Location</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Newsletter</h4>
+                <p>Get weekly specials & event updates</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="your@email.com" class="newsletter-input">
+                    <button class="newsletter-button">→</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Sunset Tides Beach Bar & Grill. All rights reserved. • Made with ❤️ and rum</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

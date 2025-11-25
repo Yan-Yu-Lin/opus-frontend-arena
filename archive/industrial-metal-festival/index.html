@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEEL FORGE FESTIVAL 2025 | Industrial Metal Uprising</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Bebas+Neue&family=Oswald:wght@700&family=Teko:wght@700&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="fireCanvas"></canvas>
+    <canvas id="sparksCanvas"></canvas>
+
+    <div class="noise-overlay"></div>
+    <div class="scan-lines"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-layers">
+            <div class="concrete-texture"></div>
+            <div class="rust-overlay"></div>
+            <div class="smoke-effect"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="glitch-container">
+                <h1 class="festival-title" data-text="STEEL FORGE">
+                    <span class="metal-shine">STEEL FORGE</span>
+                </h1>
+            </div>
+
+            <div class="subtitle-container">
+                <div class="chain-left"></div>
+                <h2 class="festival-subtitle">INDUSTRIAL METAL UPRISING</h2>
+                <div class="chain-right"></div>
+            </div>
+
+            <div class="festival-date">
+                <div class="date-block">
+                    <span class="date-day">JUNE 20-21</span>
+                    <span class="date-year">2025</span>
+                </div>
+                <div class="location-block">
+                    <span class="venue-icon">⚙</span>
+                    <span class="venue-name">IRON FOUNDRY COMPLEX</span>
+                    <span class="venue-city">DETROIT, MI</span>
+                </div>
+            </div>
+
+            <div class="countdown-wrapper">
+                <div class="countdown" id="countdown">
+                    <div class="countdown-block">
+                        <span class="countdown-value" id="days">000</span>
+                        <span class="countdown-label">DAYS</span>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-block">
+                        <span class="countdown-value" id="hours">00</span>
+                        <span class="countdown-label">HOURS</span>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-block">
+                        <span class="countdown-value" id="minutes">00</span>
+                        <span class="countdown-label">MINUTES</span>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-block">
+                        <span class="countdown-value" id="seconds">00</span>
+                        <span class="countdown-label">SECONDS</span>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#tickets" class="cta-button">
+                <span class="button-bg"></span>
+                <span class="button-text">SECURE YOUR ENTRY</span>
+                <span class="button-sparks"></span>
+            </a>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="chain-link"></div>
+            <span>DESCEND</span>
+        </div>
+    </section>
+
+    <!-- Lineup Section -->
+    <section class="lineup" id="lineup">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="title-bg">LINEUP</span>
+                <span class="title-overlay">LINEUP</span>
+            </h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="lineup-grid">
+            <div class="band-card" data-band="1">
+                <div class="band-image-wrapper">
+                    <div class="band-image" style="background: linear-gradient(135deg, #1a0000 0%, #4a0000 100%);">
+                        <div class="band-logo">RAMMSTEIN</div>
+                    </div>
+                    <div class="band-overlay"></div>
+                    <div class="sparks-overlay"></div>
+                </div>
+                <div class="band-info">
+                    <h3 class="band-name">RAMMSTEIN</h3>
+                    <p class="band-genre">NEUE DEUTSCHE HÄRTE</p>
+                    <div class="band-time">
+                        <span class="time-icon">⚡</span>
+                        <span>DAY 1 • 21:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="band-card" data-band="2">
+                <div class="band-image-wrapper">
+                    <div class="band-image" style="background: linear-gradient(135deg, #0a0a0a 0%, #2d2d2d 100%);">
+                        <div class="band-logo">MINISTRY</div>
+                    </div>
+                    <div class="band-overlay"></div>
+                    <div class="sparks-overlay"></div>
+                </div>
+                <div class="band-info">
+                    <h3 class="band-name">MINISTRY</h3>
+                    <p class="band-genre">INDUSTRIAL METAL</p>
+                    <div class="band-time">
+                        <span class="time-icon">⚡</span>
+                        <span>DAY 1 • 19:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="band-card" data-band="3">
+                <div class="band-image-wrapper">
+                    <div class="band-image" style="background: linear-gradient(135deg, #1a0a00 0%, #4a2000 100%);">
+                        <div class="band-logo">NINE INCH NAILS</div>
+                    </div>
+                    <div class="band-overlay"></div>
+                    <div class="sparks-overlay"></div>
+                </div>
+                <div class="band-info">
+                    <h3 class="band-name">NINE INCH NAILS</h3>
+                    <p class="band-genre">INDUSTRIAL ROCK</p>
+                    <div class="band-time">
+                        <span class="time-icon">⚡</span>
+                        <span>DAY 2 • 21:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="band-card" data-band="4">
+                <div class="band-image-wrapper">
+                    <div class="band-image" style="background: linear-gradient(135deg, #000a1a 0%, #00204a 100%);">
+                        <div class="band-logo">FEAR FACTORY</div>
+                    </div>
+                    <div class="band-overlay"></div>
+                    <div class="sparks-overlay"></div>
+                </div>
+                <div class="band-info">
+                    <h3 class="band-name">FEAR FACTORY</h3>
+                    <p class="band-genre">INDUSTRIAL DEATH METAL</p>
+                    <div class="band-time">
+                        <span class="time-icon">⚡</span>
+                        <span>DAY 1 • 17:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="band-card" data-band="5">
+                <div class="band-image-wrapper">
+                    <div class="band-image" style="background: linear-gradient(135deg, #1a0000 0%, #3d0a0a 100%);">
+                        <div class="band-logo">GODFLESH</div>
+                    </div>
+                    <div class="band-overlay"></div>
+                    <div class="sparks-overlay"></div>
+                </div>
+                <div class="band-info">
+                    <h3 class="band-name">GODFLESH</h3>
+                    <p class="band-genre">INDUSTRIAL METAL</p>
+                    <div class="band-time">
+                        <span class="time-icon">⚡</span>
+                        <span>DAY 2 • 19:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="band-card" data-band="6">
+                <div class="band-image-wrapper">
+                    <div class="band-image" style="background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);">
+                        <div class="band-logo">STATIC-X</div>
+                    </div>
+                    <div class="band-overlay"></div>
+                    <div class="sparks-overlay"></div>
+                </div>
+                <div class="band-info">
+                    <h3 class="band-name">STATIC-X</h3>
+                    <p class="band-genre">INDUSTRIAL METAL</p>
+                    <div class="band-time">
+                        <span class="time-icon">⚡</span>
+                        <span>DAY 2 • 17:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="band-card" data-band="7">
+                <div class="band-image-wrapper">
+                    <div class="band-image" style="background: linear-gradient(135deg, #1a1000 0%, #3d2a00 100%);">
+                        <div class="band-logo">KILLING JOKE</div>
+                    </div>
+                    <div class="band-overlay"></div>
+                    <div class="sparks-overlay"></div>
+                </div>
+                <div class="band-info">
+                    <h3 class="band-name">KILLING JOKE</h3>
+                    <p class="band-genre">POST-PUNK INDUSTRIAL</p>
+                    <div class="band-time">
+                        <span class="time-icon">⚡</span>
+                        <span>DAY 1 • 15:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="band-card" data-band="8">
+                <div class="band-image-wrapper">
+                    <div class="band-image" style="background: linear-gradient(135deg, #0a0a0a 0%, #2a0a0a 100%);">
+                        <div class="band-logo">SKINNY PUPPY</div>
+                    </div>
+                    <div class="band-overlay"></div>
+                    <div class="sparks-overlay"></div>
+                </div>
+                <div class="band-info">
+                    <h3 class="band-name">SKINNY PUPPY</h3>
+                    <p class="band-genre">INDUSTRIAL ELECTRO</p>
+                    <div class="band-time">
+                        <span class="time-icon">⚡</span>
+                        <span>DAY 2 • 15:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="band-card" data-band="9">
+                <div class="band-image-wrapper">
+                    <div class="band-image" style="background: linear-gradient(135deg, #0d0000 0%, #2d0000 100%);">
+                        <div class="band-logo">COMBICHRIST</div>
+                    </div>
+                    <div class="band-overlay"></div>
+                    <div class="sparks-overlay"></div>
+                </div>
+                <div class="band-info">
+                    <h3 class="band-name">COMBICHRIST</h3>
+                    <p class="band-genre">AGGROTECH</p>
+                    <div class="band-time">
+                        <span class="time-icon">⚡</span>
+                        <span>DAY 1 • 13:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="band-card" data-band="10">
+                <div class="band-image-wrapper">
+                    <div class="band-image" style="background: linear-gradient(135deg, #000d0d 0%, #001a1a 100%);">
+                        <div class="band-logo">FRONT 242</div>
+                    </div>
+                    <div class="band-overlay"></div>
+                    <div class="sparks-overlay"></div>
+                </div>
+                <div class="band-info">
+                    <h3 class="band-name">FRONT 242</h3>
+                    <p class="band-genre">EBM PIONEERS</p>
+                    <div class="band-time">
+                        <span class="time-icon">⚡</span>
+                        <span>DAY 2 • 13:00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section class="schedule" id="schedule">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="title-bg">TIMETABLE</span>
+                <span class="title-overlay">TIMETABLE</span>
+            </h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="schedule-container">
+            <div class="day-schedule">
+                <div class="day-header">
+                    <h3>DAY 01</h3>
+                    <p>JUNE 20, 2025</p>
+                </div>
+                <div class="schedule-timeline">
+                    <div class="timeline-item">
+                        <span class="time">13:00</span>
+                        <div class="timeline-connector"></div>
+                        <span class="band">COMBICHRIST</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="time">15:00</span>
+                        <div class="timeline-connector"></div>
+                        <span class="band">KILLING JOKE</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="time">17:00</span>
+                        <div class="timeline-connector"></div>
+                        <span class="band">FEAR FACTORY</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="time">19:00</span>
+                        <div class="timeline-connector"></div>
+                        <span class="band">MINISTRY</span>
+                    </div>
+                    <div class="timeline-item headliner">
+                        <span class="time">21:00</span>
+                        <div class="timeline-connector"></div>
+                        <span class="band">RAMMSTEIN</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-schedule">
+                <div class="day-header">
+                    <h3>DAY 02</h3>
+                    <p>JUNE 21, 2025</p>
+                </div>
+                <div class="schedule-timeline">
+                    <div class="timeline-item">
+                        <span class="time">13:00</span>
+                        <div class="timeline-connector"></div>
+                        <span class="band">FRONT 242</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="time">15:00</span>
+                        <div class="timeline-connector"></div>
+                        <span class="band">SKINNY PUPPY</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="time">17:00</span>
+                        <div class="timeline-connector"></div>
+                        <span class="band">STATIC-X</span>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="time">19:00</span>
+                        <div class="timeline-connector"></div>
+                        <span class="band">GODFLESH</span>
+                    </div>
+                    <div class="timeline-item headliner">
+                        <span class="time">21:00</span>
+                        <div class="timeline-connector"></div>
+                        <span class="band">NINE INCH NAILS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tickets Section -->
+    <section class="tickets" id="tickets">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="title-bg">TICKETS</span>
+                <span class="title-overlay">TICKETS</span>
+            </h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="tickets-grid">
+            <div class="ticket-card">
+                <div class="ticket-header">
+                    <h3>SINGLE DAY</h3>
+                    <div class="ticket-price">
+                        <span class="currency">$</span>
+                        <span class="amount">149</span>
+                    </div>
+                </div>
+                <ul class="ticket-features">
+                    <li><span class="check">✓</span> Access to all stages</li>
+                    <li><span class="check">✓</span> One day entry</li>
+                    <li><span class="check">✓</span> Festival merchandise access</li>
+                    <li><span class="check">✓</span> Food & beverage vendors</li>
+                </ul>
+                <button class="ticket-button">
+                    <span class="btn-text">PURCHASE</span>
+                </button>
+            </div>
+
+            <div class="ticket-card featured">
+                <div class="featured-badge">BEST VALUE</div>
+                <div class="ticket-header">
+                    <h3>WEEKEND PASS</h3>
+                    <div class="ticket-price">
+                        <span class="currency">$</span>
+                        <span class="amount">249</span>
+                    </div>
+                </div>
+                <ul class="ticket-features">
+                    <li><span class="check">✓</span> Access to all stages</li>
+                    <li><span class="check">✓</span> Both days entry</li>
+                    <li><span class="check">✓</span> Priority merchandise access</li>
+                    <li><span class="check">✓</span> Food & beverage vendors</li>
+                    <li><span class="check">✓</span> Commemorative festival pass</li>
+                </ul>
+                <button class="ticket-button">
+                    <span class="btn-text">PURCHASE</span>
+                </button>
+            </div>
+
+            <div class="ticket-card">
+                <div class="ticket-header">
+                    <h3>VIP FORGE</h3>
+                    <div class="ticket-price">
+                        <span class="currency">$</span>
+                        <span class="amount">499</span>
+                    </div>
+                </div>
+                <ul class="ticket-features">
+                    <li><span class="check">✓</span> VIP viewing area</li>
+                    <li><span class="check">✓</span> Both days entry</li>
+                    <li><span class="check">✓</span> Exclusive merchandise</li>
+                    <li><span class="check">✓</span> Premium food & drinks</li>
+                    <li><span class="check">✓</span> Meet & greet opportunities</li>
+                    <li><span class="check">✓</span> Private restroom facilities</li>
+                </ul>
+                <button class="ticket-button">
+                    <span class="btn-text">PURCHASE</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="ticket-notice">
+            <p>⚠ ALL SALES FINAL • NO REFUNDS • 18+ EVENT • VALID ID REQUIRED</p>
+        </div>
+    </section>
+
+    <!-- Venue Section -->
+    <section class="venue" id="venue">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="title-bg">VENUE</span>
+                <span class="title-overlay">VENUE</span>
+            </h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="venue-content">
+            <div class="venue-info">
+                <h3 class="venue-name">IRON FOUNDRY COMPLEX</h3>
+                <p class="venue-address">
+                    <span class="address-icon">📍</span>
+                    4500 Industrial Parkway<br>
+                    Detroit, Michigan 48201
+                </p>
+
+                <div class="venue-details">
+                    <div class="detail-item">
+                        <span class="detail-label">CAPACITY</span>
+                        <span class="detail-value">50,000</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">STAGES</span>
+                        <span class="detail-value">2 MAIN</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">PARKING</span>
+                        <span class="detail-value">ON-SITE</span>
+                    </div>
+                </div>
+
+                <div class="venue-description">
+                    <p>Located in Detroit's historic industrial district, the Iron Foundry Complex is a massive outdoor venue surrounded by raw concrete, exposed steel beams, and authentic industrial architecture. This former manufacturing site has been transformed into the ultimate setting for heavy industrial music.</p>
+                </div>
+
+                <div class="venue-amenities">
+                    <h4>FACILITIES</h4>
+                    <ul>
+                        <li>Multiple bar stations</li>
+                        <li>Food vendor court</li>
+                        <li>Merchandise pavilion</li>
+                        <li>Medical station</li>
+                        <li>Coat check available</li>
+                        <li>ATM machines on-site</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="venue-map">
+                <div class="map-placeholder">
+                    <div class="map-overlay">
+                        <div class="map-pin">📍</div>
+                        <p class="map-label">IRON FOUNDRY COMPLEX</p>
+                        <p class="map-sublabel">Detroit, MI</p>
+                    </div>
+                </div>
+
+                <div class="directions">
+                    <h4>TRANSPORTATION</h4>
+                    <div class="transport-options">
+                        <div class="transport-item">
+                            <span class="transport-icon">🚇</span>
+                            <span>Metro: Industrial Line</span>
+                        </div>
+                        <div class="transport-item">
+                            <span class="transport-icon">🚌</span>
+                            <span>Bus: Routes 12, 34, 56</span>
+                        </div>
+                        <div class="transport-item">
+                            <span class="transport-icon">🚗</span>
+                            <span>Parking: $25/day</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Merchandise Section -->
+    <section class="merchandise" id="merch">
+        <div class="section-header">
+            <h2 class="section-title">
+                <span class="title-bg">MERCH</span>
+                <span class="title-overlay">MERCH</span>
+            </h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="merch-grid">
+            <div class="merch-item">
+                <div class="merch-image">
+                    <div class="product-visual tshirt"></div>
+                    <div class="merch-hover-effect"></div>
+                </div>
+                <div class="merch-info">
+                    <h4>STEEL FORGE TEE</h4>
+                    <p class="merch-price">$35</p>
+                </div>
+            </div>
+
+            <div class="merch-item">
+                <div class="merch-image">
+                    <div class="product-visual hoodie"></div>
+                    <div class="merch-hover-effect"></div>
+                </div>
+                <div class="merch-info">
+                    <h4>INDUSTRIAL HOODIE</h4>
+                    <p class="merch-price">$65</p>
+                </div>
+            </div>
+
+            <div class="merch-item">
+                <div class="merch-image">
+                    <div class="product-visual poster"></div>
+                    <div class="merch-hover-effect"></div>
+                </div>
+                <div class="merch-info">
+                    <h4>LINEUP POSTER</h4>
+                    <p class="merch-price">$25</p>
+                </div>
+            </div>
+
+            <div class="merch-item">
+                <div class="merch-image">
+                    <div class="product-visual patch"></div>
+                    <div class="merch-hover-effect"></div>
+                </div>
+                <div class="merch-info">
+                    <h4>EMBROIDERED PATCH</h4>
+                    <p class="merch-price">$15</p>
+                </div>
+            </div>
+        </div>
+
+        <p class="merch-notice">PRE-ORDER NOW • PICK UP AT FESTIVAL OR SHIP AFTER EVENT</p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>STEEL FORGE</h3>
+                <p>INDUSTRIAL METAL UPRISING</p>
+            </div>
+
+            <div class="footer-links">
+                <div class="link-column">
+                    <h4>INFO</h4>
+                    <a href="#lineup">Lineup</a>
+                    <a href="#schedule">Schedule</a>
+                    <a href="#venue">Venue</a>
+                    <a href="#tickets">Tickets</a>
+                </div>
+                <div class="link-column">
+                    <h4>SUPPORT</h4>
+                    <a href="#">FAQ</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Accessibility</a>
+                    <a href="#">Safety</a>
+                </div>
+                <div class="link-column">
+                    <h4>LEGAL</h4>
+                    <a href="#">Terms</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Refund Policy</a>
+                </div>
+            </div>
+
+            <div class="footer-social">
+                <h4>FOLLOW</h4>
+                <div class="social-icons">
+                    <a href="#" class="social-link">FB</a>
+                    <a href="#" class="social-link">IG</a>
+                    <a href="#" class="social-link">TW</a>
+                    <a href="#" class="social-link">YT</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 STEEL FORGE FESTIVAL. ALL RIGHTS RESERVED.</p>
+            <p class="footer-warning">⚠ EXTREME VOLUME • EAR PROTECTION RECOMMENDED</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

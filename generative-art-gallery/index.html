@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Atelier | Generative Art Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="noise-overlay"></div>
+
+    <header class="site-header">
+        <div class="logo">
+            <span class="logo-text">Digital Atelier</span>
+            <span class="logo-sub">Generative Art Gallery</span>
+        </div>
+        <nav class="gallery-nav">
+            <button class="nav-btn active" data-art="perlin">Terrain</button>
+            <button class="nav-btn" data-art="particles">Particles</button>
+            <button class="nav-btn" data-art="fractal">Fractals</button>
+            <button class="nav-btn" data-art="flowfield">Flow Field</button>
+        </nav>
+        <button class="controls-toggle" aria-label="Toggle controls">
+            <span class="toggle-icon"></span>
+        </button>
+    </header>
+
+    <main class="gallery-main">
+        <section class="artwork-display">
+            <div class="canvas-frame">
+                <div class="frame-corner frame-corner--tl"></div>
+                <div class="frame-corner frame-corner--tr"></div>
+                <div class="frame-corner frame-corner--bl"></div>
+                <div class="frame-corner frame-corner--br"></div>
+                <canvas id="artCanvas"></canvas>
+                <div class="canvas-glow"></div>
+            </div>
+
+            <div class="artwork-info">
+                <h1 class="artwork-title">Perlin Terrain</h1>
+                <p class="artwork-description">Procedural landscape generated through layered noise functions, creating organic elevation patterns reminiscent of natural topography.</p>
+                <div class="artwork-meta">
+                    <span class="meta-item">Seed: <span id="seedDisplay">---</span></span>
+                    <span class="meta-divider">|</span>
+                    <span class="meta-item">Resolution: <span id="resDisplay">---</span></span>
+                </div>
+            </div>
+        </section>
+
+        <aside class="controls-panel" aria-hidden="true">
+            <div class="panel-header">
+                <h2 class="panel-title">Parameters</h2>
+                <button class="panel-close" aria-label="Close panel">&times;</button>
+            </div>
+
+            <div class="panel-content">
+                <div class="control-section mobile-nav-section">
+                    <h3 class="section-label">Art Type</h3>
+                    <div class="mobile-nav-options">
+                        <button class="mobile-nav-btn active" data-art="perlin">Terrain</button>
+                        <button class="mobile-nav-btn" data-art="particles">Particles</button>
+                        <button class="mobile-nav-btn" data-art="fractal">Fractals</button>
+                        <button class="mobile-nav-btn" data-art="flowfield">Flow Field</button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3 class="section-label">Color Palette</h3>
+                    <div class="palette-options">
+                        <button class="palette-btn active" data-palette="dusk">Dusk</button>
+                        <button class="palette-btn" data-palette="aurora">Aurora</button>
+                        <button class="palette-btn" data-palette="ember">Ember</button>
+                        <button class="palette-btn" data-palette="ocean">Ocean</button>
+                        <button class="palette-btn" data-palette="mono">Mono</button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3 class="section-label">Primary Controls</h3>
+
+                    <div class="slider-group">
+                        <label class="slider-label">
+                            <span class="label-text">Scale</span>
+                            <span class="label-value" id="scaleValue">50</span>
+                        </label>
+                        <input type="range" class="custom-slider" id="scaleSlider" min="10" max="200" value="50">
+                    </div>
+
+                    <div class="slider-group">
+                        <label class="slider-label">
+                            <span class="label-text">Complexity</span>
+                            <span class="label-value" id="complexityValue">4</span>
+                        </label>
+                        <input type="range" class="custom-slider" id="complexitySlider" min="1" max="8" value="4">
+                    </div>
+
+                    <div class="slider-group">
+                        <label class="slider-label">
+                            <span class="label-text">Speed</span>
+                            <span class="label-value" id="speedValue">1.0</span>
+                        </label>
+                        <input type="range" class="custom-slider" id="speedSlider" min="0" max="30" value="10">
+                    </div>
+
+                    <div class="slider-group">
+                        <label class="slider-label">
+                            <span class="label-text">Density</span>
+                            <span class="label-value" id="densityValue">100</span>
+                        </label>
+                        <input type="range" class="custom-slider" id="densitySlider" min="20" max="500" value="100">
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3 class="section-label">Effects</h3>
+
+                    <div class="toggle-group">
+                        <label class="toggle-label">
+                            <span class="label-text">Animation</span>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="animationToggle" checked>
+                                <span class="toggle-slider"></span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="toggle-group">
+                        <label class="toggle-label">
+                            <span class="label-text">Glow Effect</span>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="glowToggle" checked>
+                                <span class="toggle-slider"></span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="toggle-group">
+                        <label class="toggle-label">
+                            <span class="label-text">Trail Persistence</span>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="trailToggle">
+                                <span class="toggle-slider"></span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="control-actions">
+                    <button class="action-btn action-btn--primary" id="regenerateBtn">
+                        <span class="btn-icon">&#x21bb;</span>
+                        Regenerate
+                    </button>
+                    <button class="action-btn action-btn--secondary" id="saveBtn">
+                        <span class="btn-icon">&#x2193;</span>
+                        Save Image
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="site-footer">
+        <p class="footer-text">Press <kbd>Space</kbd> to regenerate | <kbd>P</kbd> to toggle panel | <kbd>1-4</kbd> to switch art</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

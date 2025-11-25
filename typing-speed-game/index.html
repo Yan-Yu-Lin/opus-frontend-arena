@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TYPEX // Speed Terminal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="noise"></div>
+
+    <main class="terminal">
+        <header class="terminal-header">
+            <div class="terminal-title">
+                <span class="title-bracket">[</span>
+                <span class="title-text">TYPEX</span>
+                <span class="title-bracket">]</span>
+            </div>
+            <div class="terminal-subtitle">SPEED TERMINAL v2.0</div>
+            <div class="status-bar">
+                <span class="status-indicator"></span>
+                <span class="status-text">SYSTEM READY</span>
+            </div>
+        </header>
+
+        <!-- Start Screen -->
+        <section id="start-screen" class="screen active">
+            <div class="start-content">
+                <div class="ascii-art">
+╔════════════════════════════════════════╗
+║  ████████╗██╗   ██╗██████╗ ███████╗   ║
+║  ╚══██╔══╝╚██╗ ██╔╝██╔══██╗██╔════╝   ║
+║     ██║    ╚████╔╝ ██████╔╝█████╗     ║
+║     ██║     ╚██╔╝  ██╔═══╝ ██╔══╝     ║
+║     ██║      ██║   ██║     ███████╗   ║
+║     ╚═╝      ╚═╝   ╚═╝     ╚══════╝   ║
+╚════════════════════════════════════════╝
+                </div>
+                <p class="instruction-text">> SELECT DURATION TO BEGIN_</p>
+
+                <div class="duration-selector">
+                    <button class="duration-btn" data-duration="30">
+                        <span class="duration-value">30</span>
+                        <span class="duration-unit">SEC</span>
+                    </button>
+                    <button class="duration-btn active" data-duration="60">
+                        <span class="duration-value">60</span>
+                        <span class="duration-unit">SEC</span>
+                    </button>
+                    <button class="duration-btn" data-duration="120">
+                        <span class="duration-value">120</span>
+                        <span class="duration-unit">SEC</span>
+                    </button>
+                </div>
+
+                <button id="start-btn" class="action-btn">
+                    <span class="btn-icon">▶</span>
+                    <span class="btn-text">INITIALIZE</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Game Screen -->
+        <section id="game-screen" class="screen">
+            <div class="stats-panel">
+                <div class="stat-box">
+                    <span class="stat-label">TIME</span>
+                    <span id="timer" class="stat-value timer-value">60</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">WPM</span>
+                    <span id="wpm" class="stat-value">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">ACC</span>
+                    <span id="accuracy" class="stat-value">100<span class="stat-unit">%</span></span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">CHARS</span>
+                    <span id="chars" class="stat-value">0</span>
+                </div>
+            </div>
+
+            <div class="typing-area">
+                <div class="quote-display" id="quote-display">
+                    <!-- Quote characters will be inserted here -->
+                </div>
+                <div class="input-wrapper">
+                    <span class="prompt-symbol">></span>
+                    <input
+                        type="text"
+                        id="typing-input"
+                        class="typing-input"
+                        autocomplete="off"
+                        autocorrect="off"
+                        autocapitalize="off"
+                        spellcheck="false"
+                        placeholder="type here to begin..."
+                    >
+                    <span class="cursor-blink">█</span>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="results-screen" class="screen">
+            <div class="results-content">
+                <div class="results-header">
+                    <span class="results-label">// TEST COMPLETE</span>
+                    <div class="results-grade" id="grade">A+</div>
+                </div>
+
+                <div class="results-grid">
+                    <div class="result-card primary">
+                        <span class="result-icon">⚡</span>
+                        <span class="result-value" id="final-wpm">0</span>
+                        <span class="result-label">WORDS/MIN</span>
+                    </div>
+                    <div class="result-card">
+                        <span class="result-icon">◎</span>
+                        <span class="result-value" id="final-accuracy">0%</span>
+                        <span class="result-label">ACCURACY</span>
+                    </div>
+                    <div class="result-card">
+                        <span class="result-icon">█</span>
+                        <span class="result-value" id="final-chars">0</span>
+                        <span class="result-label">CHARACTERS</span>
+                    </div>
+                    <div class="result-card">
+                        <span class="result-icon">✗</span>
+                        <span class="result-value" id="final-errors">0</span>
+                        <span class="result-label">ERRORS</span>
+                    </div>
+                </div>
+
+                <div class="results-breakdown">
+                    <div class="breakdown-row">
+                        <span class="breakdown-label">Raw Speed</span>
+                        <span class="breakdown-value" id="raw-wpm">0 WPM</span>
+                    </div>
+                    <div class="breakdown-row">
+                        <span class="breakdown-label">Correct Characters</span>
+                        <span class="breakdown-value" id="correct-chars">0</span>
+                    </div>
+                    <div class="breakdown-row">
+                        <span class="breakdown-label">Test Duration</span>
+                        <span class="breakdown-value" id="test-duration">60s</span>
+                    </div>
+                </div>
+
+                <div class="results-actions">
+                    <button id="restart-btn" class="action-btn">
+                        <span class="btn-icon">↻</span>
+                        <span class="btn-text">RETRY</span>
+                    </button>
+                    <button id="home-btn" class="action-btn secondary">
+                        <span class="btn-icon">◀</span>
+                        <span class="btn-text">MENU</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="terminal-footer">
+            <span class="footer-text">ESC to reset | TAB to restart</span>
+            <span class="footer-version">BUILD 2024.11</span>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

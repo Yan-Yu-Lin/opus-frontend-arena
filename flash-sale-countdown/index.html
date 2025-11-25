@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAISON NOIR | Private Sale Event</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Bebas+Neue&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Decorative Art Deco lines -->
+    <div class="deco-line deco-line-1"></div>
+    <div class="deco-line deco-line-2"></div>
+    <div class="deco-corner deco-corner-tl"></div>
+    <div class="deco-corner deco-corner-tr"></div>
+    <div class="deco-corner deco-corner-bl"></div>
+    <div class="deco-corner deco-corner-br"></div>
+
+    <!-- Floating Cart -->
+    <div class="floating-cart" id="floatingCart">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 6h15l-1.5 9h-12z"/>
+            <circle cx="9" cy="20" r="1"/>
+            <circle cx="18" cy="20" r="1"/>
+            <path d="M6 6L5 3H2"/>
+        </svg>
+        <span class="cart-count" id="cartCount">0</span>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="brand">
+            <span class="brand-name">MAISON NOIR</span>
+            <span class="brand-tagline">Curated Luxury</span>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-badge">
+            <span class="badge-text">PRIVATE INVITATION</span>
+        </div>
+
+        <h1 class="hero-title">
+            <span class="title-line title-line-1">THE</span>
+            <span class="title-line title-line-2">MIDNIGHT</span>
+            <span class="title-line title-line-3">COLLECTION</span>
+        </h1>
+
+        <div class="hero-subtitle">
+            <span class="subtitle-deco"></span>
+            <span class="subtitle-text">Exclusive 48-Hour Sale Event</span>
+            <span class="subtitle-deco"></span>
+        </div>
+
+        <!-- Countdown Timer -->
+        <div class="countdown-wrapper">
+            <div class="countdown-label">TIME REMAINING</div>
+            <div class="countdown" id="countdown">
+                <div class="countdown-block">
+                    <div class="countdown-number-wrapper">
+                        <span class="countdown-number" id="days">00</span>
+                    </div>
+                    <span class="countdown-unit">DAYS</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-block">
+                    <div class="countdown-number-wrapper">
+                        <span class="countdown-number" id="hours">00</span>
+                    </div>
+                    <span class="countdown-unit">HOURS</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-block">
+                    <div class="countdown-number-wrapper">
+                        <span class="countdown-number" id="minutes">00</span>
+                    </div>
+                    <span class="countdown-unit">MINUTES</span>
+                </div>
+                <div class="countdown-separator">:</div>
+                <div class="countdown-block">
+                    <div class="countdown-number-wrapper">
+                        <span class="countdown-number" id="seconds">00</span>
+                    </div>
+                    <span class="countdown-unit">SECONDS</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>DISCOVER THE COLLECTION</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="filter-container">
+            <div class="filter-group">
+                <label class="filter-label">CATEGORY</label>
+                <div class="filter-buttons" id="categoryFilter">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="accessories">Accessories</button>
+                    <button class="filter-btn" data-filter="apparel">Apparel</button>
+                    <button class="filter-btn" data-filter="home">Home</button>
+                    <button class="filter-btn" data-filter="beauty">Beauty</button>
+                </div>
+            </div>
+            <div class="filter-group">
+                <label class="filter-label">SORT BY</label>
+                <div class="filter-buttons" id="sortFilter">
+                    <button class="filter-btn active" data-sort="featured">Featured</button>
+                    <button class="filter-btn" data-sort="price-low">Price: Low</button>
+                    <button class="filter-btn" data-sort="price-high">Price: High</button>
+                    <button class="filter-btn" data-sort="discount">Discount %</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products-section">
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be injected by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-deco"></div>
+        <p class="footer-text">This is an exclusive sale for members only. Prices valid while supplies last.</p>
+        <div class="footer-brand">MAISON NOIR</div>
+    </footer>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2 class="cart-title">YOUR SELECTION</h2>
+            <button class="cart-close" id="cartClose">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items injected by JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>TOTAL</span>
+                <span id="cartTotal">$0</span>
+            </div>
+            <button class="checkout-btn">PROCEED TO CHECKOUT</button>
+        </div>
+    </aside>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+        </span>
+        <span class="toast-message" id="toastMessage">Added to cart</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

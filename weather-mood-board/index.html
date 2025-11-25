@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Mood Board</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="atmosphere">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="grain"></div>
+  </div>
+
+  <main class="container">
+    <header class="header">
+      <p class="tagline">atmospheric conditions</p>
+      <h1 class="title">Weather<br><span class="title-accent">Mood</span></h1>
+    </header>
+
+    <section class="weather-card glass" id="weatherCard">
+      <div class="weather-icon" id="weatherIcon">
+        <svg viewBox="0 0 100 100" class="icon-svg">
+          <circle cx="50" cy="50" r="20" class="sun-core"/>
+          <g class="sun-rays">
+            <line x1="50" y1="15" x2="50" y2="5"/>
+            <line x1="50" y1="95" x2="50" y2="85"/>
+            <line x1="15" y1="50" x2="5" y2="50"/>
+            <line x1="95" y1="50" x2="85" y2="50"/>
+            <line x1="25" y1="25" x2="18" y2="18"/>
+            <line x1="75" y1="75" x2="82" y2="82"/>
+            <line x1="25" y1="75" x2="18" y2="82"/>
+            <line x1="75" y1="25" x2="82" y2="18"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="weather-info">
+        <div class="temperature">
+          <span class="temp-value" id="tempValue">23</span>
+          <span class="temp-unit">°C</span>
+        </div>
+        <p class="condition" id="condition">Clear Skies</p>
+        <p class="location" id="location">Loading location...</p>
+      </div>
+
+      <div class="weather-details">
+        <div class="detail-item">
+          <span class="detail-label">Humidity</span>
+          <span class="detail-value" id="humidity">62%</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Wind</span>
+          <span class="detail-value" id="wind">12 km/h</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Feels Like</span>
+          <span class="detail-value" id="feelsLike">21°</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="mood-section">
+      <h2 class="section-title">Today's Mood</h2>
+      <div class="mood-grid">
+        <button class="mood-btn glass active" data-mood="serene">
+          <span class="mood-emoji">🌿</span>
+          <span class="mood-label">Serene</span>
+        </button>
+        <button class="mood-btn glass" data-mood="energetic">
+          <span class="mood-emoji">⚡</span>
+          <span class="mood-label">Energetic</span>
+        </button>
+        <button class="mood-btn glass" data-mood="cozy">
+          <span class="mood-emoji">☕</span>
+          <span class="mood-label">Cozy</span>
+        </button>
+        <button class="mood-btn glass" data-mood="dreamy">
+          <span class="mood-emoji">🌙</span>
+          <span class="mood-label">Dreamy</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="quote-section glass" id="quoteSection">
+      <blockquote class="quote" id="quote">
+        "The weather is perfect for staying present."
+      </blockquote>
+      <p class="quote-mood" id="quoteMood">— for serene moments</p>
+    </section>
+
+    <section class="forecast-section">
+      <h2 class="section-title">Week Ahead</h2>
+      <div class="forecast-track" id="forecastTrack">
+        <!-- Forecast items injected by JS -->
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sugar Cloud Cafe - Kawaii Dessert Heaven</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Floating sparkles background -->
+    <div class="sparkles-container" id="sparkles"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">☁️</span>
+                <span class="logo-text">Sugar Cloud</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#visit">Visit Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-blob blob-1"></div>
+        <div class="hero-blob blob-2"></div>
+        <div class="hero-blob blob-3"></div>
+
+        <div class="hero-content">
+            <div class="hero-badge">Est. 2024 ⭐ Handmade with Love</div>
+            <h1 class="hero-title">
+                <span class="title-line">Welcome to</span>
+                <span class="title-main">Sugar Cloud</span>
+                <span class="title-subtitle">Kawaii Dessert Cafe ✨</span>
+            </h1>
+            <p class="hero-description">
+                Where every bite is a fluffy dream and every sip is pure magic!
+                Step into our pastel paradise filled with the sweetest treats and cutest vibes.
+            </p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">
+                    <span>Explore Menu</span>
+                    <span class="btn-icon">🍰</span>
+                </a>
+                <a href="#visit" class="btn btn-secondary">
+                    <span>Find Us</span>
+                    <span class="btn-icon">📍</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-decorations">
+            <div class="float-emoji" style="--delay: 0s; --x: 10%; --y: 20%;">🌸</div>
+            <div class="float-emoji" style="--delay: 0.5s; --x: 85%; --y: 15%;">✨</div>
+            <div class="float-emoji" style="--delay: 1s; --x: 15%; --y: 70%;">🍓</div>
+            <div class="float-emoji" style="--delay: 1.5s; --x: 90%; --y: 65%;">🌟</div>
+            <div class="float-emoji" style="--delay: 2s; --x: 50%; --y: 80%;">💖</div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu">
+        <div class="section-header">
+            <div class="section-badge">Our Dreamy Treats</div>
+            <h2 class="section-title">Magical Menu ✨</h2>
+            <p class="section-description">Handcrafted daily with the finest ingredients and a sprinkle of kawaii magic!</p>
+        </div>
+
+        <div class="menu-container">
+            <!-- Cakes Category -->
+            <div class="menu-category">
+                <h3 class="category-title">
+                    <span class="category-icon">🎂</span>
+                    <span>Cloud Cakes</span>
+                </h3>
+                <div class="menu-grid">
+                    <div class="menu-item" data-category="cake">
+                        <div class="menu-item-image">
+                            <div class="item-badge">Bestseller</div>
+                            <div class="kawaii-face happy"></div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h4 class="item-name">Unicorn Dream Cake</h4>
+                            <p class="item-description">Rainbow layers with cotton candy frosting & edible glitter</p>
+                            <div class="item-footer">
+                                <span class="item-price">$8.50</span>
+                                <button class="item-love">💗</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-category="cake">
+                        <div class="menu-item-image">
+                            <div class="kawaii-face smile"></div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h4 class="item-name">Strawberry Cloud</h4>
+                            <p class="item-description">Fluffy vanilla sponge with fresh strawberry cream clouds</p>
+                            <div class="item-footer">
+                                <span class="item-price">$7.50</span>
+                                <button class="item-love">💗</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-category="cake">
+                        <div class="menu-item-image">
+                            <div class="kawaii-face blush"></div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h4 class="item-name">Matcha Star Cake</h4>
+                            <p class="item-description">Green tea heaven with white chocolate stars & mochi</p>
+                            <div class="item-footer">
+                                <span class="item-price">$8.00</span>
+                                <button class="item-love">💗</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-category="cake">
+                        <div class="menu-item-image">
+                            <div class="item-badge">New!</div>
+                            <div class="kawaii-face excited"></div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h4 class="item-name">Lavender Moonlight</h4>
+                            <p class="item-description">Delicate lavender cake with honey buttercream & stars</p>
+                            <div class="item-footer">
+                                <span class="item-price">$8.50</span>
+                                <button class="item-love">💗</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pastries Category -->
+            <div class="menu-category">
+                <h3 class="category-title">
+                    <span class="category-icon">🥐</span>
+                    <span>Sweet Bites</span>
+                </h3>
+                <div class="menu-grid">
+                    <div class="menu-item" data-category="pastry">
+                        <div class="menu-item-image">
+                            <div class="kawaii-face happy"></div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h4 class="item-name">Peach Blossom Tart</h4>
+                            <p class="item-description">Buttery tart with peach custard & candied flowers</p>
+                            <div class="item-footer">
+                                <span class="item-price">$6.00</span>
+                                <button class="item-love">💗</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-category="pastry">
+                        <div class="menu-item-image">
+                            <div class="kawaii-face smile"></div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h4 class="item-name">Bear Hug Macarons</h4>
+                            <p class="item-description">Assorted flavors shaped like tiny teddy bear hugs</p>
+                            <div class="item-footer">
+                                <span class="item-price">$5.50</span>
+                                <button class="item-love">💗</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-category="pastry">
+                        <div class="menu-item-image">
+                            <div class="item-badge">Bestseller</div>
+                            <div class="kawaii-face excited"></div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h4 class="item-name">Rainbow Cookie Stack</h4>
+                            <p class="item-description">6 colorful cookies with surprise centers & sprinkles</p>
+                            <div class="item-footer">
+                                <span class="item-price">$7.00</span>
+                                <button class="item-love">💗</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-category="pastry">
+                        <div class="menu-item-image">
+                            <div class="kawaii-face blush"></div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h4 class="item-name">Pudding Parfait</h4>
+                            <p class="item-description">Layers of custard, fruit jelly & whipped cream clouds</p>
+                            <div class="item-footer">
+                                <span class="item-price">$6.50</span>
+                                <button class="item-love">💗</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drinks Category -->
+            <div class="menu-category">
+                <h3 class="category-title">
+                    <span class="category-icon">🧋</span>
+                    <span>Magical Drinks</span>
+                </h3>
+                <div class="menu-grid">
+                    <div class="menu-item" data-category="drink">
+                        <div class="menu-item-image">
+                            <div class="item-badge">New!</div>
+                            <div class="kawaii-face happy"></div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h4 class="item-name">Galaxy Bubble Tea</h4>
+                            <p class="item-description">Color-changing butterfly pea tea with star-shaped boba</p>
+                            <div class="item-footer">
+                                <span class="item-price">$6.50</span>
+                                <button class="item-love">💗</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-category="drink">
+                        <div class="menu-item-image">
+                            <div class="kawaii-face smile"></div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h4 class="item-name">Pink Cotton Latte</h4>
+                            <p class="item-description">Strawberry latte topped with pink cotton candy cloud</p>
+                            <div class="item-footer">
+                                <span class="item-price">$5.50</span>
+                                <button class="item-love">💗</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-category="drink">
+                        <div class="menu-item-image">
+                            <div class="item-badge">Bestseller</div>
+                            <div class="kawaii-face excited"></div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h4 class="item-name">Unicorn Hot Chocolate</h4>
+                            <p class="item-description">White chocolate rainbow swirl with marshmallow stars</p>
+                            <div class="item-footer">
+                                <span class="item-price">$6.00</span>
+                                <button class="item-love">💗</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="menu-item" data-category="drink">
+                        <div class="menu-item-image">
+                            <div class="kawaii-face blush"></div>
+                        </div>
+                        <div class="menu-item-content">
+                            <h4 class="item-name">Lavender Lemonade</h4>
+                            <p class="item-description">Sparkling lavender lemonade with edible flowers</p>
+                            <div class="item-footer">
+                                <span class="item-price">$5.00</span>
+                                <button class="item-love">💗</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="section-header">
+            <div class="section-badge">Sweet Moments</div>
+            <h2 class="section-title">Photo Gallery 📸</h2>
+            <p class="section-description">A peek into our colorful world of kawaii treats!</p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item" style="--i: 1">
+                <div class="gallery-image pink-gradient">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">🍰</span>
+                        <p class="gallery-caption">Dreamy Strawberry Cake</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item" style="--i: 2">
+                <div class="gallery-image mint-gradient">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">🍵</span>
+                        <p class="gallery-caption">Matcha Moments</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item" style="--i: 3">
+                <div class="gallery-image lavender-gradient">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">🧁</span>
+                        <p class="gallery-caption">Lavender Cupcakes</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item" style="--i: 4">
+                <div class="gallery-image peach-gradient">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">🍑</span>
+                        <p class="gallery-caption">Peachy Paradise</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item" style="--i: 5">
+                <div class="gallery-image rainbow-gradient">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">🌈</span>
+                        <p class="gallery-caption">Rainbow Delights</p>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item" style="--i: 6">
+                <div class="gallery-image blue-gradient">
+                    <div class="gallery-overlay">
+                        <span class="gallery-icon">🧋</span>
+                        <p class="gallery-caption">Bubble Tea Bar</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-blob blob-pink"></div>
+        <div class="about-blob blob-mint"></div>
+
+        <div class="about-container">
+            <div class="about-content">
+                <div class="section-badge">Our Story</div>
+                <h2 class="section-title">Where Dreams Meet Desserts 💫</h2>
+                <div class="about-text">
+                    <p>
+                        Sugar Cloud Cafe was born from a simple dream: to create a magical space where
+                        kawaii culture meets artisanal desserts. Our founder, inspired by Tokyo's vibrant
+                        Harajuku district and the joy of childhood wonder, set out to craft not just treats,
+                        but experiences that make hearts flutter and faces smile.
+                    </p>
+                    <p>
+                        Every dessert we create is a tiny work of art, lovingly handmade with premium ingredients
+                        and decorated with our signature kawaii style. From our fluffy cloud cakes to our
+                        rainbow-swirled drinks, each item is designed to transport you to a world of pastel
+                        perfection and pure happiness.
+                    </p>
+                    <p>
+                        We believe that food should be an adventure for all the senses. That's why our cafe
+                        is filled with soft colors, gentle music, and the sweet aroma of freshly baked goods.
+                        It's a haven for dreamers, artists, and anyone who believes in the magic of a
+                        perfectly crafted dessert.
+                    </p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Unique Treats</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Handmade Daily</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">∞</div>
+                        <div class="stat-label">Kawaii Vibes</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-features">
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3 class="feature-title">Premium Ingredients</h3>
+                    <p class="feature-description">We source the finest ingredients from around the world to ensure every bite is magical.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3 class="feature-title">Artisanal Crafting</h3>
+                    <p class="feature-description">Each dessert is carefully handcrafted by our talented pastry artists with love and precision.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💖</div>
+                    <h3 class="feature-title">Kawaii Culture</h3>
+                    <p class="feature-description">We celebrate Japanese kawaii culture in everything we create, from recipes to ambiance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visit Section -->
+    <section id="visit" class="visit">
+        <div class="section-header">
+            <div class="section-badge">Come Say Hi!</div>
+            <h2 class="section-title">Visit Our Cafe 🏡</h2>
+            <p class="section-description">Step into our pastel paradise and let the magic begin!</p>
+        </div>
+
+        <div class="visit-container">
+            <div class="visit-info">
+                <div class="info-card">
+                    <div class="info-icon">📍</div>
+                    <div class="info-content">
+                        <h3 class="info-title">Location</h3>
+                        <p class="info-text">123 Rainbow Avenue<br>Kawaii District, Sweet City<br>SC 12345</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🕐</div>
+                    <div class="info-content">
+                        <h3 class="info-title">Hours</h3>
+                        <p class="info-text">
+                            Monday - Friday: 9:00 AM - 8:00 PM<br>
+                            Saturday - Sunday: 10:00 AM - 9:00 PM<br>
+                            <em>Last order 30 mins before closing</em>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">📞</div>
+                    <div class="info-content">
+                        <h3 class="info-title">Contact</h3>
+                        <p class="info-text">
+                            Phone: (555) 123-4567<br>
+                            Email: hello@sugarcloud.cafe<br>
+                            Instagram: @sugarcloudcafe
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="instagram-section">
+                <h3 class="instagram-title">Follow Our Sweet Journey 📷</h3>
+                <div class="instagram-grid">
+                    <div class="instagram-item pink-bg">
+                        <div class="instagram-overlay">
+                            <span class="instagram-icon">💗</span>
+                        </div>
+                    </div>
+                    <div class="instagram-item mint-bg">
+                        <div class="instagram-overlay">
+                            <span class="instagram-icon">🌸</span>
+                        </div>
+                    </div>
+                    <div class="instagram-item lavender-bg">
+                        <div class="instagram-overlay">
+                            <span class="instagram-icon">✨</span>
+                        </div>
+                    </div>
+                    <div class="instagram-item peach-bg">
+                        <div class="instagram-overlay">
+                            <span class="instagram-icon">🍑</span>
+                        </div>
+                    </div>
+                    <div class="instagram-item yellow-bg">
+                        <div class="instagram-overlay">
+                            <span class="instagram-icon">⭐</span>
+                        </div>
+                    </div>
+                    <div class="instagram-item blue-bg">
+                        <div class="instagram-overlay">
+                            <span class="instagram-icon">🦋</span>
+                        </div>
+                    </div>
+                </div>
+                <a href="#" class="instagram-link">
+                    <span>@sugarcloudcafe</span>
+                    <span class="link-arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo">
+                    <span class="logo-icon">☁️</span>
+                    <span class="logo-text">Sugar Cloud</span>
+                </div>
+                <p class="footer-tagline">Where every day is a sweet celebration!</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4 class="footer-heading">Menu</h4>
+                    <ul>
+                        <li><a href="#menu">Cakes</a></li>
+                        <li><a href="#menu">Pastries</a></li>
+                        <li><a href="#menu">Drinks</a></li>
+                        <li><a href="#menu">Special Orders</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-heading">About</h4>
+                    <ul>
+                        <li><a href="#about">Our Story</a></li>
+                        <li><a href="#visit">Location</a></li>
+                        <li><a href="#visit">Contact</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4 class="footer-heading">Connect</h4>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">TikTok</a></li>
+                        <li><a href="#">Pinterest</a></li>
+                        <li><a href="#">Newsletter</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Sugar Cloud Cafe. Made with love and magic ✨💖</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

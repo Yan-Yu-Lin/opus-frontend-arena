@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alexandra Voss | Visual Artist & Creative Director</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor">
+        <div class="cursor-inner"></div>
+        <div class="cursor-outer"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <a href="#" class="nav-logo" data-hover>AV</a>
+        <div class="nav-links">
+            <a href="#work" class="nav-link" data-hover>Work</a>
+            <a href="#about" class="nav-link" data-hover>About</a>
+            <a href="#contact" class="nav-link" data-hover>Contact</a>
+        </div>
+        <button class="nav-menu-btn" id="menuBtn" data-hover>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <a href="#work" class="mobile-link" data-hover>Work</a>
+            <a href="#about" class="mobile-link" data-hover>About</a>
+            <a href="#contact" class="mobile-link" data-hover>Contact</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-text" aria-hidden="true">
+            <span>CREATIVE</span>
+        </div>
+        <div class="hero-content">
+            <div class="hero-title-wrapper">
+                <h1 class="hero-title">
+                    <span class="hero-title-line" data-reveal>
+                        <span class="hero-title-word">Alexandra</span>
+                    </span>
+                    <span class="hero-title-line" data-reveal>
+                        <span class="hero-title-word italic">Voss</span>
+                    </span>
+                </h1>
+            </div>
+            <div class="hero-subtitle-wrapper" data-reveal>
+                <p class="hero-subtitle">Visual Artist & Creative Director</p>
+                <p class="hero-location">Based in Los Angeles, CA</p>
+            </div>
+        </div>
+        <div class="hero-scroll" data-reveal>
+            <span class="hero-scroll-text">Scroll to explore</span>
+            <div class="hero-scroll-line"></div>
+        </div>
+        <div class="hero-year" data-reveal>2024</div>
+    </section>
+
+    <!-- Work Section -->
+    <section class="work" id="work">
+        <div class="section-header">
+            <span class="section-number" data-reveal>01</span>
+            <h2 class="section-title" data-reveal>Selected Works</h2>
+        </div>
+
+        <div class="projects-grid">
+            <!-- Project 1 -->
+            <article class="project" data-project="1" data-reveal>
+                <div class="project-image-wrapper" data-hover>
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&q=80"
+                         alt="Abstract geometric art with flowing shapes"
+                         class="project-image">
+                    <div class="project-overlay">
+                        <span class="project-view">View Project</span>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Ethereal Forms</h3>
+                    <span class="project-category">Digital Art / 2024</span>
+                </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="project" data-project="2" data-reveal>
+                <div class="project-image-wrapper" data-hover>
+                    <img src="https://images.unsplash.com/photo-1493863641943-9b68992a8d07?w=800&q=80"
+                         alt="Fashion photography with dramatic lighting"
+                         class="project-image">
+                    <div class="project-overlay">
+                        <span class="project-view">View Project</span>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Velvet Shadows</h3>
+                    <span class="project-category">Photography / 2024</span>
+                </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article class="project" data-project="3" data-reveal>
+                <div class="project-image-wrapper" data-hover>
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80"
+                         alt="Minimalist interior design"
+                         class="project-image">
+                    <div class="project-overlay">
+                        <span class="project-view">View Project</span>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Void Spaces</h3>
+                    <span class="project-category">Interior Design / 2023</span>
+                </div>
+            </article>
+
+            <!-- Project 4 -->
+            <article class="project" data-project="4" data-reveal>
+                <div class="project-image-wrapper" data-hover>
+                    <img src="https://images.unsplash.com/photo-1549490349-8643362247b5?w=800&q=80"
+                         alt="Abstract liquid art"
+                         class="project-image">
+                    <div class="project-overlay">
+                        <span class="project-view">View Project</span>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Liquid Dreams</h3>
+                    <span class="project-category">Mixed Media / 2023</span>
+                </div>
+            </article>
+
+            <!-- Project 5 -->
+            <article class="project" data-project="5" data-reveal>
+                <div class="project-image-wrapper" data-hover>
+                    <img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=800&q=80"
+                         alt="Brand identity mockup"
+                         class="project-image">
+                    <div class="project-overlay">
+                        <span class="project-view">View Project</span>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Noir Collective</h3>
+                    <span class="project-category">Branding / 2023</span>
+                </div>
+            </article>
+
+            <!-- Project 6 -->
+            <article class="project" data-project="6" data-reveal>
+                <div class="project-image-wrapper" data-hover>
+                    <img src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?w=800&q=80"
+                         alt="Abstract colorful gradients"
+                         class="project-image">
+                    <div class="project-overlay">
+                        <span class="project-view">View Project</span>
+                    </div>
+                </div>
+                <div class="project-info">
+                    <h3 class="project-title">Chromatic Shift</h3>
+                    <span class="project-category">Digital Art / 2023</span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-parallax-bg" data-parallax data-speed="0.3">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1400&q=80"
+                 alt="Dramatic mountain landscape"
+                 class="about-bg-image">
+        </div>
+        <div class="about-content">
+            <div class="section-header">
+                <span class="section-number" data-reveal>02</span>
+                <h2 class="section-title" data-reveal>About</h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-image-wrapper" data-reveal>
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&q=80"
+                         alt="Portrait of Alexandra Voss"
+                         class="about-image">
+                    <div class="about-image-frame"></div>
+                </div>
+                <div class="about-text">
+                    <p class="about-intro" data-reveal>
+                        I create visual experiences that blur the line between art and design.
+                    </p>
+                    <p class="about-bio" data-reveal>
+                        With over a decade of experience in visual arts and creative direction,
+                        I've collaborated with brands, galleries, and publications worldwide.
+                        My work explores the tension between chaos and order, finding beauty
+                        in the spaces where light meets shadow.
+                    </p>
+                    <p class="about-bio" data-reveal>
+                        Every project begins with a question: What emotion should this evoke?
+                        From there, I craft narratives through color, form, and movement that
+                        resonate on a visceral level.
+                    </p>
+                    <div class="about-signature" data-reveal>
+                        <span class="signature">Alexandra</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <span class="section-number" data-reveal>03</span>
+            <h2 class="section-title" data-reveal>Services</h2>
+        </div>
+        <div class="services-grid">
+            <article class="service" data-reveal>
+                <span class="service-number">01</span>
+                <h3 class="service-title">Creative Direction</h3>
+                <p class="service-desc">
+                    Guiding visual strategy and brand narratives from concept to execution.
+                    I work with teams to create cohesive visual languages that speak.
+                </p>
+            </article>
+            <article class="service" data-reveal>
+                <span class="service-number">02</span>
+                <h3 class="service-title">Visual Design</h3>
+                <p class="service-desc">
+                    Creating striking visuals for digital and print. From editorial layouts
+                    to brand identities, each piece is crafted with obsessive attention to detail.
+                </p>
+            </article>
+            <article class="service" data-reveal>
+                <span class="service-number">03</span>
+                <h3 class="service-title">Art Direction</h3>
+                <p class="service-desc">
+                    Leading photoshoots, campaigns, and creative productions. Transforming
+                    concepts into tangible, memorable visual experiences.
+                </p>
+            </article>
+            <article class="service" data-reveal>
+                <span class="service-number">04</span>
+                <h3 class="service-title">Consultation</h3>
+                <p class="service-desc">
+                    Strategic guidance for brands seeking to elevate their visual presence.
+                    From audits to roadmaps, I help identify what makes you unique.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-content">
+            <div class="section-header">
+                <span class="section-number" data-reveal>04</span>
+                <h2 class="section-title large" data-reveal>Let's Create</h2>
+            </div>
+            <p class="contact-intro" data-reveal>
+                Have a project in mind? I'd love to hear about it.
+            </p>
+            <form class="contact-form" id="contactForm">
+                <div class="form-row">
+                    <div class="form-group" data-reveal>
+                        <label for="name" class="form-label">Name</label>
+                        <input type="text" id="name" name="name" class="form-input" required data-hover>
+                        <span class="form-line"></span>
+                    </div>
+                    <div class="form-group" data-reveal>
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" id="email" name="email" class="form-input" required data-hover>
+                        <span class="form-line"></span>
+                    </div>
+                </div>
+                <div class="form-group" data-reveal>
+                    <label for="project" class="form-label">Project Type</label>
+                    <select id="project" name="project" class="form-input form-select" data-hover>
+                        <option value="">Select a service</option>
+                        <option value="creative-direction">Creative Direction</option>
+                        <option value="visual-design">Visual Design</option>
+                        <option value="art-direction">Art Direction</option>
+                        <option value="consultation">Consultation</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <span class="form-line"></span>
+                </div>
+                <div class="form-group" data-reveal>
+                    <label for="message" class="form-label">Tell me about your project</label>
+                    <textarea id="message" name="message" class="form-input form-textarea" rows="5" required data-hover></textarea>
+                    <span class="form-line"></span>
+                </div>
+                <button type="submit" class="form-submit" data-hover data-reveal>
+                    <span class="btn-text">Send Message</span>
+                    <span class="btn-arrow">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </span>
+                </button>
+            </form>
+        </div>
+        <div class="contact-info" data-reveal>
+            <div class="contact-info-item">
+                <span class="contact-label">Email</span>
+                <a href="mailto:hello@alexandravoss.com" class="contact-link" data-hover>hello@alexandravoss.com</a>
+            </div>
+            <div class="contact-info-item">
+                <span class="contact-label">Social</span>
+                <div class="contact-social">
+                    <a href="#" class="contact-link" data-hover>Instagram</a>
+                    <a href="#" class="contact-link" data-hover>Behance</a>
+                    <a href="#" class="contact-link" data-hover>Dribbble</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <span class="footer-copyright">&copy; 2024 Alexandra Voss</span>
+            <span class="footer-tagline">Crafted with intention</span>
+        </div>
+    </footer>
+
+    <!-- Project Modal -->
+    <div class="modal" id="projectModal">
+        <button class="modal-close" id="modalClose" data-hover>
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M8 8l16 16M24 8L8 24"/>
+            </svg>
+        </button>
+        <div class="modal-content">
+            <div class="modal-image-wrapper">
+                <img src="" alt="" class="modal-image" id="modalImage">
+            </div>
+            <div class="modal-info">
+                <span class="modal-category" id="modalCategory"></span>
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <p class="modal-desc" id="modalDesc"></p>
+                <div class="modal-details">
+                    <div class="modal-detail">
+                        <span class="modal-detail-label">Client</span>
+                        <span class="modal-detail-value" id="modalClient"></span>
+                    </div>
+                    <div class="modal-detail">
+                        <span class="modal-detail-label">Role</span>
+                        <span class="modal-detail-value" id="modalRole"></span>
+                    </div>
+                    <div class="modal-detail">
+                        <span class="modal-detail-label">Year</span>
+                        <span class="modal-detail-value" id="modalYear"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

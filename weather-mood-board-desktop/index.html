@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Mood Board</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="atmosphere">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="orb orb-5"></div>
+    <div class="grain"></div>
+  </div>
+
+  <div class="app-layout">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <header class="brand">
+        <p class="tagline">atmospheric conditions</p>
+        <h1 class="title">Weather<br><span class="title-accent">Mood</span></h1>
+      </header>
+
+      <nav class="mood-nav">
+        <h2 class="nav-title">Set Your Mood</h2>
+        <div class="mood-list">
+          <button class="mood-btn active" data-mood="serene">
+            <span class="mood-emoji">🌿</span>
+            <div class="mood-text">
+              <span class="mood-label">Serene</span>
+              <span class="mood-desc">Calm & peaceful</span>
+            </div>
+          </button>
+          <button class="mood-btn" data-mood="energetic">
+            <span class="mood-emoji">⚡</span>
+            <div class="mood-text">
+              <span class="mood-label">Energetic</span>
+              <span class="mood-desc">Bold & dynamic</span>
+            </div>
+          </button>
+          <button class="mood-btn" data-mood="cozy">
+            <span class="mood-emoji">☕</span>
+            <div class="mood-text">
+              <span class="mood-label">Cozy</span>
+              <span class="mood-desc">Warm & comfortable</span>
+            </div>
+          </button>
+          <button class="mood-btn" data-mood="dreamy">
+            <span class="mood-emoji">🌙</span>
+            <div class="mood-text">
+              <span class="mood-label">Dreamy</span>
+              <span class="mood-desc">Soft & ethereal</span>
+            </div>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-quote" id="sidebarQuote">
+        <blockquote class="quote" id="quote">
+          "The weather is perfect for staying present."
+        </blockquote>
+        <p class="quote-mood" id="quoteMood">— for serene moments</p>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Weather Card -->
+      <section class="hero-weather glass" id="weatherCard">
+        <div class="hero-left">
+          <div class="weather-icon" id="weatherIcon">
+            <svg viewBox="0 0 120 120" class="icon-svg">
+              <defs>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                  <feMerge>
+                    <feMergeNode in="coloredBlur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+              <circle cx="60" cy="60" r="25" class="sun-core" filter="url(#glow)"/>
+              <g class="sun-rays">
+                <line x1="60" y1="20" x2="60" y2="8"/>
+                <line x1="60" y1="112" x2="60" y2="100"/>
+                <line x1="20" y1="60" x2="8" y2="60"/>
+                <line x1="112" y1="60" x2="100" y2="60"/>
+                <line x1="32" y1="32" x2="23" y2="23"/>
+                <line x1="88" y1="88" x2="97" y2="97"/>
+                <line x1="32" y1="88" x2="23" y2="97"/>
+                <line x1="88" y1="32" x2="97" y2="23"/>
+              </g>
+            </svg>
+          </div>
+          <div class="weather-primary">
+            <div class="temperature">
+              <span class="temp-value" id="tempValue">23</span>
+              <span class="temp-unit">°C</span>
+            </div>
+            <p class="condition" id="condition">Clear Skies</p>
+            <p class="location" id="location">Loading location...</p>
+          </div>
+        </div>
+
+        <div class="hero-divider"></div>
+
+        <div class="hero-right">
+          <div class="weather-stats">
+            <div class="stat-item">
+              <div class="stat-icon">💧</div>
+              <div class="stat-info">
+                <span class="stat-value" id="humidity">62%</span>
+                <span class="stat-label">Humidity</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">💨</div>
+              <div class="stat-info">
+                <span class="stat-value" id="wind">12 km/h</span>
+                <span class="stat-label">Wind Speed</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">🌡️</div>
+              <div class="stat-info">
+                <span class="stat-value" id="feelsLike">21°</span>
+                <span class="stat-label">Feels Like</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">👁️</div>
+              <div class="stat-info">
+                <span class="stat-value" id="visibility">10 km</span>
+                <span class="stat-label">Visibility</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">☀️</div>
+              <div class="stat-info">
+                <span class="stat-value" id="uvIndex">6</span>
+                <span class="stat-label">UV Index</span>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">🌅</div>
+              <div class="stat-info">
+                <span class="stat-value" id="sunrise">6:42 AM</span>
+                <span class="stat-label">Sunrise</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Forecast Section -->
+      <section class="forecast-section">
+        <div class="section-header">
+          <h2 class="section-title">7-Day Forecast</h2>
+          <div class="view-toggle">
+            <button class="toggle-btn active" data-view="week">Week</button>
+            <button class="toggle-btn" data-view="hourly">Hourly</button>
+          </div>
+        </div>
+
+        <div class="forecast-grid" id="forecastGrid">
+          <!-- Forecast cards injected by JS -->
+        </div>
+      </section>
+
+      <!-- Bottom Row -->
+      <div class="bottom-row">
+        <!-- Hourly Chart -->
+        <section class="hourly-section glass">
+          <h3 class="chart-title">Today's Temperature</h3>
+          <div class="hourly-chart" id="hourlyChart">
+            <!-- Chart rendered by JS -->
+          </div>
+        </section>
+
+        <!-- Weather Insights -->
+        <section class="insights-section glass">
+          <h3 class="insights-title">Weather Insights</h3>
+          <div class="insights-list" id="insightsList">
+            <div class="insight-item">
+              <span class="insight-icon">🧥</span>
+              <p class="insight-text">Light jacket recommended for evening</p>
+            </div>
+            <div class="insight-item">
+              <span class="insight-icon">🌂</span>
+              <p class="insight-text">No rain expected today</p>
+            </div>
+            <div class="insight-item">
+              <span class="insight-icon">🕶️</span>
+              <p class="insight-text">UV is moderate - sunscreen advised</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

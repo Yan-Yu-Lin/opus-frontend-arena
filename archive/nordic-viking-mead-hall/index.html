@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valhalla's Gate — Nordic Mead Hall</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=MedievalSharp&family=Uncial+Antiqua&family=Spectral:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Torch elements for ambient lighting -->
+    <div class="torch torch-left" data-torch="1"></div>
+    <div class="torch torch-right" data-torch="2"></div>
+
+    <!-- Ambient fire glow overlay -->
+    <div class="fire-glow"></div>
+
+    <!-- Runic border decorations -->
+    <div class="rune-border rune-border-top"></div>
+    <div class="rune-border rune-border-bottom"></div>
+
+    <!-- Main Hall -->
+    <main class="mead-hall">
+
+        <!-- Header / Hero -->
+        <header class="hall-entrance">
+            <div class="shield-emblem left-shield"></div>
+            <div class="shield-emblem right-shield"></div>
+
+            <h1 class="hall-title">
+                <span class="rune-text" data-rune="ᚢᚨᛚᚺᚨᛚᛚᚨ">VALHALLA'S</span>
+                <span class="gate-text">GATE</span>
+            </h1>
+
+            <p class="hall-tagline">Where Warriors Feast & Legends are Born</p>
+
+            <div class="axes-crossed"></div>
+        </header>
+
+        <!-- Mead Menu Section -->
+        <section class="mead-menu">
+            <h2 class="section-title">
+                <span class="carved-text">Sacred Meads</span>
+                <span class="rune-subtitle">ᛗᛃᛟᛞᚱ</span>
+            </h2>
+
+            <div class="menu-grid">
+                <article class="mead-item" data-shield="1">
+                    <div class="item-shield"></div>
+                    <h3 class="mead-name">Odin's Wisdom</h3>
+                    <p class="mead-description">Aged honey mead infused with elderflower & Nordic herbs. A drink to inspire sagas.</p>
+                    <span class="mead-price">12 silver</span>
+                    <div class="rune-mark">ᚨ</div>
+                </article>
+
+                <article class="mead-item" data-shield="2">
+                    <div class="item-shield"></div>
+                    <h3 class="mead-name">Thor's Thunder</h3>
+                    <p class="mead-description">Spiced mead with ginger, cinnamon & lightning berry. Strength of the gods.</p>
+                    <span class="mead-price">14 silver</span>
+                    <div class="rune-mark">ᚦ</div>
+                </article>
+
+                <article class="mead-item" data-shield="3">
+                    <div class="item-shield"></div>
+                    <h3 class="mead-name">Freya's Blessing</h3>
+                    <p class="mead-description">Sweet wildflower mead with notes of apple & honey. Love & prosperity.</p>
+                    <span class="mead-price">11 silver</span>
+                    <div class="rune-mark">ᚠ</div>
+                </article>
+
+                <article class="mead-item" data-shield="4">
+                    <div class="item-shield"></div>
+                    <h3 class="mead-name">Loki's Mischief</h3>
+                    <p class="mead-description">Unpredictable blend with mysterious spices. Each sip a different tale.</p>
+                    <span class="mead-price">13 silver</span>
+                    <div class="rune-mark">ᛚ</div>
+                </article>
+
+                <article class="mead-item" data-shield="5">
+                    <div class="item-shield"></div>
+                    <h3 class="mead-name">Bifrost Brew</h3>
+                    <p class="mead-description">Rainbow-hued mead with seven sacred ingredients. Bridge to the divine.</p>
+                    <span class="mead-price">16 silver</span>
+                    <div class="rune-mark">ᛒ</div>
+                </article>
+
+                <article class="mead-item" data-shield="6">
+                    <div class="item-shield"></div>
+                    <h3 class="mead-name">Yggdrasil's Nectar</h3>
+                    <p class="mead-description">Ancient recipe with ash bark & sacred roots. Essence of the World Tree.</p>
+                    <span class="mead-price">18 silver</span>
+                    <div class="rune-mark">ᛇ</div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Feast Hall Events -->
+        <section class="feast-events">
+            <h2 class="section-title">
+                <span class="carved-text">Feast Hall Events</span>
+                <span class="rune-subtitle">ᚷᚨᛊᛏᚨᛒᚢᛞ</span>
+            </h2>
+
+            <div class="events-longhouse">
+                <div class="event-scroll">
+                    <div class="scroll-header">
+                        <span class="day-rune">ᛏ</span>
+                        <h3>Thor's Day Feast</h3>
+                    </div>
+                    <p class="event-time">Every Thursday at dusk</p>
+                    <p class="event-desc">Join us for thunder & mead. Live skaldic poetry, axe throwing contests, and endless roasted boar.</p>
+                </div>
+
+                <div class="event-scroll">
+                    <div class="scroll-header">
+                        <span class="day-rune">ᚠ</span>
+                        <h3>Freya's Night</h3>
+                    </div>
+                    <p class="event-time">Every Friday evening</p>
+                    <p class="event-desc">Celebrate love & fortune with traditional Nordic dancing, rune reading, and the finest meads.</p>
+                </div>
+
+                <div class="event-scroll">
+                    <div class="scroll-header">
+                        <span class="day-rune">ᛋ</span>
+                        <h3>Saturday Saga Nights</h3>
+                    </div>
+                    <p class="event-time">Weekly at the fire pit</p>
+                    <p class="event-desc">Gather 'round the flames as our skalds weave tales of heroes, monsters, and the gods themselves.</p>
+                </div>
+
+                <div class="event-scroll">
+                    <div class="scroll-header">
+                        <span class="day-rune">ᛟ</span>
+                        <h3>Full Moon Blót</h3>
+                    </div>
+                    <p class="event-time">Monthly ceremony</p>
+                    <p class="event-desc">Sacred offering to the Old Gods. A night of ritual, reverence, and ancient traditions.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Viking Lore Section -->
+        <section class="viking-lore">
+            <h2 class="section-title">
+                <span class="carved-text">Tales of the Northlands</span>
+                <span class="rune-subtitle">ᛋᚨᚷᚢᚱ</span>
+            </h2>
+
+            <div class="lore-panels">
+                <article class="lore-panel">
+                    <div class="lore-icon">⚔️</div>
+                    <h3>The First Warrior</h3>
+                    <p>Legend speaks of Bjorn Ironside, who first raised this hall from ancient oak and consecrated it with victory mead. His axe still hangs above the hearth.</p>
+                </article>
+
+                <article class="lore-panel">
+                    <div class="lore-icon">🛡️</div>
+                    <h3>Shield of Ancestors</h3>
+                    <p>Every shield on our walls bears the mark of a fallen hero. To drink here is to honor their memory and carry their strength.</p>
+                </article>
+
+                <article class="lore-panel">
+                    <div class="lore-icon">🔥</div>
+                    <h3>Eternal Flame</h3>
+                    <p>The fire in our hearth has burned for nine generations. It is said to be blessed by the gods themselves, never to be extinguished.</p>
+                </article>
+
+                <article class="lore-panel">
+                    <div class="lore-icon">📜</div>
+                    <h3>The Mead Oath</h3>
+                    <p>Any who drink at Valhalla's Gate are bound by sacred oath: speak truth, honor kinship, and never refuse a worthy challenge.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Location & Visit -->
+        <section class="hall-location">
+            <h2 class="section-title">
+                <span class="carved-text">Find Our Hall</span>
+                <span class="rune-subtitle">ᚺᛖᛁᛗᚱ</span>
+            </h2>
+
+            <div class="location-content">
+                <div class="location-details">
+                    <div class="detail-item">
+                        <span class="detail-icon">📍</span>
+                        <div>
+                            <h4>Location</h4>
+                            <p>The Ancient Forest Path<br>Beyond the Stone Circle<br>Where the North Wind Howls</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-icon">⏰</span>
+                        <div>
+                            <h4>Hours of Hospitality</h4>
+                            <p>Dusk until the last warrior falls<br>Every day the sun sets<br>(Roughly 5pm - 2am)</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <span class="detail-icon">⚡</span>
+                        <div>
+                            <h4>Contact the Skalds</h4>
+                            <p>Raven messenger: ravens@valhallasgate.nord<br>Horn call: +47 MEAD HALL<br>Rune stone signals welcomed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="location-map">
+                    <div class="map-placeholder">
+                        <div class="compass-rose">
+                            <span class="compass-n">ᚾ</span>
+                            <span class="compass-e">ᛖ</span>
+                            <span class="compass-s">ᛋ</span>
+                            <span class="compass-w">ᚹ</span>
+                        </div>
+                        <p class="map-text">Follow the raven's flight northward</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="hall-footer">
+            <div class="footer-runes">ᚢᚨᛚᚺᚨᛚᛚᚨ • ᚷᚨᛏᛖ • ᛗᛃᛟᛞᚺᚨᛚᛚ</div>
+            <p class="footer-text">May the gods favor your journey, and may your horn always be full.</p>
+            <p class="footer-copyright">Est. 793 AD • Valhalla's Gate Mead Hall</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

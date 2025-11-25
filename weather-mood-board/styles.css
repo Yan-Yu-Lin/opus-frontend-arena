@@ -1,0 +1,638 @@
+/* ========================================
+   Weather Mood Board - Ethereal Atmospheric
+   ======================================== */
+
+:root {
+  /* Base palette - Twilight to Dawn */
+  --bg-deep: #0d1321;
+  --bg-mid: #1d2d44;
+  --accent-warm: #f4845f;
+  --accent-coral: #f27059;
+  --accent-amber: #f9c784;
+  --glass-white: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --text-primary: #f0f4f8;
+  --text-secondary: rgba(240, 244, 248, 0.6);
+  --text-muted: rgba(240, 244, 248, 0.35);
+
+  /* Mood-specific colors */
+  --mood-serene: #7ec8e3;
+  --mood-energetic: #ffbe0b;
+  --mood-cozy: #f4845f;
+  --mood-dreamy: #c8b6ff;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Outfit', -apple-system, sans-serif;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+
+  /* Transitions */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.2s var(--ease-out-expo);
+  --transition-med: 0.5s var(--ease-out-expo);
+  --transition-slow: 0.8s var(--ease-out-expo);
+}
+
+/* ========================================
+   Reset & Base
+   ======================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ========================================
+   Atmospheric Background
+   ======================================== */
+
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 80%, rgba(125, 200, 227, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 80% 20%, rgba(244, 132, 95, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse 100% 80% at 50% 100%, rgba(29, 45, 68, 0.8) 0%, transparent 60%),
+    linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 100%);
+  overflow: hidden;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.6;
+  animation: float 20s ease-in-out infinite;
+}
+
+.orb-1 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--mood-serene) 0%, transparent 70%);
+  top: -10%;
+  left: -5%;
+  animation-delay: 0s;
+}
+
+.orb-2 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, var(--accent-warm) 0%, transparent 70%);
+  top: 60%;
+  right: -10%;
+  animation-delay: -5s;
+}
+
+.orb-3 {
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, var(--mood-dreamy) 0%, transparent 70%);
+  bottom: 10%;
+  left: 20%;
+  animation-delay: -10s;
+}
+
+.orb-4 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, var(--accent-amber) 0%, transparent 70%);
+  top: 30%;
+  left: 50%;
+  opacity: 0.3;
+  animation-delay: -15s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(30px, -20px) scale(1.05);
+  }
+  50% {
+    transform: translate(-20px, 30px) scale(0.95);
+  }
+  75% {
+    transform: translate(-30px, -10px) scale(1.02);
+  }
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* ========================================
+   Glass Morphism
+   ======================================== */
+
+.glass {
+  background: var(--glass-white);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+}
+
+/* ========================================
+   Layout
+   ======================================== */
+
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* ========================================
+   Header
+   ======================================== */
+
+.header {
+  text-align: center;
+  padding: var(--space-xl) 0 var(--space-md);
+  animation: fadeSlideUp 1s var(--ease-out-expo) both;
+}
+
+.tagline {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: var(--space-sm);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.title-accent {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--accent-warm), var(--accent-coral));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   Weather Card
+   ======================================== */
+
+.weather-card {
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  animation: fadeSlideUp 1s var(--ease-out-expo) 0.1s both;
+  position: relative;
+  overflow: hidden;
+}
+
+.weather-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.weather-icon {
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.sun-core {
+  fill: var(--accent-amber);
+  filter: drop-shadow(0 0 20px rgba(249, 199, 132, 0.5));
+  animation: pulse 4s ease-in-out infinite;
+}
+
+.sun-rays line {
+  stroke: var(--accent-amber);
+  stroke-width: 3;
+  stroke-linecap: round;
+  animation: rayRotate 20s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.9; }
+}
+
+@keyframes rayRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.weather-info {
+  text-align: center;
+}
+
+.temperature {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+}
+
+.temp-value {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.temp-unit {
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  font-weight: 200;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+.condition {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--accent-amber);
+  margin-top: var(--space-xs);
+}
+
+.location {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: var(--space-xs);
+}
+
+.weather-details {
+  display: flex;
+  gap: var(--space-lg);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--glass-border);
+  width: 100%;
+  justify-content: center;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.detail-label {
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.detail-value {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+/* ========================================
+   Mood Section
+   ======================================== */
+
+.mood-section {
+  animation: fadeSlideUp 1s var(--ease-out-expo) 0.2s both;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-md);
+  text-align: center;
+}
+
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-sm);
+}
+
+.mood-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-sm);
+  border: none;
+  cursor: pointer;
+  transition:
+    transform var(--transition-fast),
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.mood-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.mood-btn:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.mood-btn:hover::before {
+  opacity: 1;
+}
+
+.mood-btn.active {
+  border-color: var(--mood-serene);
+  background: rgba(126, 200, 227, 0.15);
+}
+
+.mood-btn[data-mood="serene"].active {
+  border-color: var(--mood-serene);
+  background: rgba(126, 200, 227, 0.15);
+}
+.mood-btn[data-mood="energetic"].active {
+  border-color: var(--mood-energetic);
+  background: rgba(255, 190, 11, 0.15);
+}
+.mood-btn[data-mood="cozy"].active {
+  border-color: var(--mood-cozy);
+  background: rgba(244, 132, 95, 0.15);
+}
+.mood-btn[data-mood="dreamy"].active {
+  border-color: var(--mood-dreamy);
+  background: rgba(200, 182, 255, 0.15);
+}
+
+.mood-emoji {
+  font-size: 1.5rem;
+  line-height: 1;
+  filter: grayscale(0.2);
+  transition: filter var(--transition-fast), transform var(--transition-fast);
+}
+
+.mood-btn:hover .mood-emoji,
+.mood-btn.active .mood-emoji {
+  filter: grayscale(0);
+  transform: scale(1.1);
+}
+
+.mood-label {
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.mood-btn.active .mood-label {
+  color: var(--text-primary);
+}
+
+/* ========================================
+   Quote Section
+   ======================================== */
+
+.quote-section {
+  padding: var(--space-lg);
+  text-align: center;
+  animation: fadeSlideUp 1s var(--ease-out-expo) 0.3s both;
+  transition: background var(--transition-med), border-color var(--transition-med);
+}
+
+.quote {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.quote::before,
+.quote::after {
+  content: none;
+}
+
+.quote-mood {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+/* ========================================
+   Forecast Section
+   ======================================== */
+
+.forecast-section {
+  animation: fadeSlideUp 1s var(--ease-out-expo) 0.4s both;
+}
+
+.forecast-track {
+  display: flex;
+  gap: var(--space-sm);
+  overflow-x: auto;
+  padding: var(--space-xs) 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.forecast-track::-webkit-scrollbar {
+  display: none;
+}
+
+.forecast-item {
+  flex: 0 0 auto;
+  width: 80px;
+  padding: var(--space-md) var(--space-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.forecast-item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.forecast-day {
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.forecast-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  margin: var(--space-xs) 0;
+}
+
+.forecast-temp {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.forecast-temp-low {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+
+@media (max-width: 480px) {
+  .container {
+    padding: var(--space-md) var(--space-sm);
+  }
+
+  .title {
+    font-size: 3rem;
+  }
+
+  .temp-value {
+    font-size: 4rem;
+  }
+
+  .mood-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .weather-details {
+    gap: var(--space-md);
+  }
+}
+
+/* ========================================
+   Mood Theme Transitions
+   ======================================== */
+
+body.mood-serene {
+  --accent-primary: var(--mood-serene);
+}
+
+body.mood-energetic {
+  --accent-primary: var(--mood-energetic);
+}
+
+body.mood-cozy {
+  --accent-primary: var(--mood-cozy);
+}
+
+body.mood-dreamy {
+  --accent-primary: var(--mood-dreamy);
+}
+
+body.mood-serene .orb-1 {
+  background: radial-gradient(circle, var(--mood-serene) 0%, transparent 70%);
+}
+
+body.mood-energetic .orb-1 {
+  background: radial-gradient(circle, var(--mood-energetic) 0%, transparent 70%);
+}
+
+body.mood-cozy .orb-1 {
+  background: radial-gradient(circle, var(--mood-cozy) 0%, transparent 70%);
+}
+
+body.mood-dreamy .orb-1 {
+  background: radial-gradient(circle, var(--mood-dreamy) 0%, transparent 70%);
+}
+
+/* ========================================
+   Weather State Icons (hidden, used by JS)
+   ======================================== */
+
+.weather-card[data-weather="cloudy"] .sun-core {
+  fill: #a0b4c7;
+  filter: drop-shadow(0 0 15px rgba(160, 180, 199, 0.3));
+}
+
+.weather-card[data-weather="rainy"] .sun-core {
+  fill: var(--mood-serene);
+  filter: drop-shadow(0 0 15px rgba(126, 200, 227, 0.4));
+}
+
+.weather-card[data-weather="stormy"] .sun-core {
+  fill: var(--mood-dreamy);
+  filter: drop-shadow(0 0 20px rgba(200, 182, 255, 0.5));
+  animation: pulse 1s ease-in-out infinite;
+}

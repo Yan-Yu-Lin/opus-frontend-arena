@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS VOYAGER - Beyond Earth Tourism</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Starfield Background -->
+    <div class="starfield" id="starfield"></div>
+    <div class="cosmic-glow"></div>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-orbit"></div>
+                <span>NEXUS<span class="logo-accent">VOYAGER</span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#fleet">Fleet</a></li>
+                <li><a href="#training">Training</a></li>
+                <li><a href="#booking">Reserve</a></li>
+            </ul>
+            <button class="nav-cta">Launch Portal</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="mission-badge">
+                <span class="badge-pulse"></span>
+                MISSION STATUS: ACTIVE
+            </div>
+            <h1 class="hero-title">
+                <span class="title-line">THE NEW ERA OF</span>
+                <span class="title-main">COSMIC EXPLORATION</span>
+            </h1>
+            <p class="hero-subtitle">Journey beyond the boundaries of Earth. Experience zero-gravity luxury aboard state-of-the-art spacecraft designed for the ultimate interstellar adventure.</p>
+
+            <div class="hero-actions">
+                <button class="btn-primary">
+                    <span class="btn-text">Begin Your Journey</span>
+                    <span class="btn-glow"></span>
+                </button>
+                <button class="btn-secondary">
+                    <span class="btn-text">Explore Destinations</span>
+                </button>
+            </div>
+
+            <!-- Launch Countdown -->
+            <div class="countdown-grid">
+                <div class="countdown-item">
+                    <div class="countdown-value" id="days">00</div>
+                    <div class="countdown-label">DAYS</div>
+                </div>
+                <div class="countdown-divider">:</div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label">HOURS</div>
+                </div>
+                <div class="countdown-divider">:</div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <div class="countdown-label">MINUTES</div>
+                </div>
+                <div class="countdown-divider">:</div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <div class="countdown-label">SECONDS</div>
+                </div>
+            </div>
+            <p class="countdown-caption">Until next scheduled departure</p>
+        </div>
+
+        <!-- Floating Planet -->
+        <div class="floating-planet">
+            <div class="planet-sphere"></div>
+            <div class="planet-ring"></div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <div class="scroll-line"></div>
+            <span>SCROLL TO EXPLORE</span>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="destinations">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">TRAVEL CATALOG</span>
+                <h2 class="section-title">CELESTIAL DESTINATIONS</h2>
+                <p class="section-subtitle">Select your next cosmic adventure from our curated collection of extraordinary locations</p>
+            </div>
+
+            <div class="destinations-grid">
+                <!-- Moon -->
+                <div class="destination-card" data-destination="moon">
+                    <div class="card-glow"></div>
+                    <div class="card-background">
+                        <div class="card-stars"></div>
+                    </div>
+                    <div class="card-content">
+                        <div class="destination-icon moon-icon"></div>
+                        <h3 class="destination-name">LUNAR SURFACE</h3>
+                        <div class="destination-stats">
+                            <div class="stat">
+                                <span class="stat-value">3</span>
+                                <span class="stat-label">DAYS</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">384K</span>
+                                <span class="stat-label">KM</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">-173°C</span>
+                                <span class="stat-label">MIN</span>
+                            </div>
+                        </div>
+                        <p class="destination-desc">Experience Earth's closest celestial neighbor. Walk where only 12 humans have stepped before.</p>
+                        <div class="destination-features">
+                            <span class="feature-tag">Zero-G Training</span>
+                            <span class="feature-tag">Surface Excursion</span>
+                            <span class="feature-tag">Earth View</span>
+                        </div>
+                        <button class="card-btn">
+                            <span>Explore Package</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4 10H16M16 10L10 4M16 10L10 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mars -->
+                <div class="destination-card" data-destination="mars">
+                    <div class="card-glow"></div>
+                    <div class="card-background">
+                        <div class="card-stars"></div>
+                    </div>
+                    <div class="card-content">
+                        <div class="destination-icon mars-icon"></div>
+                        <h3 class="destination-name">MARTIAN COLONY</h3>
+                        <div class="destination-stats">
+                            <div class="stat">
+                                <span class="stat-value">180</span>
+                                <span class="stat-label">DAYS</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">225M</span>
+                                <span class="stat-label">KM</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">-63°C</span>
+                                <span class="stat-label">AVG</span>
+                            </div>
+                        </div>
+                        <p class="destination-desc">Pioneer the red planet. Join the first generation of Martian explorers in humanity's greatest colony.</p>
+                        <div class="destination-features">
+                            <span class="feature-tag">Colony Life</span>
+                            <span class="feature-tag">Rover Expedition</span>
+                            <span class="feature-tag">Research Labs</span>
+                        </div>
+                        <button class="card-btn">
+                            <span>Explore Package</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4 10H16M16 10L10 4M16 10L10 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Space Station -->
+                <div class="destination-card" data-destination="station">
+                    <div class="card-glow"></div>
+                    <div class="card-background">
+                        <div class="card-stars"></div>
+                    </div>
+                    <div class="card-content">
+                        <div class="destination-icon station-icon"></div>
+                        <h3 class="destination-name">ORBITAL NEXUS</h3>
+                        <div class="destination-stats">
+                            <div class="stat">
+                                <span class="stat-value">7</span>
+                                <span class="stat-label">DAYS</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">408</span>
+                                <span class="stat-label">KM ALT</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">15</span>
+                                <span class="stat-label">ORBITS/DAY</span>
+                            </div>
+                        </div>
+                        <p class="destination-desc">Float in luxury aboard our state-of-the-art orbital habitat. 15 sunrises and sunsets daily.</p>
+                        <div class="destination-features">
+                            <span class="feature-tag">Zero Gravity</span>
+                            <span class="feature-tag">Observation Deck</span>
+                            <span class="feature-tag">Space Cuisine</span>
+                        </div>
+                        <button class="card-btn">
+                            <span>Explore Package</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4 10H16M16 10L10 4M16 10L10 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Europa -->
+                <div class="destination-card" data-destination="europa">
+                    <div class="card-glow"></div>
+                    <div class="card-background">
+                        <div class="card-stars"></div>
+                    </div>
+                    <div class="card-content">
+                        <div class="destination-icon europa-icon"></div>
+                        <h3 class="destination-name">EUROPA SUBSURFACE</h3>
+                        <div class="destination-stats">
+                            <div class="stat">
+                                <span class="stat-value">365</span>
+                                <span class="stat-label">DAYS</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">628M</span>
+                                <span class="stat-label">KM</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">-160°C</span>
+                                <span class="stat-label">SURFACE</span>
+                            </div>
+                        </div>
+                        <p class="destination-desc">Discover Jupiter's enigmatic moon. Explore the subsurface ocean beneath the ice shell.</p>
+                        <div class="destination-features">
+                            <span class="feature-tag">Ice Diving</span>
+                            <span class="feature-tag">Jupiter View</span>
+                            <span class="feature-tag">Research Base</span>
+                        </div>
+                        <button class="card-btn">
+                            <span>Explore Package</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4 10H16M16 10L10 4M16 10L10 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fleet Section -->
+    <section id="fleet" class="fleet">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">SPACECRAFT DIVISION</span>
+                <h2 class="section-title">OUR FLEET</h2>
+                <p class="section-subtitle">Engineering excellence meets luxury. Every vessel designed for safety, comfort, and wonder.</p>
+            </div>
+
+            <div class="fleet-showcase">
+                <!-- Voyager Class -->
+                <div class="spacecraft">
+                    <div class="spacecraft-visual">
+                        <div class="spacecraft-hologram voyager-hologram"></div>
+                        <div class="hologram-grid"></div>
+                    </div>
+                    <div class="spacecraft-info">
+                        <span class="spacecraft-class">VOYAGER CLASS</span>
+                        <h3 class="spacecraft-name">STELLAR PHOENIX</h3>
+                        <p class="spacecraft-desc">Our flagship vessel. Designed for extended deep-space missions with unparalleled luxury accommodations.</p>
+                        <div class="spacecraft-specs">
+                            <div class="spec">
+                                <span class="spec-label">CAPACITY</span>
+                                <span class="spec-value">24 Passengers</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">PROPULSION</span>
+                                <span class="spec-value">Ion Drive</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">MAX VELOCITY</span>
+                                <span class="spec-value">0.03c</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">RANGE</span>
+                                <span class="spec-value">Outer System</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orbital Class -->
+                <div class="spacecraft spacecraft-reverse">
+                    <div class="spacecraft-visual">
+                        <div class="spacecraft-hologram orbital-hologram"></div>
+                        <div class="hologram-grid"></div>
+                    </div>
+                    <div class="spacecraft-info">
+                        <span class="spacecraft-class">ORBITAL CLASS</span>
+                        <h3 class="spacecraft-name">AURORA SHUTTLE</h3>
+                        <p class="spacecraft-desc">Fast, efficient Earth-to-orbit transport. Perfect for space station visits and lunar transfers.</p>
+                        <div class="spacecraft-specs">
+                            <div class="spec">
+                                <span class="spec-label">CAPACITY</span>
+                                <span class="spec-value">12 Passengers</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">PROPULSION</span>
+                                <span class="spec-value">Chemical Rockets</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">ORBIT TIME</span>
+                                <span class="spec-value">8.5 Minutes</span>
+                            </div>
+                            <div class="spec">
+                                <span class="spec-label">RANGE</span>
+                                <span class="spec-value">Earth-Moon</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Training Section -->
+    <section id="training" class="training">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">PREPARATION PROTOCOL</span>
+                <h2 class="section-title">ASTRONAUT TRAINING</h2>
+                <p class="section-subtitle">Every traveler completes comprehensive training to ensure safety and maximize the experience</p>
+            </div>
+
+            <div class="training-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <div class="marker-ring"></div>
+                        <div class="marker-core">01</div>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Physical Assessment</h3>
+                        <p>Complete medical evaluation and fitness testing. Customized health optimization program.</p>
+                        <span class="timeline-duration">Week 1-2</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <div class="marker-ring"></div>
+                        <div class="marker-core">02</div>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Zero-Gravity Simulation</h3>
+                        <p>Experience weightlessness in our neutral buoyancy pool and parabolic flight training.</p>
+                        <span class="timeline-duration">Week 3-4</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <div class="marker-ring"></div>
+                        <div class="marker-core">03</div>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Spacecraft Systems</h3>
+                        <p>Learn essential spacecraft operations, emergency procedures, and communication protocols.</p>
+                        <span class="timeline-duration">Week 5-6</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <div class="marker-ring"></div>
+                        <div class="marker-core">04</div>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Mission Simulation</h3>
+                        <p>Full-scale mission rehearsal in our immersive VR environment and physical mock-ups.</p>
+                        <span class="timeline-duration">Week 7-8</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker">
+                        <div class="marker-ring"></div>
+                        <div class="marker-core">05</div>
+                    </div>
+                    <div class="timeline-content">
+                        <h3>Final Certification</h3>
+                        <p>Complete your final assessments and receive official astronaut certification.</p>
+                        <span class="timeline-duration">Week 9</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Safety Stats -->
+            <div class="safety-grid">
+                <div class="safety-stat">
+                    <div class="stat-icon">
+                        <div class="icon-pulse"></div>
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <path d="M20 5L25 15L35 16.5L27.5 24L29.5 34L20 29L10.5 34L12.5 24L5 16.5L15 15L20 5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="stat-number">100%</span>
+                    <span class="stat-text">Mission Success Rate</span>
+                </div>
+                <div class="safety-stat">
+                    <div class="stat-icon">
+                        <div class="icon-pulse"></div>
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <circle cx="20" cy="20" r="15" stroke="currentColor" stroke-width="2"/>
+                            <path d="M13 20L18 25L27 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="stat-number">2,847</span>
+                    <span class="stat-text">Certified Travelers</span>
+                </div>
+                <div class="safety-stat">
+                    <div class="stat-icon">
+                        <div class="icon-pulse"></div>
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <rect x="8" y="12" width="24" height="20" rx="2" stroke="currentColor" stroke-width="2"/>
+                            <path d="M8 18H32M14 12V8M26 12V8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <span class="stat-number">15+</span>
+                    <span class="stat-text">Years Experience</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="booking">
+        <div class="container">
+            <div class="booking-wrapper">
+                <div class="booking-info">
+                    <span class="section-tag">RESERVE YOUR JOURNEY</span>
+                    <h2 class="section-title">BEGIN THE ADVENTURE</h2>
+                    <p class="booking-text">Embark on the journey of a lifetime. Our travel specialists will guide you through every step, from initial consultation to final launch preparations.</p>
+
+                    <div class="booking-benefits">
+                        <div class="benefit">
+                            <div class="benefit-icon">✓</div>
+                            <div>
+                                <h4>Personalized Itinerary</h4>
+                                <p>Custom mission planning tailored to your preferences</p>
+                            </div>
+                        </div>
+                        <div class="benefit">
+                            <div class="benefit-icon">✓</div>
+                            <div>
+                                <h4>All-Inclusive Package</h4>
+                                <p>Training, transport, accommodations, and meals</p>
+                            </div>
+                        </div>
+                        <div class="benefit">
+                            <div class="benefit-icon">✓</div>
+                            <div>
+                                <h4>24/7 Mission Support</h4>
+                                <p>Ground control team available throughout your journey</p>
+                            </div>
+                        </div>
+                        <div class="benefit">
+                            <div class="benefit-icon">✓</div>
+                            <div>
+                                <h4>Lifetime Memories</h4>
+                                <p>Professional documentation of your space experience</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-methods">
+                        <div class="contact-item">
+                            <span class="contact-label">MISSION CONTROL</span>
+                            <span class="contact-value">+1 (555) NEXUS-01</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-label">SECURE CHANNEL</span>
+                            <span class="contact-value">voyager@nexustourism.space</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="booking-form">
+                    <form id="reservationForm">
+                        <div class="form-group">
+                            <label for="fullname">Full Name</label>
+                            <input type="text" id="fullname" name="fullname" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="destination">Preferred Destination</label>
+                            <select id="destination" name="destination" required>
+                                <option value="">Select Destination</option>
+                                <option value="moon">Lunar Surface</option>
+                                <option value="mars">Martian Colony</option>
+                                <option value="station">Orbital Nexus</option>
+                                <option value="europa">Europa Subsurface</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="travelers">Travelers</label>
+                                <select id="travelers" name="travelers" required>
+                                    <option value="1">1 Person</option>
+                                    <option value="2">2 People</option>
+                                    <option value="3">3 People</option>
+                                    <option value="4">4+ People</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="departure">Departure Month</label>
+                                <input type="month" id="departure" name="departure" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Additional Information</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Tell us about your space travel dreams..."></textarea>
+                        </div>
+
+                        <button type="submit" class="form-submit">
+                            <span>Request Consultation</span>
+                            <div class="submit-glow"></div>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-orbit"></div>
+                        <span>NEXUS<span class="logo-accent">VOYAGER</span></span>
+                    </div>
+                    <p class="footer-tagline">Pioneering humanity's journey beyond Earth since 2028</p>
+                    <div class="footer-certification">
+                        <span>Certified by International Space Tourism Authority</span>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Destinations</h4>
+                    <ul>
+                        <li><a href="#destinations">Lunar Surface</a></li>
+                        <li><a href="#destinations">Martian Colony</a></li>
+                        <li><a href="#destinations">Orbital Nexus</a></li>
+                        <li><a href="#destinations">Europa Base</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="#fleet">Our Fleet</a></li>
+                        <li><a href="#training">Training Program</a></li>
+                        <li><a href="#">Safety Standards</a></li>
+                        <li><a href="#">Mission Archive</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#booking">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Nexus Voyager Space Tourism. All rights reserved.</p>
+                <div class="footer-coords">
+                    <span>COORDS: 28.5729° N, 80.6490° W</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIDE MECHANICA — North Sea Research Lab</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Alert Banner -->
+    <div class="alert-band">
+        <div class="alert-content">
+            <span class="alert-indicator">●</span>
+            <span class="alert-text">SYSTEM OPERATIONAL</span>
+            <span class="alert-data">STATION-NS-047</span>
+            <span class="alert-separator">|</span>
+            <span class="alert-time" id="systemTime">00:00:00 UTC</span>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Masthead -->
+        <header class="masthead">
+            <div class="masthead-grid">
+                <div class="logo-block">
+                    <div class="logo-mark">
+                        <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M30 5 L55 20 L55 40 L30 55 L5 40 L5 20 Z" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <circle cx="30" cy="30" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <line x1="30" y1="18" x2="30" y2="30" stroke="currentColor" stroke-width="2"/>
+                            <line x1="30" y1="30" x2="38" y2="30" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h1 class="title">
+                        <span class="title-main">TIDE MECHANICA</span>
+                        <span class="title-sub">North Sea Tidal Research Laboratory</span>
+                    </h1>
+                </div>
+                <div class="masthead-stats">
+                    <div class="stat-item">
+                        <div class="stat-label">LAT/LONG</div>
+                        <div class="stat-value">54.9783°N / 5.2347°E</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">DEPTH</div>
+                        <div class="stat-value">47.3M</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">STATUS</div>
+                        <div class="stat-value status-active">ACTIVE</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard">
+            <!-- Tide Map -->
+            <section class="panel panel-large tide-map-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">TIDAL DISPLACEMENT MAP</h2>
+                    <div class="panel-controls">
+                        <button class="control-btn active">LIVE</button>
+                        <button class="control-btn">24H</button>
+                        <button class="control-btn">7D</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="tide-map">
+                        <canvas id="tideCanvas"></canvas>
+                        <div class="radar-sweep"></div>
+                        <div class="map-overlay">
+                            <div class="map-grid"></div>
+                        </div>
+                    </div>
+                    <div class="tide-readout">
+                        <div class="readout-item">
+                            <span class="readout-label">CURRENT LEVEL</span>
+                            <span class="readout-value" id="currentLevel">+2.47M</span>
+                        </div>
+                        <div class="readout-item">
+                            <span class="readout-label">NEXT HIGH</span>
+                            <span class="readout-value">14:32 UTC</span>
+                        </div>
+                        <div class="readout-item">
+                            <span class="readout-label">VARIANCE</span>
+                            <span class="readout-value">+0.14M</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Swell Feed -->
+            <section class="panel panel-medium swell-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">SWELL MONITOR</h2>
+                    <div class="indicator-dot"></div>
+                </div>
+                <div class="panel-body">
+                    <div class="swell-graph">
+                        <canvas id="swellCanvas"></canvas>
+                    </div>
+                    <div class="swell-data">
+                        <div class="data-row">
+                            <span class="data-label">WAVE HEIGHT</span>
+                            <span class="data-value">3.2M</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="data-label">PERIOD</span>
+                            <span class="data-value">8.4S</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="data-label">DIRECTION</span>
+                            <span class="data-value">NW 315°</span>
+                        </div>
+                        <div class="data-row">
+                            <span class="data-label">WIND SPEED</span>
+                            <span class="data-value">14.2 KTS</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Control Dials -->
+            <section class="panel panel-controls">
+                <div class="panel-header">
+                    <h2 class="panel-title">SENSOR ARRAY</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="dial-grid">
+                        <div class="dial-unit">
+                            <div class="dial" data-value="67">
+                                <svg viewBox="0 0 120 120" class="dial-svg">
+                                    <circle cx="60" cy="60" r="50" class="dial-track"/>
+                                    <circle cx="60" cy="60" r="50" class="dial-fill" id="dial1Fill"/>
+                                    <circle cx="60" cy="60" r="45" class="dial-inner"/>
+                                </svg>
+                                <div class="dial-value">67%</div>
+                            </div>
+                            <div class="dial-label">PRESSURE A</div>
+                        </div>
+                        <div class="dial-unit">
+                            <div class="dial" data-value="82">
+                                <svg viewBox="0 0 120 120" class="dial-svg">
+                                    <circle cx="60" cy="60" r="50" class="dial-track"/>
+                                    <circle cx="60" cy="60" r="50" class="dial-fill" id="dial2Fill"/>
+                                    <circle cx="60" cy="60" r="45" class="dial-inner"/>
+                                </svg>
+                                <div class="dial-value">82%</div>
+                            </div>
+                            <div class="dial-label">SALINITY B</div>
+                        </div>
+                        <div class="dial-unit">
+                            <div class="dial" data-value="45">
+                                <svg viewBox="0 0 120 120" class="dial-svg">
+                                    <circle cx="60" cy="60" r="50" class="dial-track"/>
+                                    <circle cx="60" cy="60" r="50" class="dial-fill" id="dial3Fill"/>
+                                    <circle cx="60" cy="60" r="45" class="dial-inner"/>
+                                </svg>
+                                <div class="dial-value">45%</div>
+                            </div>
+                            <div class="dial-label">TEMP C</div>
+                        </div>
+                        <div class="dial-unit">
+                            <div class="dial" data-value="91">
+                                <svg viewBox="0 0 120 120" class="dial-svg">
+                                    <circle cx="60" cy="60" r="50" class="dial-track"/>
+                                    <circle cx="60" cy="60" r="50" class="dial-fill" id="dial4Fill"/>
+                                    <circle cx="60" cy="60" r="45" class="dial-inner"/>
+                                </svg>
+                                <div class="dial-value">91%</div>
+                            </div>
+                            <div class="dial-label">FLOW D</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Crew Log -->
+            <section class="panel panel-tall crew-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">CREW LOG</h2>
+                    <div class="log-date" id="logDate">18.11.2025</div>
+                </div>
+                <div class="panel-body">
+                    <div class="log-entries">
+                        <div class="log-entry">
+                            <div class="log-time">14:47</div>
+                            <div class="log-author">DR. HANSEN</div>
+                            <div class="log-text">Pressure sensor array calibrated. All readings nominal within 2% margin.</div>
+                        </div>
+                        <div class="log-entry">
+                            <div class="log-time">13:22</div>
+                            <div class="log-author">ENG. KOCH</div>
+                            <div class="log-text">Turbine 3 maintenance completed. Rotor alignment verified.</div>
+                        </div>
+                        <div class="log-entry">
+                            <div class="log-time">11:58</div>
+                            <div class="log-author">DR. VAN DER MEER</div>
+                            <div class="log-text">Anomalous tidal variance detected. Initiating extended monitoring protocol.</div>
+                        </div>
+                        <div class="log-entry">
+                            <div class="log-time">09:15</div>
+                            <div class="log-author">TECH. LARSEN</div>
+                            <div class="log-text">Morning systems check complete. All parameters green.</div>
+                        </div>
+                        <div class="log-entry">
+                            <div class="log-time">06:43</div>
+                            <div class="log-author">DR. HANSEN</div>
+                            <div class="log-text">Night shift summary: Weather stable, minor swell increase logged.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Anomalies Tape -->
+            <section class="panel panel-wide anomalies-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">ANOMALY DETECTION FEED</h2>
+                    <div class="tape-speed">
+                        <span class="speed-indicator">▶</span>
+                        <span class="speed-text">RECORDING</span>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="anomaly-tape">
+                        <div class="tape-track">
+                            <div class="tape-item">
+                                <div class="tape-code">A-047</div>
+                                <div class="tape-desc">Microseismic event detected — 0.3 magnitude</div>
+                                <div class="tape-time">14:52 UTC</div>
+                            </div>
+                            <div class="tape-item">
+                                <div class="tape-code">T-132</div>
+                                <div class="tape-desc">Temperature gradient shift — Sector 4</div>
+                                <div class="tape-time">13:08 UTC</div>
+                            </div>
+                            <div class="tape-item warning">
+                                <div class="tape-code">P-091</div>
+                                <div class="tape-desc">Pressure spike anomaly — Sensor Array B</div>
+                                <div class="tape-time">11:34 UTC</div>
+                            </div>
+                            <div class="tape-item">
+                                <div class="tape-code">F-203</div>
+                                <div class="tape-desc">Flow rate variation — Within tolerance</div>
+                                <div class="tape-time">09:47 UTC</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Environment Stats -->
+            <section class="panel panel-compact env-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">ENVIRONMENT</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="env-grid">
+                        <div class="env-item">
+                            <div class="env-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2v20M12 2c-2.5 0-4.5 2-4.5 4.5S12 12 12 12M12 2c2.5 0 4.5 2 4.5 4.5S12 12 12 12"/>
+                                </svg>
+                            </div>
+                            <div class="env-data">
+                                <div class="env-value">8.2°C</div>
+                                <div class="env-label">WATER TEMP</div>
+                            </div>
+                        </div>
+                        <div class="env-item">
+                            <div class="env-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 12h18M3 6h18M3 18h18"/>
+                                </svg>
+                            </div>
+                            <div class="env-data">
+                                <div class="env-value">1013 hPa</div>
+                                <div class="env-label">BAROMETRIC</div>
+                            </div>
+                        </div>
+                        <div class="env-item">
+                            <div class="env-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 6v6l4 2"/>
+                                </svg>
+                            </div>
+                            <div class="env-data">
+                                <div class="env-value">76%</div>
+                                <div class="env-label">HUMIDITY</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

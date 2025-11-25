@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atelier — Creative Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --charcoal: #1a1a1a;
+            --cream: #f8f6f3;
+            --gold: #d4af37;
+            --bronze: #b8956a;
+            --soft-white: #ffffff;
+            --shadow: rgba(26, 26, 26, 0.15);
+
+            --serif: 'Cormorant Garamond', serif;
+            --sans: 'Jost', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--charcoal);
+            font-family: var(--sans);
+            overflow-x: hidden;
+            cursor: default;
+        }
+
+        /* Custom Cursor */
+        body::before {
+            content: '';
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.8);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 3rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: linear-gradient(180deg, var(--cream) 0%, rgba(248, 246, 243, 0) 100%);
+            animation: slideDown 1s ease-out 0.3s both;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .logo {
+            font-family: var(--serif);
+            font-size: 1.8rem;
+            font-weight: 300;
+            font-style: italic;
+            letter-spacing: 0.05em;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.5s ease;
+        }
+
+        .logo:hover::after {
+            width: 100%;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--charcoal);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 300;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transform: translateX(-50%);
+            transition: width 0.4s ease;
+        }
+
+        nav a:hover {
+            color: var(--bronze);
+        }
+
+        nav a:hover::before {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(184, 149, 106, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: clamp(4rem, 10vw, 8rem);
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease-out 0.6s both;
+        }
+
+        .hero .subtitle {
+            font-family: var(--sans);
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--bronze);
+            opacity: 0;
+            animation: fadeInUp 1.2s ease-out 0.9s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(40px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 4rem;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1.5s both, float 3s ease-in-out infinite;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(180deg, transparent 0%, var(--gold) 50%, transparent 100%);
+            margin: 0 auto 0.5rem;
+        }
+
+        .scroll-indicator p {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--bronze);
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 8rem 5% 10rem;
+            position: relative;
+        }
+
+        .section-header {
+            margin-bottom: 5rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .section-header.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-family: var(--serif);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 300;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            color: var(--bronze);
+            max-width: 600px;
+        }
+
+        /* Asymmetric Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            background: var(--charcoal);
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .gallery-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Asymmetric Layout Pattern */
+        .gallery-item:nth-child(1) {
+            grid-column: 1 / 7;
+            height: 500px;
+            transition-delay: 0.1s;
+        }
+
+        .gallery-item:nth-child(2) {
+            grid-column: 7 / 13;
+            height: 350px;
+            margin-top: 3rem;
+            transition-delay: 0.2s;
+        }
+
+        .gallery-item:nth-child(3) {
+            grid-column: 1 / 5;
+            height: 400px;
+            transition-delay: 0.3s;
+        }
+
+        .gallery-item:nth-child(4) {
+            grid-column: 5 / 10;
+            height: 450px;
+            margin-top: -2rem;
+            transition-delay: 0.4s;
+        }
+
+        .gallery-item:nth-child(5) {
+            grid-column: 10 / 13;
+            height: 350px;
+            transition-delay: 0.5s;
+        }
+
+        .gallery-item:nth-child(6) {
+            grid-column: 1 / 8;
+            height: 400px;
+            margin-top: -3rem;
+            transition-delay: 0.6s;
+        }
+
+        .gallery-item:nth-child(7) {
+            grid-column: 8 / 13;
+            height: 500px;
+            transition-delay: 0.7s;
+        }
+
+        .gallery-item-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), filter 0.8s ease;
+            filter: grayscale(0.3);
+        }
+
+        .gallery-item:hover .gallery-item-image {
+            transform: scale(1.08);
+            filter: grayscale(0);
+        }
+
+        .gallery-item-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.9) 0%, rgba(26, 26, 26, 0.8) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 3rem;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-item-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item-title {
+            font-family: var(--serif);
+            font-size: 2rem;
+            font-weight: 400;
+            color: var(--soft-white);
+            margin-bottom: 0.5rem;
+            transform: translateY(20px);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.1s;
+        }
+
+        .gallery-item:hover .gallery-item-title {
+            transform: translateY(0);
+        }
+
+        .gallery-item-category {
+            font-size: 0.9rem;
+            font-weight: 300;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--cream);
+            transform: translateY(20px);
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.15s;
+        }
+
+        .gallery-item:hover .gallery-item-category {
+            transform: translateY(0);
+        }
+
+        /* Decorative Elements */
+        .decorative-line {
+            position: absolute;
+            width: 1px;
+            height: 200px;
+            background: linear-gradient(180deg, transparent 0%, var(--gold) 50%, transparent 100%);
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0.3;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 10rem 5%;
+            background: var(--charcoal);
+            color: var(--cream);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 70% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .about-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .about-content h2 {
+            font-family: var(--serif);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .about-content p {
+            font-size: 1.2rem;
+            line-height: 2;
+            font-weight: 300;
+            margin-bottom: 1.5rem;
+            color: rgba(248, 246, 243, 0.9);
+        }
+
+        .signature {
+            font-family: var(--serif);
+            font-size: 2rem;
+            font-style: italic;
+            color: var(--gold);
+            margin-top: 3rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 5rem 5% 3rem;
+            background: var(--charcoal);
+            color: var(--cream);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .social-icon {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: var(--cream);
+            font-size: 0.7rem;
+        }
+
+        .social-icon:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            width: 100%;
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            font-size: 0.85rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            color: rgba(248, 246, 243, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .gallery-item:nth-child(1),
+            .gallery-item:nth-child(2),
+            .gallery-item:nth-child(3),
+            .gallery-item:nth-child(4),
+            .gallery-item:nth-child(5),
+            .gallery-item:nth-child(6),
+            .gallery-item:nth-child(7) {
+                grid-column: 1 / -1;
+                margin-top: 0;
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 2rem 5%;
+            }
+
+            nav ul {
+                gap: 1.5rem;
+            }
+
+            nav a {
+                font-size: 0.8rem;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .gallery-section {
+                padding: 5rem 5%;
+            }
+
+            .gallery-grid {
+                gap: 1.5rem;
+            }
+
+            .gallery-item-overlay {
+                padding: 2rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Atelier</div>
+        <nav>
+            <ul>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Creative<br>Excellence</h1>
+            <p class="subtitle">Portfolio 2025</p>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+            <p>Scroll</p>
+        </div>
+    </section>
+
+    <section class="gallery-section" id="work">
+        <div class="section-header">
+            <h2 class="section-title">Selected Works</h2>
+            <p class="section-subtitle">A curated collection of projects that blend artistry with purpose, each telling its own unique story.</p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&h=800&fit=crop&q=80" alt="Modern Architecture" class="gallery-item-image">
+                <div class="gallery-item-overlay">
+                    <h3 class="gallery-item-title">Zenith Tower</h3>
+                    <p class="gallery-item-category">Architecture</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=1200&h=800&fit=crop&q=80" alt="Fashion Design" class="gallery-item-image">
+                <div class="gallery-item-overlay">
+                    <h3 class="gallery-item-title">Étoile Collection</h3>
+                    <p class="gallery-item-category">Fashion</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=1200&h=800&fit=crop&q=80" alt="Interior Design" class="gallery-item-image">
+                <div class="gallery-item-overlay">
+                    <h3 class="gallery-item-title">Luxe Residence</h3>
+                    <p class="gallery-item-category">Interior Design</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&h=800&fit=crop&q=80" alt="Product Design" class="gallery-item-image">
+                <div class="gallery-item-overlay">
+                    <h3 class="gallery-item-title">Lumière Series</h3>
+                    <p class="gallery-item-category">Product Design</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?w=1200&h=800&fit=crop&q=80" alt="Art Direction" class="gallery-item-image">
+                <div class="gallery-item-overlay">
+                    <h3 class="gallery-item-title">Essence Campaign</h3>
+                    <p class="gallery-item-category">Art Direction</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&h=800&fit=crop&q=80" alt="Branding" class="gallery-item-image">
+                <div class="gallery-item-overlay">
+                    <h3 class="gallery-item-title">Maison Brand</h3>
+                    <p class="gallery-item-category">Branding</p>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=1200&h=800&fit=crop&q=80" alt="Digital Art" class="gallery-item-image">
+                <div class="gallery-item-overlay">
+                    <h3 class="gallery-item-title">Digital Renaissance</h3>
+                    <p class="gallery-item-category">Digital Art</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="decorative-line"></div>
+    </section>
+
+    <section class="about-section" id="about">
+        <div class="about-content">
+            <h2>Crafting experiences that resonate</h2>
+            <p>With over a decade of expertise in design and creative direction, we transform visionary concepts into tangible realities. Our approach blends timeless aesthetics with contemporary innovation.</p>
+            <p>Every project is an opportunity to push boundaries, challenge conventions, and create work that stands the test of time.</p>
+            <div class="signature">— Atelier Studio</div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <ul class="footer-links">
+                <li><a href="#work">Work</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="mailto:hello@atelier.com">Contact</a></li>
+            </ul>
+
+            <div class="footer-social">
+                <a href="#" class="social-icon" aria-label="Instagram">IG</a>
+                <a href="#" class="social-icon" aria-label="Behance">BE</a>
+                <a href="#" class="social-icon" aria-label="LinkedIn">LI</a>
+            </div>
+        </div>
+
+        <p class="copyright">© 2025 Atelier Studio. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Scroll-triggered animations
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.section-header, .gallery-item, .about-content').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect on hero
+        let ticking = false;
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    const scrolled = window.pageYOffset;
+                    const hero = document.querySelector('.hero-content');
+
+                    if (hero && scrolled < window.innerHeight) {
+                        hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+                        hero.style.opacity = 1 - (scrolled / window.innerHeight) * 1.5;
+                    }
+
+                    ticking = false;
+                });
+
+                ticking = true;
+            }
+        });
+
+        // Enhanced hover effect for gallery items
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        galleryItems.forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.zIndex = '10';
+            });
+
+            item.addEventListener('mouseleave', function() {
+                this.style.zIndex = '1';
+            });
+        });
+
+        // Custom cursor follower (optional enhancement)
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            const speed = 0.15;
+
+            cursorX += (mouseX - cursorX) * speed;
+            cursorY += (mouseY - cursorY) * speed;
+
+            const cursor = document.querySelector('body::before');
+            if (cursor) {
+                document.body.style.setProperty('--cursor-x', cursorX + 'px');
+                document.body.style.setProperty('--cursor-y', cursorY + 'px');
+            }
+
+            requestAnimationFrame(animateCursor);
+        }
+
+        animateCursor();
+
+        // Reveal cursor on mouse move
+        let cursorTimeout;
+        document.addEventListener('mousemove', () => {
+            document.body.style.setProperty('--cursor-opacity', '0.6');
+            clearTimeout(cursorTimeout);
+            cursorTimeout = setTimeout(() => {
+                document.body.style.setProperty('--cursor-opacity', '0');
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEO-TOKYO CONTROL // CYBERPUNK DASHBOARD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-cyan: #00ffff;
+            --neon-magenta: #ff00ff;
+            --neon-blue: #0066ff;
+            --toxic-green: #39ff14;
+            --electric-pink: #ff006e;
+            --deep-black: #0a0a0f;
+            --dark-purple: #1a0033;
+            --grid-color: rgba(0, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--deep-black);
+            color: var(--neon-cyan);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Animated background grid */
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridScroll 20s linear infinite;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        @keyframes gridScroll {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
+        }
+
+        /* Scan lines overlay */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 50%,
+                rgba(0, 255, 255, 0.02) 50%
+            );
+            background-size: 100% 4px;
+            z-index: 1000;
+            pointer-events: none;
+            animation: scanline 8s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(4px); }
+        }
+
+        /* Main container */
+        .dashboard {
+            position: relative;
+            z-index: 10;
+            padding: 2rem;
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--neon-cyan);
+            position: relative;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta), var(--toxic-green));
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            letter-spacing: 0.2rem;
+            text-shadow:
+                0 0 10px var(--neon-cyan),
+                0 0 20px var(--neon-cyan),
+                0 0 30px var(--neon-cyan),
+                0 0 40px var(--neon-blue);
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% {
+                text-shadow:
+                    0 0 10px var(--neon-cyan),
+                    0 0 20px var(--neon-cyan),
+                    0 0 30px var(--neon-cyan);
+            }
+            95% {
+                text-shadow:
+                    -2px 0 var(--neon-magenta),
+                    2px 0 var(--toxic-green),
+                    0 0 20px var(--neon-cyan);
+            }
+        }
+
+        .status-bar {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            font-size: 0.9rem;
+            letter-spacing: 0.1rem;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--toxic-green);
+            box-shadow: 0 0 10px var(--toxic-green);
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Grid layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Widget base styles */
+        .widget {
+            background: rgba(10, 10, 15, 0.9);
+            border: 1px solid var(--neon-cyan);
+            border-radius: 0;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow:
+                0 0 20px rgba(0, 255, 255, 0.3),
+                inset 0 0 20px rgba(0, 255, 255, 0.05);
+            animation: fadeIn 0.6s ease-out backwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .widget:nth-child(1) { animation-delay: 0.1s; }
+        .widget:nth-child(2) { animation-delay: 0.2s; }
+        .widget:nth-child(3) { animation-delay: 0.3s; }
+        .widget:nth-child(4) { animation-delay: 0.4s; }
+        .widget:nth-child(5) { animation-delay: 0.5s; }
+        .widget:nth-child(6) { animation-delay: 0.6s; }
+        .widget:nth-child(7) { animation-delay: 0.7s; }
+        .widget:nth-child(8) { animation-delay: 0.8s; }
+
+        .widget::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--neon-cyan), var(--neon-magenta), var(--toxic-green), var(--neon-blue));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .widget:hover::before {
+            opacity: 1;
+            animation: borderRotate 2s linear infinite;
+        }
+
+        @keyframes borderRotate {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .widget-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: 0.15rem;
+            text-transform: uppercase;
+            color: var(--toxic-green);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .widget-title::before {
+            content: '▶';
+            margin-right: 0.5rem;
+            color: var(--neon-magenta);
+            animation: pulse 1s infinite;
+        }
+
+        /* Widget sizes */
+        .w-4 { grid-column: span 4; }
+        .w-6 { grid-column: span 6; }
+        .w-8 { grid-column: span 8; }
+        .w-12 { grid-column: span 12; }
+
+        /* Stats widget */
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 20px var(--neon-cyan);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: rgba(0, 255, 255, 0.6);
+            letter-spacing: 0.1rem;
+        }
+
+        .stat-trend {
+            font-size: 1.2rem;
+            color: var(--toxic-green);
+            margin-left: 0.5rem;
+        }
+
+        /* Data stream */
+        .data-stream {
+            height: 200px;
+            overflow: hidden;
+            font-family: 'Courier New', monospace;
+            font-size: 0.75rem;
+            line-height: 1.4;
+            color: var(--toxic-green);
+        }
+
+        .data-line {
+            opacity: 0;
+            animation: streamIn 0.5s ease-out forwards;
+        }
+
+        @keyframes streamIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Progress bars */
+        .progress-bar {
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            letter-spacing: 0.05rem;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: rgba(0, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+            box-shadow: 0 0 10px var(--neon-cyan);
+            transition: width 1s ease-out;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Chart */
+        .chart {
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            padding-top: 1rem;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: linear-gradient(to top, var(--neon-magenta), var(--neon-cyan));
+            position: relative;
+            box-shadow: 0 0 10px var(--neon-magenta);
+            animation: barGrow 1s ease-out backwards;
+            transition: all 0.3s;
+        }
+
+        .chart-bar:hover {
+            filter: brightness(1.5);
+            transform: scaleY(1.05);
+        }
+
+        @keyframes barGrow {
+            from {
+                transform: scaleY(0);
+            }
+            to {
+                transform: scaleY(1);
+            }
+        }
+
+        /* Network graph */
+        .network-graph {
+            height: 250px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .network-node {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--neon-cyan);
+            box-shadow: 0 0 15px var(--neon-cyan);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .network-line {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+            transform-origin: left center;
+            animation: lineFlow 2s linear infinite;
+        }
+
+        @keyframes lineFlow {
+            0% { opacity: 0.2; }
+            50% { opacity: 1; }
+            100% { opacity: 0.2; }
+        }
+
+        /* Alerts */
+        .alert {
+            background: rgba(255, 0, 110, 0.1);
+            border-left: 4px solid var(--electric-pink);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            animation: alertPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes alertPulse {
+            0%, 100% { box-shadow: 0 0 10px rgba(255, 0, 110, 0.3); }
+            50% { box-shadow: 0 0 20px rgba(255, 0, 110, 0.6); }
+        }
+
+        .alert-title {
+            font-weight: 700;
+            color: var(--electric-pink);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.1rem;
+        }
+
+        .alert-text {
+            font-size: 0.85rem;
+            color: rgba(255, 0, 110, 0.8);
+        }
+
+        /* Terminal */
+        .terminal {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            height: 200px;
+            overflow-y: auto;
+            border: 1px solid var(--toxic-green);
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.3);
+        }
+
+        .terminal-line {
+            color: var(--toxic-green);
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            animation: terminalType 0.3s ease-out forwards;
+        }
+
+        @keyframes terminalType {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .terminal-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1em;
+            background: var(--toxic-green);
+            animation: cursorBlink 1s step-end infinite;
+        }
+
+        @keyframes cursorBlink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Glowing orb */
+        .orb {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--neon-cyan), var(--neon-blue));
+            box-shadow:
+                0 0 40px var(--neon-cyan),
+                0 0 80px var(--neon-blue),
+                inset 0 0 40px rgba(255, 255, 255, 0.3);
+            margin: 0 auto;
+            animation: orbPulse 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        @keyframes orbPulse {
+            0%, 100% {
+                transform: scale(1);
+                filter: brightness(1);
+            }
+            50% {
+                transform: scale(1.1);
+                filter: brightness(1.3);
+            }
+        }
+
+        .orb::after {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 20%;
+            width: 40%;
+            height: 40%;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            filter: blur(10px);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .w-4, .w-6, .w-8 {
+                grid-column: span 12;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                padding: 1rem;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Holographic effect */
+        .holographic {
+            background: linear-gradient(
+                135deg,
+                rgba(0, 255, 255, 0.1),
+                rgba(255, 0, 255, 0.1),
+                rgba(57, 255, 20, 0.1)
+            );
+            background-size: 200% 200%;
+            animation: holoShift 5s ease infinite;
+        }
+
+        @keyframes holoShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Metric cards */
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .metric-card {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(0, 255, 255, 0.05);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        .metric-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--neon-magenta);
+            text-shadow: 0 0 10px var(--neon-magenta);
+        }
+
+        .metric-text {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 0.1rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background effects -->
+    <div class="cyber-grid"></div>
+    <div class="scanlines"></div>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">NEO-TOKYO CONTROL</div>
+            <div class="status-bar">
+                <div class="status-item">
+                    <span class="status-indicator"></span>
+                    <span>SYSTEM ONLINE</span>
+                </div>
+                <div class="status-item">
+                    <span>23:47:13 JST</span>
+                </div>
+                <div class="status-item">
+                    <span>SECTOR 7</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Grid -->
+        <div class="grid">
+            <!-- System Stats -->
+            <div class="widget w-4">
+                <div class="widget-title">CPU USAGE</div>
+                <div class="stat-value">73<span style="font-size: 1.5rem;">%</span></div>
+                <div class="stat-label">PROCESSING POWER <span class="stat-trend">↑ 12%</span></div>
+            </div>
+
+            <div class="widget w-4">
+                <div class="widget-title">ACTIVE NODES</div>
+                <div class="stat-value">1,247</div>
+                <div class="stat-label">NETWORK CONNECTIONS <span class="stat-trend">↑ 34</span></div>
+            </div>
+
+            <div class="widget w-4">
+                <div class="widget-title">DATA FLOW</div>
+                <div class="stat-value">8.4<span style="font-size: 1.5rem;">TB</span></div>
+                <div class="stat-label">BANDWIDTH USAGE <span class="stat-trend">↓ 2.1%</span></div>
+            </div>
+
+            <!-- Performance Chart -->
+            <div class="widget w-8">
+                <div class="widget-title">PERFORMANCE METRICS <span style="color: var(--neon-cyan); font-size: 0.75rem;">REAL-TIME</span></div>
+                <div class="chart" id="performanceChart"></div>
+            </div>
+
+            <!-- Energy Orb -->
+            <div class="widget w-4 holographic">
+                <div class="widget-title">ENERGY CORE</div>
+                <div class="orb"></div>
+                <div style="text-align: center; margin-top: 1rem; font-size: 1.5rem; color: var(--neon-cyan);">
+                    <strong>94.7%</strong>
+                </div>
+            </div>
+
+            <!-- System Resources -->
+            <div class="widget w-6">
+                <div class="widget-title">SYSTEM RESOURCES</div>
+                <div class="progress-bar">
+                    <div class="progress-label">
+                        <span>MEMORY</span>
+                        <span>82%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width: 82%"></div>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-label">
+                        <span>STORAGE</span>
+                        <span>67%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width: 67%"></div>
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-label">
+                        <span>NETWORK</span>
+                        <span>91%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width: 91%"></div>
+                    </div>
+                </div>
+                <div class="progress-bar" style="margin-bottom: 0;">
+                    <div class="progress-label">
+                        <span>GPU CORES</span>
+                        <span>78%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width: 78%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Network Graph -->
+            <div class="widget w-6">
+                <div class="widget-title">NETWORK TOPOLOGY</div>
+                <div class="network-graph" id="networkGraph"></div>
+            </div>
+
+            <!-- Alerts -->
+            <div class="widget w-4">
+                <div class="widget-title">SYSTEM ALERTS</div>
+                <div class="alert">
+                    <div class="alert-title">⚠ HIGH TRAFFIC DETECTED</div>
+                    <div class="alert-text">Sector 7-G experiencing 340% increase</div>
+                </div>
+                <div class="alert">
+                    <div class="alert-title">⚠ UNAUTHORIZED ACCESS</div>
+                    <div class="alert-text">3 failed login attempts from IP 192.168.7.42</div>
+                </div>
+            </div>
+
+            <!-- Metrics Grid -->
+            <div class="widget w-4">
+                <div class="widget-title">ANALYTICS</div>
+                <div class="metric-grid">
+                    <div class="metric-card">
+                        <div class="metric-number">2.4K</div>
+                        <div class="metric-text">Requests/sec</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">47ms</div>
+                        <div class="metric-text">Avg Latency</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">99.8%</div>
+                        <div class="metric-text">Uptime</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">834</div>
+                        <div class="metric-text">Active Users</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Stream -->
+            <div class="widget w-8">
+                <div class="widget-title">DATA STREAM <span style="color: var(--toxic-green); font-size: 0.75rem;">MONITORING</span></div>
+                <div class="data-stream" id="dataStream"></div>
+            </div>
+
+            <!-- Terminal -->
+            <div class="widget w-4">
+                <div class="widget-title">TERMINAL</div>
+                <div class="terminal" id="terminal"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Performance Chart
+        function createChart() {
+            const chart = document.getElementById('performanceChart');
+            const bars = 24;
+            for (let i = 0; i < bars; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'chart-bar';
+                const height = Math.random() * 60 + 40;
+                bar.style.height = height + '%';
+                bar.style.animationDelay = (i * 0.05) + 's';
+                chart.appendChild(bar);
+            }
+        }
+
+        // Animate chart bars
+        function animateChart() {
+            const bars = document.querySelectorAll('.chart-bar');
+            bars.forEach(bar => {
+                const newHeight = Math.random() * 60 + 40;
+                bar.style.height = newHeight + '%';
+            });
+        }
+
+        // Network Graph
+        function createNetworkGraph() {
+            const graph = document.getElementById('networkGraph');
+            const nodes = [];
+
+            // Create nodes
+            for (let i = 0; i < 8; i++) {
+                const node = document.createElement('div');
+                node.className = 'network-node';
+                const x = Math.random() * 90;
+                const y = Math.random() * 90;
+                node.style.left = x + '%';
+                node.style.top = y + '%';
+                node.style.animationDelay = (Math.random() * 3) + 's';
+                graph.appendChild(node);
+                nodes.push({ x, y, element: node });
+            }
+
+            // Create connecting lines
+            for (let i = 0; i < nodes.length - 1; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    if (Math.random() > 0.6) {
+                        const line = document.createElement('div');
+                        line.className = 'network-line';
+
+                        const dx = nodes[j].x - nodes[i].x;
+                        const dy = nodes[j].y - nodes[i].y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+
+                        line.style.width = distance + '%';
+                        line.style.left = nodes[i].x + '%';
+                        line.style.top = nodes[i].y + '%';
+                        line.style.transform = `rotate(${angle}deg)`;
+                        line.style.animationDelay = (Math.random() * 2) + 's';
+
+                        graph.appendChild(line);
+                    }
+                }
+            }
+        }
+
+        // Data Stream
+        function createDataStream() {
+            const stream = document.getElementById('dataStream');
+            const commands = [
+                '> INITIALIZING NEURAL NETWORK...',
+                '> PACKET TRACE: 192.168.7.1 -> 10.0.0.254',
+                '> ENCRYPTION: AES-256 [OK]',
+                '> FIREWALL STATUS: ACTIVE',
+                '> SCANNING PORT 8080... OPEN',
+                '> DATABASE SYNC: 94.7% COMPLETE',
+                '> AI MODEL TRAINING: EPOCH 47/100',
+                '> QUANTUM ENCRYPTION ENABLED',
+                '> BIOMETRIC AUTH: VERIFIED',
+                '> SATELLITE LINK: ESTABLISHED'
+            ];
+
+            let index = 0;
+            setInterval(() => {
+                const line = document.createElement('div');
+                line.className = 'data-line';
+                line.textContent = commands[index % commands.length];
+                line.style.animationDelay = '0s';
+                stream.appendChild(line);
+
+                if (stream.children.length > 12) {
+                    stream.removeChild(stream.children[0]);
+                }
+
+                index++;
+            }, 1500);
+        }
+
+        // Terminal
+        function createTerminal() {
+            const terminal = document.getElementById('terminal');
+            const commands = [
+                '$ system-check --all',
+                '[INFO] All systems operational',
+                '$ network-scan --deep',
+                '[SCAN] 1247 nodes detected',
+                '$ security-audit',
+                '[WARN] 2 vulnerabilities found',
+                '$ deploy-patch --auto',
+                '[SUCCESS] Patch deployed',
+                '$ monitor --realtime'
+            ];
+
+            let index = 0;
+            const interval = setInterval(() => {
+                const line = document.createElement('div');
+                line.className = 'terminal-line';
+                line.textContent = commands[index];
+                line.style.animationDelay = '0s';
+                terminal.appendChild(line);
+
+                if (index === commands.length - 1) {
+                    const cursor = document.createElement('span');
+                    cursor.className = 'terminal-cursor';
+                    terminal.appendChild(cursor);
+                    clearInterval(interval);
+                }
+
+                terminal.scrollTop = terminal.scrollHeight;
+                index++;
+            }, 800);
+        }
+
+        // Update time
+        function updateTime() {
+            const timeElements = document.querySelectorAll('.status-bar .status-item:nth-child(2) span');
+            timeElements.forEach(el => {
+                const now = new Date();
+                el.textContent = now.toLocaleTimeString('en-US', {
+                    hour12: false,
+                    timeZone: 'Asia/Tokyo'
+                }) + ' JST';
+            });
+        }
+
+        // Initialize
+        createChart();
+        createNetworkGraph();
+        createDataStream();
+        createTerminal();
+        updateTime();
+
+        // Update intervals
+        setInterval(animateChart, 3000);
+        setInterval(updateTime, 1000);
+
+        // Random stat updates
+        setInterval(() => {
+            const statValues = document.querySelectorAll('.stat-value');
+            statValues.forEach(stat => {
+                const currentValue = parseFloat(stat.textContent);
+                const change = (Math.random() - 0.5) * 5;
+                const newValue = Math.max(0, Math.min(100, currentValue + change));
+
+                if (stat.textContent.includes('TB')) {
+                    stat.innerHTML = newValue.toFixed(1) + '<span style="font-size: 1.5rem;">TB</span>';
+                } else if (stat.textContent.includes('%')) {
+                    stat.innerHTML = Math.round(newValue) + '<span style="font-size: 1.5rem;">%</span>';
+                } else if (!stat.textContent.includes('.')) {
+                    const intValue = parseInt(stat.textContent.replace(/,/g, ''));
+                    const newInt = intValue + Math.floor((Math.random() - 0.5) * 100);
+                    stat.textContent = newInt.toLocaleString();
+                }
+            });
+        }, 5000);
+    </script>
+</body>
+</html>

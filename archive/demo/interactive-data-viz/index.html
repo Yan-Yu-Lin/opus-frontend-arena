@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DATA NOIR // Analytics Terminal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-magenta: #ff00ff;
+            --neon-yellow: #ffff00;
+            --deep-black: #0a0a0f;
+            --dark-gray: #1a1a24;
+            --mid-gray: #2a2a3a;
+            --light-gray: #4a4a5a;
+            --text-primary: #e0e0ff;
+            --text-secondary: #a0a0c0;
+            --grid-color: rgba(0, 243, 255, 0.1);
+            --glow-cyan: 0 0 10px rgba(0, 243, 255, 0.5), 0 0 20px rgba(0, 243, 255, 0.3);
+            --glow-magenta: 0 0 10px rgba(255, 0, 255, 0.5), 0 0 20px rgba(255, 0, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--deep-black);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Animated grid background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridScroll 20s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes gridScroll {
+            0% { background-position: 0 0, 0 0; }
+            100% { background-position: 50px 50px, 50px 50px; }
+        }
+
+        /* Scanline effect */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 50%,
+                rgba(0, 243, 255, 0.03) 50%
+            );
+            background-size: 100% 4px;
+            animation: scanline 8s linear infinite;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(100vh); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 0;
+            border-bottom: 2px solid var(--mid-gray);
+            margin-bottom: 40px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: var(--glow-cyan);
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% {
+                transform: translate(0);
+            }
+            92% {
+                transform: translate(-2px, 2px);
+            }
+            94% {
+                transform: translate(2px, -2px);
+            }
+            96% {
+                transform: translate(-2px, -2px);
+            }
+        }
+
+        .timestamp {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        .timestamp .live {
+            color: var(--neon-cyan);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            animation: fadeIn 1s ease-out 0.2s backwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .control-btn {
+            padding: 12px 24px;
+            background: var(--dark-gray);
+            border: 1px solid var(--light-gray);
+            color: var(--text-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .control-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .control-btn:hover::before {
+            left: 100%;
+        }
+
+        .control-btn:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: var(--glow-cyan);
+            transform: translateY(-2px);
+        }
+
+        .control-btn.active {
+            background: var(--neon-cyan);
+            color: var(--deep-black);
+            border-color: var(--neon-cyan);
+            font-weight: 700;
+        }
+
+        /* Dashboard Grid */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: rgba(26, 26, 36, 0.8);
+            border: 1px solid var(--mid-gray);
+            padding: 25px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            animation: cardAppear 0.6s ease-out backwards;
+            transition: all 0.4s ease;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+        .card:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            border-color: var(--neon-cyan);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 243, 255, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--neon-cyan);
+        }
+
+        .card-value {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        .card-value.positive {
+            color: var(--neon-cyan);
+        }
+
+        .card-value.negative {
+            color: var(--neon-magenta);
+        }
+
+        /* Chart Container */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-top: 20px;
+        }
+
+        canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            background: var(--mid-gray);
+            padding: 15px;
+            border-left: 3px solid var(--neon-cyan);
+            transition: all 0.3s ease;
+        }
+
+        .stat-item:hover {
+            background: rgba(0, 243, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-cyan);
+        }
+
+        /* Data Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .data-table thead {
+            background: var(--mid-gray);
+        }
+
+        .data-table th {
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            color: var(--neon-cyan);
+        }
+
+        .data-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--dark-gray);
+            transition: background 0.3s ease;
+        }
+
+        .data-table tr:hover td {
+            background: rgba(0, 243, 255, 0.05);
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            height: 8px;
+            background: var(--dark-gray);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+            border-radius: 4px;
+            transition: width 0.6s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Heatmap */
+        .heatmap-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 4px;
+            margin-top: 20px;
+        }
+
+        .heatmap-cell {
+            aspect-ratio: 1;
+            background: var(--dark-gray);
+            border: 1px solid var(--mid-gray);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .heatmap-cell:hover {
+            transform: scale(1.2);
+            z-index: 10;
+            box-shadow: var(--glow-cyan);
+        }
+
+        .heatmap-cell.level-1 { background: rgba(0, 243, 255, 0.2); }
+        .heatmap-cell.level-2 { background: rgba(0, 243, 255, 0.4); }
+        .heatmap-cell.level-3 { background: rgba(0, 243, 255, 0.6); }
+        .heatmap-cell.level-4 { background: rgba(0, 243, 255, 0.8); }
+        .heatmap-cell.level-5 { background: rgba(0, 243, 255, 1); box-shadow: var(--glow-cyan); }
+
+        /* Metric Cards */
+        .metric-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, var(--dark-gray), var(--mid-gray));
+            padding: 20px;
+            border: 1px solid var(--light-gray);
+            position: relative;
+            overflow: hidden;
+            animation: cardAppear 0.6s ease-out backwards;
+        }
+
+        .metric-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 243, 255, 0.1), transparent);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+        }
+
+        .metric-change {
+            font-size: 0.85rem;
+            margin-top: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .heatmap-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--dark-gray);
+            border-top-color: var(--neon-cyan);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Tooltip */
+        .tooltip {
+            position: absolute;
+            background: var(--deep-black);
+            border: 1px solid var(--neon-cyan);
+            padding: 8px 12px;
+            font-size: 0.75rem;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1000;
+            box-shadow: var(--glow-cyan);
+        }
+
+        .tooltip.active {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">DATA NOIR</div>
+            <div class="timestamp">
+                <span class="live">LIVE</span> // <span id="currentTime"></span>
+            </div>
+        </header>
+
+        <div class="controls">
+            <button class="control-btn active" data-timeframe="1h">1H</button>
+            <button class="control-btn" data-timeframe="24h">24H</button>
+            <button class="control-btn" data-timeframe="7d">7D</button>
+            <button class="control-btn" data-timeframe="30d">30D</button>
+            <button class="control-btn" id="refreshBtn">↻ REFRESH</button>
+            <button class="control-btn" id="toggleTheme">◐ INVERT</button>
+        </div>
+
+        <div class="metric-cards">
+            <div class="metric-card">
+                <div class="metric-label">Active Users</div>
+                <div class="metric-value" id="activeUsers">0</div>
+                <div class="metric-change">
+                    <span style="color: var(--neon-cyan);">↑ 12.5%</span> vs last hour
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Revenue</div>
+                <div class="metric-value" id="revenue">$0</div>
+                <div class="metric-change">
+                    <span style="color: var(--neon-cyan);">↑ 8.3%</span> vs last hour
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Conversions</div>
+                <div class="metric-value" id="conversions">0</div>
+                <div class="metric-change">
+                    <span style="color: var(--neon-magenta);">↓ 2.1%</span> vs last hour
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Avg Response</div>
+                <div class="metric-value" id="avgResponse">0ms</div>
+                <div class="metric-change">
+                    <span style="color: var(--neon-cyan);">↑ 15.7%</span> faster
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">User Activity</div>
+                    <div class="card-value positive">+24.5%</div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Revenue Distribution</div>
+                    <div class="card-value">$127.8K</div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="doughnutChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Performance Metrics</div>
+                    <div class="card-value positive">98.7%</div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-label">Uptime</div>
+                        <div class="stat-value">99.9%</div>
+                        <div class="progress-bar" style="margin-top: 10px;">
+                            <div class="progress-fill" style="width: 99.9%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Latency</div>
+                        <div class="stat-value">45ms</div>
+                        <div class="progress-bar" style="margin-top: 10px;">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Success</div>
+                        <div class="stat-value">98.7%</div>
+                        <div class="progress-bar" style="margin-top: 10px;">
+                            <div class="progress-fill" style="width: 98.7%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Errors</div>
+                        <div class="stat-value">0.3%</div>
+                        <div class="progress-bar" style="margin-top: 10px;">
+                            <div class="progress-fill" style="width: 0.3%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Traffic Sources</div>
+                    <div class="card-value">5.2K</div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Activity Heatmap</div>
+                    <div class="card-value">Last 24H</div>
+                </div>
+                <div class="heatmap-grid" id="heatmap"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Top Performers</div>
+                    <div class="card-value">Live Data</div>
+                </div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Status</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dataTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+        // Time Update
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', {
+                hour12: false,
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            const dateString = now.toLocaleDateString('en-US', {
+                month: 'short',
+                day: '2-digit',
+                year: 'numeric'
+            });
+            document.getElementById('currentTime').textContent = `${dateString} ${timeString}`;
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        // Chart.js Global Configuration
+        Chart.defaults.color = 'rgba(224, 224, 255, 0.7)';
+        Chart.defaults.borderColor = 'rgba(74, 74, 90, 0.3)';
+        Chart.defaults.font.family = "'JetBrains Mono', monospace";
+
+        // Line Chart - User Activity
+        const lineCtx = document.getElementById('lineChart').getContext('2d');
+        const lineChart = new Chart(lineCtx, {
+            type: 'line',
+            data: {
+                labels: generateTimeLabels(24),
+                datasets: [{
+                    label: 'Active Users',
+                    data: generateRandomData(24, 1000, 5000),
+                    borderColor: '#00f3ff',
+                    backgroundColor: 'rgba(0, 243, 255, 0.1)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 0,
+                    pointHoverRadius: 6,
+                    pointHoverBackgroundColor: '#00f3ff',
+                    pointHoverBorderColor: '#fff',
+                    pointHoverBorderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(10, 10, 15, 0.95)',
+                        borderColor: '#00f3ff',
+                        borderWidth: 1,
+                        padding: 12,
+                        displayColors: false,
+                        callbacks: {
+                            title: (context) => `Hour ${context[0].label}`,
+                            label: (context) => `Users: ${context.parsed.y.toLocaleString()}`
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { color: 'rgba(0, 243, 255, 0.05)' },
+                        ticks: { maxRotation: 0 }
+                    },
+                    y: {
+                        grid: { color: 'rgba(0, 243, 255, 0.05)' },
+                        ticks: {
+                            callback: (value) => (value / 1000).toFixed(1) + 'K'
+                        }
+                    }
+                },
+                interaction: {
+                    intersect: false,
+                    mode: 'index'
+                }
+            }
+        });
+
+        // Doughnut Chart - Revenue Distribution
+        const doughnutCtx = document.getElementById('doughnutChart').getContext('2d');
+        const doughnutChart = new Chart(doughnutCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Product Sales', 'Subscriptions', 'Services', 'Licensing', 'Other'],
+                datasets: [{
+                    data: [45, 25, 15, 10, 5],
+                    backgroundColor: [
+                        '#00f3ff',
+                        '#ff00ff',
+                        '#ffff00',
+                        '#00ff88',
+                        '#ff6600'
+                    ],
+                    borderColor: '#0a0a0f',
+                    borderWidth: 3,
+                    hoverOffset: 15
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            padding: 15,
+                            font: { size: 11 },
+                            usePointStyle: true,
+                            pointStyle: 'circle'
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: 'rgba(10, 10, 15, 0.95)',
+                        borderColor: '#00f3ff',
+                        borderWidth: 1,
+                        padding: 12,
+                        callbacks: {
+                            label: (context) => `${context.label}: ${context.parsed}%`
+                        }
+                    }
+                },
+                cutout: '65%'
+            }
+        });
+
+        // Bar Chart - Traffic Sources
+        const barCtx = document.getElementById('barChart').getContext('2d');
+        const barChart = new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Organic', 'Direct', 'Social', 'Referral', 'Email', 'Paid'],
+                datasets: [{
+                    label: 'Visitors',
+                    data: [2340, 1890, 1456, 987, 756, 543],
+                    backgroundColor: [
+                        'rgba(0, 243, 255, 0.8)',
+                        'rgba(255, 0, 255, 0.8)',
+                        'rgba(255, 255, 0, 0.8)',
+                        'rgba(0, 255, 136, 0.8)',
+                        'rgba(255, 102, 0, 0.8)',
+                        'rgba(102, 153, 255, 0.8)'
+                    ],
+                    borderColor: [
+                        '#00f3ff',
+                        '#ff00ff',
+                        '#ffff00',
+                        '#00ff88',
+                        '#ff6600',
+                        '#6699ff'
+                    ],
+                    borderWidth: 2,
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(10, 10, 15, 0.95)',
+                        borderColor: '#00f3ff',
+                        borderWidth: 1,
+                        padding: 12,
+                        displayColors: false
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: { display: false }
+                    },
+                    y: {
+                        grid: { color: 'rgba(0, 243, 255, 0.05)' },
+                        ticks: {
+                            callback: (value) => (value / 1000).toFixed(1) + 'K'
+                        }
+                    }
+                }
+            }
+        });
+
+        // Heatmap Generation
+        function generateHeatmap() {
+            const heatmap = document.getElementById('heatmap');
+            heatmap.innerHTML = '';
+            for (let i = 0; i < 72; i++) {
+                const cell = document.createElement('div');
+                cell.className = `heatmap-cell level-${Math.floor(Math.random() * 5) + 1}`;
+                cell.addEventListener('mouseenter', (e) => {
+                    const tooltip = document.getElementById('tooltip');
+                    tooltip.textContent = `Activity: ${Math.floor(Math.random() * 100)}%`;
+                    tooltip.style.left = e.pageX + 15 + 'px';
+                    tooltip.style.top = e.pageY + 15 + 'px';
+                    tooltip.classList.add('active');
+                });
+                cell.addEventListener('mouseleave', () => {
+                    document.getElementById('tooltip').classList.remove('active');
+                });
+                heatmap.appendChild(cell);
+            }
+        }
+        generateHeatmap();
+
+        // Data Table Population
+        function populateTable() {
+            const tableBody = document.getElementById('dataTable');
+            const data = [
+                { id: 'A-2847', name: 'Campaign Alpha', status: 'Active', value: '$12,450' },
+                { id: 'B-1923', name: 'Project Beta', status: 'Active', value: '$9,823' },
+                { id: 'C-5641', name: 'Initiative Gamma', status: 'Pending', value: '$7,341' },
+                { id: 'D-8372', name: 'Strategy Delta', status: 'Active', value: '$6,129' },
+                { id: 'E-4156', name: 'Program Epsilon', status: 'Complete', value: '$4,892' }
+            ];
+
+            tableBody.innerHTML = data.map(item => `
+                <tr>
+                    <td style="color: var(--neon-cyan); font-weight: 600;">${item.id}</td>
+                    <td>${item.name}</td>
+                    <td><span style="color: ${item.status === 'Active' ? 'var(--neon-cyan)' : item.status === 'Pending' ? 'var(--neon-yellow)' : 'var(--text-secondary)'};">${item.status}</span></td>
+                    <td style="font-weight: 600;">${item.value}</td>
+                </tr>
+            `).join('');
+        }
+        populateTable();
+
+        // Metric Counters
+        function animateCounter(id, target, prefix = '', suffix = '') {
+            let current = 0;
+            const increment = target / 50;
+            const element = document.getElementById(id);
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = prefix + Math.floor(current).toLocaleString() + suffix;
+            }, 30);
+        }
+
+        setTimeout(() => {
+            animateCounter('activeUsers', 4237);
+            animateCounter('revenue', 127834, '$', '');
+            animateCounter('conversions', 1847);
+            animateCounter('avgResponse', 45, '', 'ms');
+        }, 500);
+
+        // Control Buttons
+        document.querySelectorAll('.control-btn[data-timeframe]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.control-btn[data-timeframe]').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                // Update chart data based on timeframe
+                const timeframe = this.dataset.timeframe;
+                let dataPoints;
+                switch(timeframe) {
+                    case '1h': dataPoints = 24; break;
+                    case '24h': dataPoints = 24; break;
+                    case '7d': dataPoints = 7; break;
+                    case '30d': dataPoints = 30; break;
+                }
+
+                lineChart.data.labels = timeframe === '1h' ? generateTimeLabels(dataPoints) :
+                                        timeframe === '24h' ? generateTimeLabels(dataPoints) :
+                                        generateDateLabels(dataPoints);
+                lineChart.data.datasets[0].data = generateRandomData(dataPoints, 1000, 5000);
+                lineChart.update('active');
+            });
+        });
+
+        // Refresh Button
+        document.getElementById('refreshBtn').addEventListener('click', function() {
+            this.innerHTML = '<span class="loading"></span>';
+            setTimeout(() => {
+                lineChart.data.datasets[0].data = generateRandomData(24, 1000, 5000);
+                lineChart.update('active');
+
+                barChart.data.datasets[0].data = generateRandomData(6, 500, 2500);
+                barChart.update('active');
+
+                generateHeatmap();
+
+                this.innerHTML = '↻ REFRESH';
+            }, 1000);
+        });
+
+        // Theme Toggle
+        document.getElementById('toggleTheme').addEventListener('click', function() {
+            const root = document.documentElement;
+            const currentCyan = getComputedStyle(root).getPropertyValue('--neon-cyan');
+
+            if (currentCyan.includes('00f3ff')) {
+                root.style.setProperty('--neon-cyan', '#ff00ff');
+                root.style.setProperty('--neon-magenta', '#00f3ff');
+            } else {
+                root.style.setProperty('--neon-cyan', '#00f3ff');
+                root.style.setProperty('--neon-magenta', '#ff00ff');
+            }
+        });
+
+        // Real-time Data Updates
+        setInterval(() => {
+            // Simulate real-time data updates
+            const currentData = lineChart.data.datasets[0].data;
+            currentData.shift();
+            currentData.push(Math.floor(Math.random() * 4000) + 1000);
+            lineChart.update('none');
+        }, 5000);
+
+        // Utility Functions
+        function generateTimeLabels(count) {
+            const labels = [];
+            for (let i = 0; i < count; i++) {
+                labels.push(`${i}:00`);
+            }
+            return labels;
+        }
+
+        function generateDateLabels(count) {
+            const labels = [];
+            const today = new Date();
+            for (let i = count - 1; i >= 0; i--) {
+                const date = new Date(today);
+                date.setDate(date.getDate() - i);
+                labels.push(date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }));
+            }
+            return labels;
+        }
+
+        function generateRandomData(count, min, max) {
+            return Array.from({ length: count }, () =>
+                Math.floor(Math.random() * (max - min + 1)) + min
+            );
+        }
+    </script>
+</body>
+</html>

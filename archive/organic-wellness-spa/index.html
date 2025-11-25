@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terra Verde — Organic Wellness Spa</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Floating organic shapes background -->
+    <div class="organic-background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-container">
+        <div class="nav-logo">Terra Verde</div>
+        <ul class="nav-menu">
+            <li><a href="#hero" class="nav-link">Home</a></li>
+            <li><a href="#services" class="nav-link">Treatments</a></li>
+            <li><a href="#philosophy" class="nav-link">Philosophy</a></li>
+            <li><a href="#contact" class="nav-link">Book</a></li>
+        </ul>
+        <div class="nav-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-content">
+            <div class="hero-text-container">
+                <p class="hero-subtitle">Embrace Natural Harmony</p>
+                <h1 class="hero-title">
+                    <span class="hero-line">Where Earth's</span>
+                    <span class="hero-line">Wisdom Meets</span>
+                    <span class="hero-line">Inner Peace</span>
+                </h1>
+                <p class="hero-description">
+                    Ancient botanical rituals reimagined for modern wellness.
+                    Experience the transformative power of nature's purest elements.
+                </p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn-primary">Begin Your Journey</a>
+                    <a href="#services" class="btn-secondary">Explore Treatments</a>
+                </div>
+            </div>
+            <div class="hero-image-container">
+                <div class="hero-image-frame">
+                    <div class="floating-element floating-leaf-1">🌿</div>
+                    <div class="floating-element floating-leaf-2">🍃</div>
+                    <div class="floating-element floating-leaf-3">🌾</div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll to discover</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section">
+        <div class="section-header">
+            <p class="section-subtitle">Our Treatments</p>
+            <h2 class="section-title">Curated Rituals of Renewal</h2>
+            <p class="section-description">
+                Each treatment is a sensory journey, thoughtfully crafted with
+                organic botanicals and time-honored techniques.
+            </p>
+        </div>
+
+        <div class="services-grid">
+            <article class="service-card" data-aos="fade-up" data-delay="0">
+                <div class="service-icon">🌸</div>
+                <h3 class="service-title">Botanical Harmony Massage</h3>
+                <p class="service-description">
+                    Therapeutic bodywork infused with wildcrafted essential oils.
+                    Melts tension while balancing energy meridians.
+                </p>
+                <div class="service-details">
+                    <span class="service-duration">90 minutes</span>
+                    <span class="service-price">$185</span>
+                </div>
+                <div class="service-hover-reveal">
+                    <ul class="service-benefits">
+                        <li>Deep tissue relief</li>
+                        <li>Aromatherapy integration</li>
+                        <li>Chakra balancing</li>
+                        <li>Organic oil selection</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="service-card" data-aos="fade-up" data-delay="100">
+                <div class="service-icon">🧘</div>
+                <h3 class="service-title">Clay & Mineral Renewal</h3>
+                <p class="service-description">
+                    Full-body detoxification using ancient mineral-rich clays
+                    and seaweed wraps from sustainable sources.
+                </p>
+                <div class="service-details">
+                    <span class="service-duration">120 minutes</span>
+                    <span class="service-price">$245</span>
+                </div>
+                <div class="service-hover-reveal">
+                    <ul class="service-benefits">
+                        <li>Cellular detoxification</li>
+                        <li>Skin rejuvenation</li>
+                        <li>Mineral infusion</li>
+                        <li>Lymphatic drainage</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="service-card" data-aos="fade-up" data-delay="200">
+                <div class="service-icon">🌺</div>
+                <h3 class="service-title">Herbal Steam Ceremony</h3>
+                <p class="service-description">
+                    Traditional steam bathing with organic medicinal herbs.
+                    Purifies, opens airways, and soothes the spirit.
+                </p>
+                <div class="service-details">
+                    <span class="service-duration">60 minutes</span>
+                    <span class="service-price">$125</span>
+                </div>
+                <div class="service-hover-reveal">
+                    <ul class="service-benefits">
+                        <li>Respiratory clarity</li>
+                        <li>Pore purification</li>
+                        <li>Stress dissolution</li>
+                        <li>Herbal aromatherapy</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="service-card" data-aos="fade-up" data-delay="300">
+                <div class="service-icon">🍵</div>
+                <h3 class="service-title">Crystal Sound Bath</h3>
+                <p class="service-description">
+                    Vibrational healing through quartz crystal singing bowls.
+                    Restores harmony to mind, body, and energy field.
+                </p>
+                <div class="service-details">
+                    <span class="service-duration">75 minutes</span>
+                    <span class="service-price">$145</span>
+                </div>
+                <div class="service-hover-reveal">
+                    <ul class="service-benefits">
+                        <li>Deep meditation</li>
+                        <li>Frequency healing</li>
+                        <li>Energy realignment</li>
+                        <li>Emotional release</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="service-card" data-aos="fade-up" data-delay="400">
+                <div class="service-icon">🌿</div>
+                <h3 class="service-title">Forest Essence Facial</h3>
+                <p class="service-description">
+                    Age-defying treatment using wild-harvested botanicals
+                    and cold-pressed plant extracts for radiant skin.
+                </p>
+                <div class="service-details">
+                    <span class="service-duration">90 minutes</span>
+                    <span class="service-price">$195</span>
+                </div>
+                <div class="service-hover-reveal">
+                    <ul class="service-benefits">
+                        <li>Organic ingredients</li>
+                        <li>Collagen activation</li>
+                        <li>Gua sha massage</li>
+                        <li>Plant-based serums</li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="service-card" data-aos="fade-up" data-delay="500">
+                <div class="service-icon">🌙</div>
+                <h3 class="service-title">Moon Cycle Rebalancing</h3>
+                <p class="service-description">
+                    Customized treatment honoring feminine cycles.
+                    Combines massage, aromatherapy, and energy work.
+                </p>
+                <div class="service-details">
+                    <span class="service-duration">105 minutes</span>
+                    <span class="service-price">$215</span>
+                </div>
+                <div class="service-hover-reveal">
+                    <ul class="service-benefits">
+                        <li>Hormonal harmony</li>
+                        <li>Intuitive bodywork</li>
+                        <li>Womb healing</li>
+                        <li>Cyclical awareness</li>
+                    </ul>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section id="philosophy" class="philosophy-section">
+        <div class="philosophy-container">
+            <div class="philosophy-visual">
+                <div class="philosophy-circle circle-1"></div>
+                <div class="philosophy-circle circle-2"></div>
+                <div class="philosophy-circle circle-3"></div>
+                <div class="philosophy-text-overlay">
+                    <span class="philosophy-symbol">☯</span>
+                </div>
+            </div>
+            <div class="philosophy-content">
+                <p class="section-subtitle">Our Philosophy</p>
+                <h2 class="section-title">Rooted in Nature's Intelligence</h2>
+                <div class="philosophy-text">
+                    <p>
+                        At Terra Verde, we believe the earth holds profound healing wisdom.
+                        For millennia, indigenous cultures have turned to plants, minerals,
+                        and natural elements to restore balance and vitality.
+                    </p>
+                    <p>
+                        We honor these ancestral traditions while embracing modern wellness
+                        science. Every treatment is meticulously crafted using certified
+                        organic ingredients, sustainably sourced from regenerative farms
+                        and wild habitats.
+                    </p>
+                    <p>
+                        Our sanctuary is designed to slow time—a refuge where you can
+                        disconnect from the chaos of modern life and reconnect with your
+                        body's innate capacity for healing.
+                    </p>
+                </div>
+                <div class="philosophy-values">
+                    <div class="value-item">
+                        <h4>100% Organic</h4>
+                        <p>Certified botanical ingredients</p>
+                    </div>
+                    <div class="value-item">
+                        <h4>Sustainable</h4>
+                        <p>Regenerative sourcing practices</p>
+                    </div>
+                    <div class="value-item">
+                        <h4>Holistic</h4>
+                        <p>Mind-body-spirit integration</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials-section">
+        <div class="section-header">
+            <p class="section-subtitle">Guest Experiences</p>
+            <h2 class="section-title">Transformative Journeys</h2>
+        </div>
+        <div class="testimonials-container">
+            <div class="testimonial-card" data-aos="fade-up">
+                <div class="testimonial-quote">"</div>
+                <p class="testimonial-text">
+                    The Botanical Harmony Massage was transcendent. I felt tension I'd
+                    carried for years simply melt away. The organic oils were heavenly.
+                </p>
+                <div class="testimonial-author">
+                    <p class="author-name">Elena Rousseau</p>
+                    <p class="author-location">San Francisco, CA</p>
+                </div>
+            </div>
+            <div class="testimonial-card" data-aos="fade-up" data-delay="100">
+                <div class="testimonial-quote">"</div>
+                <p class="testimonial-text">
+                    A sanctuary of peace in our chaotic world. The Crystal Sound Bath
+                    experience brought me to a meditative state I've never accessed before.
+                </p>
+                <div class="testimonial-author">
+                    <p class="author-name">Marcus Chen</p>
+                    <p class="author-location">Portland, OR</p>
+                </div>
+            </div>
+            <div class="testimonial-card" data-aos="fade-up" data-delay="200">
+                <div class="testimonial-quote">"</div>
+                <p class="testimonial-text">
+                    The Forest Essence Facial gave me the most radiant skin of my life.
+                    Knowing everything was organic and sustainably sourced made it even better.
+                </p>
+                <div class="testimonial-author">
+                    <p class="author-name">Sophia Martinez</p>
+                    <p class="author-location">Seattle, WA</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact/Booking Section -->
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <div class="contact-info">
+                <p class="section-subtitle">Visit Us</p>
+                <h2 class="section-title">Begin Your Wellness Journey</h2>
+                <p class="contact-description">
+                    Step into tranquility. Book your personalized treatment or
+                    reach out with questions about our organic wellness rituals.
+                </p>
+
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h4>Location</h4>
+                            <p>428 Willow Creek Lane<br>Ashland, Oregon 97520</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>(541) 829-CALM<br>Mon-Sun: 9am - 8pm</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>sanctuary@terraverde.spa<br>We respond within 24 hours</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-container">
+                <form class="contact-form" id="bookingForm">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="treatment">Preferred Treatment</label>
+                        <select id="treatment" name="treatment">
+                            <option value="">Select a treatment</option>
+                            <option value="botanical-massage">Botanical Harmony Massage</option>
+                            <option value="clay-renewal">Clay & Mineral Renewal</option>
+                            <option value="herbal-steam">Herbal Steam Ceremony</option>
+                            <option value="sound-bath">Crystal Sound Bath</option>
+                            <option value="forest-facial">Forest Essence Facial</option>
+                            <option value="moon-cycle">Moon Cycle Rebalancing</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Preferred Date</label>
+                        <input type="date" id="date" name="date">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Special Requests or Questions</label>
+                        <textarea id="message" name="message" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">Schedule Your Visit</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Terra Verde</h3>
+                <p>Where nature's wisdom nurtures wellness</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Explore</h4>
+                    <ul>
+                        <li><a href="#services">Treatments</a></li>
+                        <li><a href="#philosophy">Our Philosophy</a></li>
+                        <li><a href="#contact">Book Now</a></li>
+                        <li><a href="#">Gift Certificates</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Visit</h4>
+                    <ul>
+                        <li><a href="#">Hours & Location</a></li>
+                        <li><a href="#">First-Time Guests</a></li>
+                        <li><a href="#">Spa Etiquette</a></li>
+                        <li><a href="#">Cancellation Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Newsletter</a></li>
+                        <li><a href="#">Journal</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Terra Verde Wellness Spa. All rights reserved. Cultivated with care.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

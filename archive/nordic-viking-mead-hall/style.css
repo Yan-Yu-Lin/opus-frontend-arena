@@ -1,0 +1,1020 @@
+/* =====================================================
+   VALHALLA'S GATE — NORDIC MEAD HALL STYLESHEET
+   A feast for the eyes, blessed by the Old Gods
+   ===================================================== */
+
+:root {
+    /* Nordic Fire Palette */
+    --flame-core: #ff6b1a;
+    --ember-glow: #d9541e;
+    --charred-wood: #2a1810;
+    --aged-oak: #3d2817;
+    --dark-timber: #1a0f08;
+    --forge-iron: #4a4a4a;
+    --silver-rune: #c9c5bc;
+    --gold-accent: #d4a574;
+    --blood-red: #8b1a1a;
+    --torch-amber: #ffb366;
+
+    /* Typography */
+    --font-title: 'Cinzel', serif;
+    --font-runic: 'Uncial Antiqua', cursive;
+    --font-medieval: 'MedievalSharp', cursive;
+    --font-body: 'Spectral', serif;
+
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 3rem;
+    --spacing-xl: 5rem;
+}
+
+/* =====================================================
+   GLOBAL RESET & BASE STYLES
+   ===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background: linear-gradient(180deg, var(--dark-timber) 0%, var(--charred-wood) 50%, var(--dark-timber) 100%);
+    color: var(--silver-rune);
+    line-height: 1.7;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Wood texture overlay */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 0, 0, 0.1) 2px,
+            rgba(0, 0, 0, 0.1) 4px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 1px,
+            rgba(0, 0, 0, 0.05) 1px,
+            rgba(0, 0, 0, 0.05) 2px
+        );
+    pointer-events: none;
+    opacity: 0.3;
+    z-index: 1;
+}
+
+/* Grain texture for authenticity */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.5' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.08;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* =====================================================
+   TORCH AMBIENT LIGHTING
+   ===================================================== */
+
+.torch {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--flame-core) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0.15;
+    filter: blur(60px);
+    animation: flicker 3s ease-in-out infinite;
+}
+
+.torch-left {
+    top: 10%;
+    left: -100px;
+    animation-delay: 0s;
+}
+
+.torch-right {
+    top: 10%;
+    right: -100px;
+    animation-delay: 1.5s;
+}
+
+@keyframes flicker {
+    0%, 100% {
+        opacity: 0.15;
+        transform: scale(1);
+    }
+    25% {
+        opacity: 0.22;
+        transform: scale(1.05);
+    }
+    50% {
+        opacity: 0.12;
+        transform: scale(0.98);
+    }
+    75% {
+        opacity: 0.18;
+        transform: scale(1.02);
+    }
+}
+
+/* Fire glow overlay */
+.fire-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center top, rgba(255, 107, 26, 0.08) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 4;
+    animation: pulse-glow 6s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+/* =====================================================
+   RUNIC BORDERS
+   ===================================================== */
+
+.rune-border {
+    position: fixed;
+    width: 100%;
+    height: 60px;
+    z-index: 5;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+        90deg,
+        var(--gold-accent) 0px,
+        var(--gold-accent) 2px,
+        transparent 2px,
+        transparent 40px
+    );
+    opacity: 0.15;
+}
+
+.rune-border-top {
+    top: 0;
+    border-bottom: 3px solid var(--gold-accent);
+}
+
+.rune-border-bottom {
+    bottom: 0;
+    border-top: 3px solid var(--gold-accent);
+}
+
+.rune-border::before {
+    content: 'ᚠᚢᚦᚨᚱᚲ ᚷᚹᚺᚾᛁᛃ ᛇᛈᛉᛊᛏᛒ ᛖᛗᛚᛜᛞᛟ';
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    font-family: var(--font-runic);
+    font-size: 1.5rem;
+    color: var(--gold-accent);
+    letter-spacing: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* =====================================================
+   MAIN HALL CONTAINER
+   ===================================================== */
+
+.mead-hall {
+    position: relative;
+    z-index: 10;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: var(--spacing-lg) var(--spacing-md);
+}
+
+/* =====================================================
+   HEADER / HALL ENTRANCE
+   ===================================================== */
+
+.hall-entrance {
+    text-align: center;
+    padding: var(--spacing-xl) var(--spacing-md);
+    position: relative;
+    margin-bottom: var(--spacing-xl);
+    animation: fade-in-down 1.5s ease-out;
+}
+
+@keyframes fade-in-down {
+    from {
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Shield emblems */
+.shield-emblem {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    top: 0;
+    background: radial-gradient(circle, var(--aged-oak) 0%, var(--charred-wood) 100%);
+    border: 4px solid var(--gold-accent);
+    border-radius: 50%;
+    box-shadow:
+        0 0 20px rgba(255, 107, 26, 0.3),
+        inset 0 0 30px rgba(0, 0, 0, 0.5);
+    animation: shield-glow 4s ease-in-out infinite;
+}
+
+.left-shield {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.right-shield {
+    right: 10%;
+    animation-delay: 2s;
+}
+
+.shield-emblem::before {
+    content: '⚔';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    opacity: 0.8;
+}
+
+@keyframes shield-glow {
+    0%, 100% {
+        box-shadow:
+            0 0 20px rgba(255, 107, 26, 0.3),
+            inset 0 0 30px rgba(0, 0, 0, 0.5);
+    }
+    50% {
+        box-shadow:
+            0 0 40px rgba(255, 107, 26, 0.6),
+            inset 0 0 30px rgba(0, 0, 0, 0.5);
+    }
+}
+
+/* Main title */
+.hall-title {
+    font-family: var(--font-title);
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    color: var(--gold-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.3rem;
+    margin-bottom: var(--spacing-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+    text-shadow:
+        0 0 20px rgba(255, 107, 26, 0.6),
+        0 0 40px rgba(255, 107, 26, 0.4),
+        3px 3px 0 var(--charred-wood);
+    animation: title-ember 3s ease-in-out infinite;
+}
+
+@keyframes title-ember {
+    0%, 100% {
+        text-shadow:
+            0 0 20px rgba(255, 107, 26, 0.6),
+            0 0 40px rgba(255, 107, 26, 0.4),
+            3px 3px 0 var(--charred-wood);
+    }
+    50% {
+        text-shadow:
+            0 0 30px rgba(255, 107, 26, 0.8),
+            0 0 60px rgba(255, 107, 26, 0.6),
+            3px 3px 0 var(--charred-wood);
+    }
+}
+
+.rune-text {
+    font-family: var(--font-runic);
+    font-size: 0.4em;
+    letter-spacing: 0.5rem;
+    opacity: 0.7;
+    animation: rune-glow 2s ease-in-out infinite;
+}
+
+@keyframes rune-glow {
+    0%, 100% {
+        opacity: 0.7;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.gate-text {
+    font-size: 1em;
+    line-height: 1;
+}
+
+.hall-tagline {
+    font-family: var(--font-medieval);
+    font-size: clamp(1rem, 2.5vw, 1.8rem);
+    color: var(--torch-amber);
+    letter-spacing: 0.2rem;
+    margin-bottom: var(--spacing-md);
+    opacity: 0.9;
+}
+
+/* Crossed axes decoration */
+.axes-crossed {
+    width: 100px;
+    height: 100px;
+    margin: var(--spacing-md) auto 0;
+    position: relative;
+}
+
+.axes-crossed::before,
+.axes-crossed::after {
+    content: '🪓';
+    position: absolute;
+    font-size: 3rem;
+    top: 50%;
+    left: 50%;
+    opacity: 0.6;
+    filter: grayscale(0.5) brightness(1.2);
+}
+
+.axes-crossed::before {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.axes-crossed::after {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* =====================================================
+   SECTION TITLES
+   ===================================================== */
+
+.section-title {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.carved-text {
+    font-family: var(--font-title);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: var(--gold-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.3rem;
+    position: relative;
+    padding-bottom: var(--spacing-sm);
+    text-shadow: 2px 2px 0 var(--charred-wood);
+}
+
+.carved-text::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold-accent), transparent);
+    box-shadow: 0 0 10px var(--flame-core);
+}
+
+.rune-subtitle {
+    font-family: var(--font-runic);
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: var(--ember-glow);
+    letter-spacing: 1rem;
+    opacity: 0.8;
+}
+
+/* =====================================================
+   MEAD MENU SECTION
+   ===================================================== */
+
+.mead-menu {
+    padding: var(--spacing-xl) 0;
+    animation: fade-in-up 1.5s ease-out 0.3s backwards;
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+}
+
+.mead-item {
+    background: linear-gradient(145deg, var(--aged-oak), var(--charred-wood));
+    border: 3px solid var(--gold-accent);
+    border-radius: 12px;
+    padding: var(--spacing-md);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Carved wood texture */
+.mead-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 10px,
+            rgba(0, 0, 0, 0.1) 10px,
+            rgba(0, 0, 0, 0.1) 11px
+        );
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.mead-item:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: var(--flame-core);
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.7),
+        0 0 30px rgba(255, 107, 26, 0.4);
+}
+
+/* Shield decoration */
+.item-shield {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, var(--gold-accent) 0%, var(--ember-glow) 100%);
+    border-radius: 50%;
+    opacity: 0.15;
+    transition: all 0.4s ease;
+}
+
+.mead-item:hover .item-shield {
+    opacity: 0.3;
+    transform: rotate(180deg) scale(1.2);
+}
+
+.mead-name {
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--torch-amber);
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.mead-description {
+    font-size: 1rem;
+    color: var(--silver-rune);
+    margin-bottom: var(--spacing-md);
+    line-height: 1.6;
+    opacity: 0.9;
+    position: relative;
+    z-index: 1;
+}
+
+.mead-price {
+    display: inline-block;
+    font-family: var(--font-medieval);
+    font-size: 1.4rem;
+    color: var(--gold-accent);
+    font-weight: 600;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid var(--gold-accent);
+    border-radius: 6px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Rune mark */
+.rune-mark {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    font-family: var(--font-runic);
+    font-size: 4rem;
+    color: var(--ember-glow);
+    opacity: 0.2;
+    transition: all 0.4s ease;
+    z-index: 0;
+}
+
+.mead-item:hover .rune-mark {
+    opacity: 0.4;
+    transform: scale(1.2) rotate(15deg);
+}
+
+/* =====================================================
+   FEAST EVENTS SECTION
+   ===================================================== */
+
+.feast-events {
+    padding: var(--spacing-xl) 0;
+    animation: fade-in-up 1.5s ease-out 0.6s backwards;
+}
+
+.events-longhouse {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.event-scroll {
+    background: linear-gradient(to bottom, var(--aged-oak), var(--charred-wood));
+    border: 4px solid var(--gold-accent);
+    border-radius: 8px;
+    padding: var(--spacing-md);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+.event-scroll::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        180deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.05) 2px,
+        rgba(0, 0, 0, 0.05) 4px
+    );
+    pointer-events: none;
+}
+
+.event-scroll:hover {
+    transform: translateY(-8px);
+    border-color: var(--flame-core);
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.6),
+        0 0 25px rgba(255, 107, 26, 0.3);
+}
+
+.scroll-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+}
+
+.day-rune {
+    font-family: var(--font-runic);
+    font-size: 3rem;
+    color: var(--ember-glow);
+    line-height: 1;
+    opacity: 0.8;
+}
+
+.scroll-header h3 {
+    font-family: var(--font-title);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gold-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+}
+
+.event-time {
+    font-family: var(--font-medieval);
+    font-size: 1.1rem;
+    color: var(--torch-amber);
+    margin-bottom: var(--spacing-xs);
+    font-weight: 600;
+}
+
+.event-desc {
+    font-size: 0.95rem;
+    color: var(--silver-rune);
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+/* =====================================================
+   VIKING LORE SECTION
+   ===================================================== */
+
+.viking-lore {
+    padding: var(--spacing-xl) 0;
+    animation: fade-in-up 1.5s ease-out 0.9s backwards;
+}
+
+.lore-panels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.lore-panel {
+    background: linear-gradient(135deg, var(--charred-wood), var(--aged-oak));
+    border: 3px solid var(--ember-glow);
+    border-radius: 10px;
+    padding: var(--spacing-md);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.lore-panel::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(255, 107, 26, 0.2), transparent);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.5s ease;
+}
+
+.lore-panel:hover::before {
+    width: 200%;
+    height: 200%;
+}
+
+.lore-panel:hover {
+    transform: scale(1.05);
+    border-color: var(--flame-core);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.lore-icon {
+    font-size: 3.5rem;
+    margin-bottom: var(--spacing-sm);
+    filter: grayscale(0.3) brightness(1.1);
+    transition: all 0.3s ease;
+}
+
+.lore-panel:hover .lore-icon {
+    transform: scale(1.2) rotate(10deg);
+    filter: grayscale(0) brightness(1.3);
+}
+
+.lore-panel h3 {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--gold-accent);
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.lore-panel p {
+    font-size: 0.95rem;
+    color: var(--silver-rune);
+    line-height: 1.6;
+    opacity: 0.9;
+    position: relative;
+    z-index: 1;
+}
+
+/* =====================================================
+   LOCATION SECTION
+   ===================================================== */
+
+.hall-location {
+    padding: var(--spacing-xl) 0;
+    animation: fade-in-up 1.5s ease-out 1.2s backwards;
+}
+
+.location-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+}
+
+@media (max-width: 900px) {
+    .location-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+.location-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.detail-item {
+    background: linear-gradient(to right, var(--aged-oak), var(--charred-wood));
+    border-left: 5px solid var(--gold-accent);
+    padding: var(--spacing-md);
+    border-radius: 6px;
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: flex-start;
+    transition: all 0.3s ease;
+}
+
+.detail-item:hover {
+    border-left-color: var(--flame-core);
+    background: linear-gradient(to right, var(--charred-wood), var(--aged-oak));
+    transform: translateX(8px);
+}
+
+.detail-icon {
+    font-size: 2.5rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.detail-item h4 {
+    font-family: var(--font-title);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--torch-amber);
+    margin-bottom: var(--spacing-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.1rem;
+}
+
+.detail-item p {
+    font-size: 1rem;
+    color: var(--silver-rune);
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+/* Map placeholder */
+.location-map {
+    background: linear-gradient(135deg, var(--charred-wood), var(--aged-oak));
+    border: 4px solid var(--gold-accent);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    position: relative;
+}
+
+.map-placeholder {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.compass-rose {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto var(--spacing-md);
+    border: 3px solid var(--gold-accent);
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--aged-oak), var(--charred-wood));
+    box-shadow:
+        0 0 30px rgba(255, 107, 26, 0.3),
+        inset 0 0 40px rgba(0, 0, 0, 0.5);
+    animation: slow-rotate 30s linear infinite;
+}
+
+@keyframes slow-rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.compass-rose::before,
+.compass-rose::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2px;
+    height: 90%;
+    background: linear-gradient(to bottom, var(--gold-accent), transparent, var(--gold-accent));
+    transform-origin: center;
+}
+
+.compass-rose::before {
+    transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.compass-rose::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.compass-n,
+.compass-e,
+.compass-s,
+.compass-w {
+    position: absolute;
+    font-family: var(--font-runic);
+    font-size: 2rem;
+    color: var(--flame-core);
+    font-weight: bold;
+}
+
+.compass-n {
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.compass-e {
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.compass-s {
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.compass-w {
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.map-text {
+    font-family: var(--font-medieval);
+    font-size: 1.3rem;
+    color: var(--torch-amber);
+    letter-spacing: 0.1rem;
+}
+
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+.hall-footer {
+    text-align: center;
+    padding: var(--spacing-xl) var(--spacing-md);
+    border-top: 3px solid var(--gold-accent);
+    margin-top: var(--spacing-xl);
+    background: linear-gradient(to top, var(--dark-timber), transparent);
+}
+
+.footer-runes {
+    font-family: var(--font-runic);
+    font-size: 1.5rem;
+    color: var(--ember-glow);
+    letter-spacing: 1rem;
+    margin-bottom: var(--spacing-sm);
+    opacity: 0.8;
+}
+
+.footer-text {
+    font-family: var(--font-medieval);
+    font-size: 1.1rem;
+    color: var(--torch-amber);
+    margin-bottom: var(--spacing-sm);
+    font-style: italic;
+}
+
+.footer-copyright {
+    font-size: 0.9rem;
+    color: var(--silver-rune);
+    opacity: 0.7;
+}
+
+/* =====================================================
+   RESPONSIVE ADJUSTMENTS
+   ===================================================== */
+
+@media (max-width: 768px) {
+    :root {
+        --spacing-xl: 3rem;
+        --spacing-lg: 2rem;
+    }
+
+    .shield-emblem {
+        width: 80px;
+        height: 80px;
+    }
+
+    .shield-emblem::before {
+        font-size: 2rem;
+    }
+
+    .left-shield {
+        left: 5%;
+    }
+
+    .right-shield {
+        right: 5%;
+    }
+
+    .menu-grid,
+    .events-longhouse,
+    .lore-panels {
+        grid-template-columns: 1fr;
+    }
+
+    .hall-title {
+        font-size: 3rem;
+    }
+
+    .carved-text {
+        font-size: 2rem;
+    }
+
+    .compass-rose {
+        width: 150px;
+        height: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+    .rune-border {
+        height: 40px;
+    }
+
+    .rune-border::before {
+        font-size: 1rem;
+        letter-spacing: 0.8rem;
+    }
+
+    .shield-emblem {
+        display: none;
+    }
+
+    .hall-title {
+        font-size: 2.5rem;
+    }
+}

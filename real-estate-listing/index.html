@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Villa Serena | Luxury Estate</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="#" class="nav-logo">Prestige<span>Estates</span></a>
+        <div class="nav-links">
+            <a href="#">Properties</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Gallery -->
+    <section class="hero-gallery">
+        <div class="gallery-main">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=80" alt="Villa Serena - Main View" id="mainImage">
+            <div class="gallery-overlay">
+                <button class="gallery-nav-btn prev" onclick="changeSlide(-1)">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                </button>
+                <button class="gallery-nav-btn next" onclick="changeSlide(1)">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                </button>
+                <button class="expand-btn" onclick="openLightbox()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                    </svg>
+                    <span>View Gallery</span>
+                </button>
+            </div>
+            <div class="slide-counter">
+                <span id="currentSlide">1</span> / <span id="totalSlides">8</span>
+            </div>
+        </div>
+        <div class="gallery-thumbs">
+            <div class="thumb active" onclick="goToSlide(0)">
+                <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&q=80" alt="Exterior">
+            </div>
+            <div class="thumb" onclick="goToSlide(1)">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&q=80" alt="Living Room">
+            </div>
+            <div class="thumb" onclick="goToSlide(2)">
+                <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=400&q=80" alt="Kitchen">
+            </div>
+            <div class="thumb" onclick="goToSlide(3)">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=80" alt="Pool">
+            </div>
+            <div class="thumb" onclick="goToSlide(4)">
+                <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=400&q=80" alt="Bedroom">
+            </div>
+            <div class="thumb" onclick="goToSlide(5)">
+                <img src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=400&q=80" alt="Bathroom">
+            </div>
+            <div class="thumb" onclick="goToSlide(6)">
+                <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=400&q=80" alt="Garden">
+            </div>
+            <div class="thumb" onclick="goToSlide(7)">
+                <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=400&q=80" alt="Terrace">
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 6L6 18M6 6l12 12"/>
+            </svg>
+        </button>
+        <button class="lightbox-nav prev" onclick="changeSlide(-1)">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 18l-6-6 6-6"/>
+            </svg>
+        </button>
+        <img src="" alt="Gallery Image" id="lightboxImage">
+        <button class="lightbox-nav next" onclick="changeSlide(1)">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 18l6-6-6-6"/>
+            </svg>
+        </button>
+        <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="content">
+        <div class="content-grid">
+            <!-- Left Column - Property Details -->
+            <div class="property-main">
+                <!-- Header -->
+                <header class="property-header">
+                    <div class="property-badge">Featured Listing</div>
+                    <h1 class="property-title">Villa Serena</h1>
+                    <p class="property-address">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        2847 Ocean View Drive, Pacific Palisades, CA 90272
+                    </p>
+                    <div class="property-price">
+                        <span class="price-amount">$12,500,000</span>
+                        <span class="price-estimate">Est. $52,000/mo</span>
+                    </div>
+                </header>
+
+                <!-- Quick Stats -->
+                <div class="property-stats">
+                    <div class="stat">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M3 7v11a2 2 0 002 2h14a2 2 0 002-2V7"/>
+                            <path d="M21 7H3l2-4h14l2 4z"/>
+                            <path d="M12 4v16"/>
+                        </svg>
+                        <span class="stat-value">6</span>
+                        <span class="stat-label">Bedrooms</span>
+                    </div>
+                    <div class="stat">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M4 12h16a1 1 0 011 1v3a4 4 0 01-4 4H7a4 4 0 01-4-4v-3a1 1 0 011-1z"/>
+                            <path d="M6 12V5a2 2 0 012-2h1a2 2 0 012 2v7"/>
+                        </svg>
+                        <span class="stat-value">7</span>
+                        <span class="stat-label">Bathrooms</span>
+                    </div>
+                    <div class="stat">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="3" width="18" height="18" rx="2"/>
+                            <path d="M3 9h18"/>
+                            <path d="M9 21V9"/>
+                        </svg>
+                        <span class="stat-value">8,450</span>
+                        <span class="stat-label">Sq Ft</span>
+                    </div>
+                    <div class="stat">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M3 21h18"/>
+                            <path d="M5 21V7l7-4 7 4v14"/>
+                            <path d="M9 21v-6h6v6"/>
+                        </svg>
+                        <span class="stat-value">1.2</span>
+                        <span class="stat-label">Acres</span>
+                    </div>
+                    <div class="stat">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        <span class="stat-value">2019</span>
+                        <span class="stat-label">Year Built</span>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <section class="property-description">
+                    <h2>About This Property</h2>
+                    <div class="description-content" id="descriptionContent">
+                        <p>Perched majestically above the Pacific coastline, Villa Serena represents the pinnacle of California luxury living. This architectural masterpiece seamlessly blends contemporary design with timeless elegance, offering unparalleled panoramic ocean views from nearly every room.</p>
+                        <p>The grand entrance welcomes you into a soaring double-height living space, where floor-to-ceiling windows frame the endless blue horizon. Natural light floods the interior, illuminating the carefully curated finishes of Italian marble, wide-plank European oak flooring, and custom millwork throughout.</p>
+                        <p class="expandable-text">The gourmet chef's kitchen features a 14-foot waterfall island, Wolf and Sub-Zero appliances, and a temperature-controlled wine room housing over 500 bottles. Adjacent, the family room opens to an expansive terrace with outdoor kitchen, infinity pool, and spa, creating an indoor-outdoor living experience that defines the California lifestyle.</p>
+                        <p class="expandable-text">The primary suite is a private sanctuary occupying the entire upper wing, complete with dual walk-in closets, a spa-inspired bathroom with Japanese soaking tub, steam shower, and a private terrace for morning coffee with ocean views. Five additional en-suite bedrooms provide luxurious accommodations for family and guests.</p>
+                        <p class="expandable-text">Additional amenities include a state-of-the-art home theater, fully equipped gym, climate-controlled garage for six vehicles, and a 1,200 square foot guest house. Smart home technology and sustainable features including solar panels complete this extraordinary offering.</p>
+                    </div>
+                    <button class="read-more-btn" id="readMoreBtn" onclick="toggleDescription()">
+                        <span>Read More</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 9l6 6 6-6"/>
+                        </svg>
+                    </button>
+                </section>
+
+                <!-- Amenities -->
+                <section class="property-amenities">
+                    <h2>Features & Amenities</h2>
+                    <div class="amenities-grid">
+                        <div class="amenity-item">
+                            <div class="amenity-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M2 12h5l2-9 4 18 3-9h6"/>
+                                </svg>
+                            </div>
+                            <span>Infinity Pool</span>
+                        </div>
+                        <div class="amenity-item">
+                            <div class="amenity-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                    <path d="M9 9h6v6H9z"/>
+                                </svg>
+                            </div>
+                            <span>6-Car Garage</span>
+                        </div>
+                        <div class="amenity-item">
+                            <div class="amenity-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>
+                                    <path d="M12 12l8-4.5"/>
+                                    <path d="M12 12v9"/>
+                                    <path d="M12 12L4 7.5"/>
+                                </svg>
+                            </div>
+                            <span>Wine Cellar</span>
+                        </div>
+                        <div class="amenity-item">
+                            <div class="amenity-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <rect x="2" y="7" width="20" height="15" rx="2"/>
+                                    <polyline points="17 2 12 7 7 2"/>
+                                </svg>
+                            </div>
+                            <span>Home Theater</span>
+                        </div>
+                        <div class="amenity-item">
+                            <div class="amenity-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 6v6l4 2"/>
+                                </svg>
+                            </div>
+                            <span>Smart Home</span>
+                        </div>
+                        <div class="amenity-item">
+                            <div class="amenity-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+                                </svg>
+                            </div>
+                            <span>Heated Floors</span>
+                        </div>
+                        <div class="amenity-item">
+                            <div class="amenity-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+                                    <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                                    <line x1="6" y1="1" x2="6" y2="4"/>
+                                    <line x1="10" y1="1" x2="10" y2="4"/>
+                                    <line x1="14" y1="1" x2="14" y2="4"/>
+                                </svg>
+                            </div>
+                            <span>Spa & Sauna</span>
+                        </div>
+                        <div class="amenity-item">
+                            <div class="amenity-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                    <path d="M2 17l10 5 10-5"/>
+                                    <path d="M2 12l10 5 10-5"/>
+                                </svg>
+                            </div>
+                            <span>Solar Panels</span>
+                        </div>
+                        <div class="amenity-item">
+                            <div class="amenity-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                                    <line x1="4" y1="22" x2="4" y2="15"/>
+                                </svg>
+                            </div>
+                            <span>Private Beach</span>
+                        </div>
+                        <div class="amenity-item">
+                            <div class="amenity-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/>
+                                    <line x1="16" y1="8" x2="2" y2="22"/>
+                                    <line x1="17.5" y1="15" x2="9" y2="15"/>
+                                </svg>
+                            </div>
+                            <span>Guest House</span>
+                        </div>
+                        <div class="amenity-item">
+                            <div class="amenity-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                                </svg>
+                            </div>
+                            <span>Fitness Center</span>
+                        </div>
+                        <div class="amenity-item">
+                            <div class="amenity-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                </svg>
+                            </div>
+                            <span>Outdoor Kitchen</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Map Section -->
+                <section class="property-map">
+                    <h2>Location</h2>
+                    <div class="map-container">
+                        <div class="map-placeholder">
+                            <div class="map-pin">
+                                <svg width="48" height="48" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3" fill="white"/>
+                                </svg>
+                            </div>
+                            <p class="map-address">2847 Ocean View Drive<br>Pacific Palisades, CA 90272</p>
+                            <div class="map-grid"></div>
+                        </div>
+                        <div class="location-highlights">
+                            <div class="location-item">
+                                <span class="location-distance">0.3 mi</span>
+                                <span class="location-name">Pacific Palisades Village</span>
+                            </div>
+                            <div class="location-item">
+                                <span class="location-distance">1.2 mi</span>
+                                <span class="location-name">Will Rogers State Beach</span>
+                            </div>
+                            <div class="location-item">
+                                <span class="location-distance">2.5 mi</span>
+                                <span class="location-name">Getty Villa Museum</span>
+                            </div>
+                            <div class="location-item">
+                                <span class="location-distance">8 mi</span>
+                                <span class="location-name">Santa Monica Airport</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Mortgage Calculator -->
+                <section class="mortgage-calculator">
+                    <h2>Mortgage Calculator</h2>
+                    <div class="calculator-container">
+                        <div class="calculator-inputs">
+                            <div class="input-group">
+                                <label for="homePrice">Home Price</label>
+                                <div class="input-wrapper currency">
+                                    <span class="input-prefix">$</span>
+                                    <input type="text" id="homePrice" value="12,500,000" oninput="calculateMortgage()">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="downPayment">Down Payment</label>
+                                <div class="input-row">
+                                    <div class="input-wrapper currency">
+                                        <span class="input-prefix">$</span>
+                                        <input type="text" id="downPayment" value="2,500,000" oninput="updateDownPaymentPercent(); calculateMortgage()">
+                                    </div>
+                                    <div class="input-wrapper percent">
+                                        <input type="number" id="downPaymentPercent" value="20" min="0" max="100" oninput="updateDownPaymentAmount(); calculateMortgage()">
+                                        <span class="input-suffix">%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="interestRate">Interest Rate</label>
+                                <div class="input-wrapper percent">
+                                    <input type="number" id="interestRate" value="6.5" step="0.125" min="0" max="20" oninput="calculateMortgage()">
+                                    <span class="input-suffix">%</span>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label for="loanTerm">Loan Term</label>
+                                <div class="term-buttons">
+                                    <button class="term-btn" onclick="setTerm(15)">15 years</button>
+                                    <button class="term-btn active" onclick="setTerm(30)">30 years</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="calculator-result">
+                            <div class="result-header">
+                                <span class="result-label">Estimated Monthly Payment</span>
+                                <span class="result-amount" id="monthlyPayment">$63,237</span>
+                            </div>
+                            <div class="result-breakdown">
+                                <div class="breakdown-item">
+                                    <span class="breakdown-color principal"></span>
+                                    <span class="breakdown-label">Principal & Interest</span>
+                                    <span class="breakdown-value" id="principalInterest">$63,237</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span class="breakdown-color tax"></span>
+                                    <span class="breakdown-label">Property Tax (est.)</span>
+                                    <span class="breakdown-value" id="propertyTax">$13,021</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span class="breakdown-color insurance"></span>
+                                    <span class="breakdown-label">Home Insurance (est.)</span>
+                                    <span class="breakdown-value" id="homeInsurance">$1,042</span>
+                                </div>
+                            </div>
+                            <div class="result-total">
+                                <span>Total Monthly</span>
+                                <span id="totalMonthly">$77,300</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column - Sidebar -->
+            <aside class="property-sidebar">
+                <!-- Agent Card -->
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200&q=80" alt="Agent Photo" class="agent-photo">
+                        <div class="agent-info">
+                            <h3>Marcus Whitfield</h3>
+                            <p class="agent-title">Senior Luxury Specialist</p>
+                            <div class="agent-rating">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                </svg>
+                                <span>4.9</span>
+                                <span class="rating-count">(127 reviews)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="agent-contact-info">
+                        <a href="tel:+13105551234" class="agent-contact-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                            <span>(310) 555-1234</span>
+                        </a>
+                        <a href="mailto:marcus@prestigeestates.com" class="agent-contact-item">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                            <span>marcus@prestigeestates.com</span>
+                        </a>
+                    </div>
+                    <form class="contact-form" onsubmit="submitContactForm(event)">
+                        <div class="form-group">
+                            <input type="text" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Email Address" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="Phone Number">
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="I'm interested in Villa Serena and would like to schedule a viewing..." rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </form>
+                </div>
+
+                <!-- Schedule Tour -->
+                <button class="btn-tour" onclick="openTourModal()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    <span>Schedule a Tour</span>
+                </button>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="action-btn" onclick="toggleSave(this)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                        <span>Save</span>
+                    </button>
+                    <button class="action-btn" onclick="shareListing()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="18" cy="5" r="3"/>
+                            <circle cx="6" cy="12" r="3"/>
+                            <circle cx="18" cy="19" r="3"/>
+                            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                        </svg>
+                        <span>Share</span>
+                    </button>
+                    <button class="action-btn" onclick="printListing()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 6 2 18 2 18 9"/>
+                            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                            <rect x="6" y="14" width="12" height="8"/>
+                        </svg>
+                        <span>Print</span>
+                    </button>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Similar Listings -->
+        <section class="similar-listings">
+            <div class="section-header">
+                <h2>Similar Properties</h2>
+                <a href="#" class="view-all">View All <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            </div>
+            <div class="listings-grid">
+                <article class="listing-card">
+                    <div class="listing-image">
+                        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&q=80" alt="Modern Estate">
+                        <span class="listing-badge">New</span>
+                        <button class="listing-save" onclick="toggleSave(this)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="listing-details">
+                        <h3 class="listing-price">$9,750,000</h3>
+                        <p class="listing-address">1842 Sunset Ridge, Malibu, CA</p>
+                        <div class="listing-stats">
+                            <span>5 beds</span>
+                            <span>6 baths</span>
+                            <span>6,200 sqft</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="listing-card">
+                    <div class="listing-image">
+                        <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498b?w=600&q=80" alt="Contemporary Villa">
+                        <button class="listing-save" onclick="toggleSave(this)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="listing-details">
+                        <h3 class="listing-price">$14,200,000</h3>
+                        <p class="listing-address">3291 Pacific Coast Hwy, Malibu, CA</p>
+                        <div class="listing-stats">
+                            <span>7 beds</span>
+                            <span>8 baths</span>
+                            <span>9,100 sqft</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="listing-card">
+                    <div class="listing-image">
+                        <img src="https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?w=600&q=80" alt="Hillside Mansion">
+                        <span class="listing-badge featured">Featured</span>
+                        <button class="listing-save" onclick="toggleSave(this)">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="listing-details">
+                        <h3 class="listing-price">$11,500,000</h3>
+                        <p class="listing-address">892 Bel Air Road, Los Angeles, CA</p>
+                        <div class="listing-stats">
+                            <span>6 beds</span>
+                            <span>7 baths</span>
+                            <span>7,800 sqft</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#" class="footer-logo">Prestige<span>Estates</span></a>
+                <p>Curating exceptional properties for discerning clients since 1987.</p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-column">
+                    <h4>Properties</h4>
+                    <a href="#">Luxury Homes</a>
+                    <a href="#">Waterfront</a>
+                    <a href="#">New Developments</a>
+                    <a href="#">International</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Our Agents</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <a href="#">Contact</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Prestige Estates. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Tour Modal -->
+    <div class="modal" id="tourModal">
+        <div class="modal-overlay" onclick="closeTourModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeTourModal()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+            <h2>Schedule a Tour</h2>
+            <p class="modal-subtitle">Choose your preferred tour type and time</p>
+
+            <div class="tour-types">
+                <button class="tour-type active" onclick="selectTourType(this, 'in-person')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                    <span>In-Person</span>
+                </button>
+                <button class="tour-type" onclick="selectTourType(this, 'video')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="23 7 16 12 23 17 23 7"/>
+                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                    </svg>
+                    <span>Video Tour</span>
+                </button>
+            </div>
+
+            <div class="calendar-section">
+                <div class="calendar-header">
+                    <button class="calendar-nav" onclick="changeMonth(-1)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M15 18l-6-6 6-6"/>
+                        </svg>
+                    </button>
+                    <span id="calendarMonth">December 2024</span>
+                    <button class="calendar-nav" onclick="changeMonth(1)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 18l6-6-6-6"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="calendar-grid">
+                    <div class="calendar-day-header">Su</div>
+                    <div class="calendar-day-header">Mo</div>
+                    <div class="calendar-day-header">Tu</div>
+                    <div class="calendar-day-header">We</div>
+                    <div class="calendar-day-header">Th</div>
+                    <div class="calendar-day-header">Fr</div>
+                    <div class="calendar-day-header">Sa</div>
+                </div>
+                <div class="calendar-days" id="calendarDays"></div>
+            </div>
+
+            <div class="time-slots" id="timeSlots">
+                <h4>Available Times</h4>
+                <div class="slots-grid">
+                    <button class="time-slot" onclick="selectTimeSlot(this)">9:00 AM</button>
+                    <button class="time-slot" onclick="selectTimeSlot(this)">10:00 AM</button>
+                    <button class="time-slot" onclick="selectTimeSlot(this)">11:00 AM</button>
+                    <button class="time-slot" onclick="selectTimeSlot(this)">1:00 PM</button>
+                    <button class="time-slot" onclick="selectTimeSlot(this)">2:00 PM</button>
+                    <button class="time-slot" onclick="selectTimeSlot(this)">3:00 PM</button>
+                    <button class="time-slot" onclick="selectTimeSlot(this)">4:00 PM</button>
+                    <button class="time-slot" onclick="selectTimeSlot(this)">5:00 PM</button>
+                </div>
+            </div>
+
+            <form class="tour-form" onsubmit="submitTourForm(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="Phone Number" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Any special requests or questions?" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Request Tour</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <span id="toastMessage">Message sent successfully!</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

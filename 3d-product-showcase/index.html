@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA Pro X | Immersive Sound</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="scene">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
+
+        <nav class="nav">
+            <div class="logo">
+                <span class="logo-mark"></span>
+                <span class="logo-text">AURA</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link">Products</a>
+                <a href="#" class="nav-link">Technology</a>
+                <a href="#" class="nav-link">About</a>
+            </div>
+        </nav>
+
+        <main class="showcase">
+            <div class="product-stage" id="productStage">
+                <div class="product-card" id="productCard">
+                    <div class="card-glow"></div>
+                    <div class="card-reflection"></div>
+
+                    <div class="product-visual">
+                        <div class="product-ring ring-outer"></div>
+                        <div class="product-ring ring-inner"></div>
+                        <div class="product-image-container">
+                            <div class="product-shadow"></div>
+                            <div class="headphone-visual" id="headphoneVisual">
+                                <!-- SVG Headphone Illustration -->
+                                <svg viewBox="0 0 200 200" class="headphone-svg">
+                                    <defs>
+                                        <linearGradient id="metalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#2a2a2a"/>
+                                            <stop offset="30%" style="stop-color:#1a1a1a"/>
+                                            <stop offset="50%" style="stop-color:#3d3d3d"/>
+                                            <stop offset="70%" style="stop-color:#1a1a1a"/>
+                                            <stop offset="100%" style="stop-color:#2a2a2a"/>
+                                        </linearGradient>
+                                        <linearGradient id="copperGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#b87333"/>
+                                            <stop offset="25%" style="stop-color:#da9f5b"/>
+                                            <stop offset="50%" style="stop-color:#cd7f32"/>
+                                            <stop offset="75%" style="stop-color:#da9f5b"/>
+                                            <stop offset="100%" style="stop-color:#b87333"/>
+                                        </linearGradient>
+                                        <linearGradient id="cushionGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                            <stop offset="0%" style="stop-color:#1f1f1f"/>
+                                            <stop offset="50%" style="stop-color:#0f0f0f"/>
+                                            <stop offset="100%" style="stop-color:#1a1a1a"/>
+                                        </linearGradient>
+                                        <filter id="innerShadow" x="-50%" y="-50%" width="200%" height="200%">
+                                            <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+                                            <feOffset dx="2" dy="2"/>
+                                            <feComposite in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1"/>
+                                            <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.5 0"/>
+                                            <feBlend in2="SourceGraphic"/>
+                                        </filter>
+                                        <filter id="glow">
+                                            <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                                            <feMerge>
+                                                <feMergeNode in="coloredBlur"/>
+                                                <feMergeNode in="SourceGraphic"/>
+                                            </feMerge>
+                                        </filter>
+                                    </defs>
+
+                                    <!-- Headband -->
+                                    <path d="M 40 100 Q 40 45 100 40 Q 160 45 160 100"
+                                          fill="none"
+                                          stroke="url(#metalGradient)"
+                                          stroke-width="8"
+                                          stroke-linecap="round"
+                                          class="headband"/>
+
+                                    <!-- Headband inner padding -->
+                                    <path d="M 50 98 Q 50 55 100 50 Q 150 55 150 98"
+                                          fill="none"
+                                          stroke="#1a1a1a"
+                                          stroke-width="4"
+                                          stroke-linecap="round"/>
+
+                                    <!-- Copper accent on headband -->
+                                    <path d="M 85 42 Q 100 38 115 42"
+                                          fill="none"
+                                          stroke="url(#copperGradient)"
+                                          stroke-width="2"
+                                          filter="url(#glow)"
+                                          class="copper-accent"/>
+
+                                    <!-- Left ear cup holder -->
+                                    <rect x="35" y="90" width="6" height="25" rx="2" fill="url(#metalGradient)"/>
+
+                                    <!-- Right ear cup holder -->
+                                    <rect x="159" y="90" width="6" height="25" rx="2" fill="url(#metalGradient)"/>
+
+                                    <!-- Left ear cup outer -->
+                                    <ellipse cx="45" cy="130" rx="30" ry="35" fill="url(#metalGradient)" filter="url(#innerShadow)"/>
+
+                                    <!-- Left ear cup copper ring -->
+                                    <ellipse cx="45" cy="130" rx="26" ry="31" fill="none" stroke="url(#copperGradient)" stroke-width="1.5" class="copper-ring"/>
+
+                                    <!-- Left ear cushion -->
+                                    <ellipse cx="45" cy="130" rx="22" ry="27" fill="url(#cushionGradient)"/>
+
+                                    <!-- Left ear cushion inner -->
+                                    <ellipse cx="45" cy="130" rx="14" ry="18" fill="#0a0a0a"/>
+
+                                    <!-- Right ear cup outer -->
+                                    <ellipse cx="155" cy="130" rx="30" ry="35" fill="url(#metalGradient)" filter="url(#innerShadow)"/>
+
+                                    <!-- Right ear cup copper ring -->
+                                    <ellipse cx="155" cy="130" rx="26" ry="31" fill="none" stroke="url(#copperGradient)" stroke-width="1.5" class="copper-ring"/>
+
+                                    <!-- Right ear cushion -->
+                                    <ellipse cx="155" cy="130" rx="22" ry="27" fill="url(#cushionGradient)"/>
+
+                                    <!-- Right ear cushion inner -->
+                                    <ellipse cx="155" cy="130" rx="14" ry="18" fill="#0a0a0a"/>
+
+                                    <!-- LED indicator -->
+                                    <circle cx="155" cy="105" r="2" fill="#cd7f32" filter="url(#glow)" class="led-indicator"/>
+                                </svg>
+                            </div>
+                            <div class="light-spot" id="lightSpot"></div>
+                        </div>
+                    </div>
+
+                    <div class="product-info">
+                        <div class="product-badge">Limited Edition</div>
+                        <h1 class="product-title">
+                            <span class="title-line">AURA</span>
+                            <span class="title-accent">Pro X</span>
+                        </h1>
+                        <p class="product-tagline">Transcend Reality</p>
+
+                        <div class="product-specs">
+                            <div class="spec">
+                                <span class="spec-value">50</span>
+                                <span class="spec-unit">mm</span>
+                                <span class="spec-label">Drivers</span>
+                            </div>
+                            <div class="spec-divider"></div>
+                            <div class="spec">
+                                <span class="spec-value">48</span>
+                                <span class="spec-unit">hrs</span>
+                                <span class="spec-label">Battery</span>
+                            </div>
+                            <div class="spec-divider"></div>
+                            <div class="spec">
+                                <span class="spec-value">-40</span>
+                                <span class="spec-unit">dB</span>
+                                <span class="spec-label">ANC</span>
+                            </div>
+                        </div>
+
+                        <div class="product-features">
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                                    </svg>
+                                </div>
+                                <span>Spatial Audio</span>
+                            </div>
+                            <div class="feature">
+                                <div class="feature-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <path d="M12 6v6l4 2"/>
+                                    </svg>
+                                </div>
+                                <span>Adaptive EQ</span>
+                            </div>
+                        </div>
+
+                        <div class="product-price">
+                            <span class="price-currency">$</span>
+                            <span class="price-value">599</span>
+                        </div>
+
+                        <button class="buy-button" id="buyButton">
+                            <span class="button-text">Add to Cart</span>
+                            <span class="button-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </span>
+                            <div class="button-glow"></div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="scroll-hint">
+                <span>Explore</span>
+                <div class="scroll-line"></div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 AURA Audio. Crafted for audiophiles.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

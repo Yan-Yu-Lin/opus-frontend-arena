@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON TOKYO OBSERVATORY // データ観測所</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo-container">
+                <h1 class="glitch" data-text="OBSERVATORY">OBSERVATORY</h1>
+                <span class="subtitle">東京データ観測所 // SECTOR-7</span>
+            </div>
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                <span class="status-text">SYSTEM ONLINE</span>
+            </div>
+        </div>
+        <div class="header-divider"></div>
+    </header>
+
+    <nav class="sidebar">
+        <div class="nav-item active" data-section="stellar">
+            <span class="nav-icon">◆</span>
+            <span class="nav-text">STELLAR</span>
+            <span class="nav-code">01</span>
+        </div>
+        <div class="nav-item" data-section="nebula">
+            <span class="nav-icon">◇</span>
+            <span class="nav-text">NEBULA</span>
+            <span class="nav-code">02</span>
+        </div>
+        <div class="nav-item" data-section="quantum">
+            <span class="nav-icon">◈</span>
+            <span class="nav-text">QUANTUM</span>
+            <span class="nav-code">03</span>
+        </div>
+        <div class="nav-item" data-section="void">
+            <span class="nav-icon">◉</span>
+            <span class="nav-text">VOID</span>
+            <span class="nav-code">04</span>
+        </div>
+    </nav>
+
+    <main class="content">
+        <div class="hero-section">
+            <div class="hero-label">// REAL-TIME COSMIC SURVEILLANCE</div>
+            <h2 class="hero-title">
+                <span class="title-line">OBSERVING THE</span>
+                <span class="title-line neon-text">INFINITE VOID</span>
+            </h2>
+            <p class="hero-description">
+                Deep space monitoring station tracking 847,392 celestial objects
+                across 12 sectors. Neural network synchronization: 99.7%
+            </p>
+            <button class="cta-button">
+                <span class="button-text">INITIALIZE SCAN</span>
+                <span class="button-arrow">→</span>
+            </button>
+        </div>
+
+        <div class="data-grid">
+            <div class="data-card card-1">
+                <div class="card-header">
+                    <span class="card-label">SECTOR A-7</span>
+                    <span class="card-status pulsing">◉ ACTIVE</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Andromeda Cluster</h3>
+                    <div class="metric-row">
+                        <span class="metric-label">Distance</span>
+                        <span class="metric-value neon-cyan">2.537M ly</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Objects</span>
+                        <span class="metric-value">1,247</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Signal</span>
+                        <span class="metric-value neon-green">94.3%</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="timestamp">LAST SCAN: 00:47:23</span>
+                </div>
+            </div>
+
+            <div class="data-card card-2">
+                <div class="card-header">
+                    <span class="card-label">SECTOR B-3</span>
+                    <span class="card-status pulsing-yellow">◉ SCANNING</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Orion Nebula</h3>
+                    <div class="metric-row">
+                        <span class="metric-label">Distance</span>
+                        <span class="metric-value neon-cyan">1,344 ly</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Objects</span>
+                        <span class="metric-value">3,892</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Signal</span>
+                        <span class="metric-value neon-yellow">87.1%</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="timestamp">LAST SCAN: 00:12:56</span>
+                </div>
+            </div>
+
+            <div class="data-card card-3">
+                <div class="card-header">
+                    <span class="card-label">SECTOR C-9</span>
+                    <span class="card-status pulsing">◉ ACTIVE</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Cygnus X-1</h3>
+                    <div class="metric-row">
+                        <span class="metric-label">Distance</span>
+                        <span class="metric-value neon-cyan">6,070 ly</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Objects</span>
+                        <span class="metric-value">523</span>
+                    </div>
+                    <div class="metric-row">
+                        <span class="metric-label">Signal</span>
+                        <span class="metric-value neon-green">98.7%</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <span class="timestamp">LAST SCAN: 00:03:41</span>
+                </div>
+            </div>
+
+            <div class="data-card card-4 wide-card">
+                <div class="card-header">
+                    <span class="card-label">QUANTUM ANALYSIS</span>
+                    <span class="card-status">量子解析</span>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">Neural Network Status</h3>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 99.7%"></div>
+                        </div>
+                        <span class="progress-label">Synchronization: 99.7%</span>
+                    </div>
+                    <div class="data-stream">
+                        <div class="stream-line">→ Processing stellar cartography data...</div>
+                        <div class="stream-line">→ Analyzing gravitational waves...</div>
+                        <div class="stream-line">→ Quantum entanglement detected in sector D-4...</div>
+                        <div class="stream-line">→ Deep space anomaly classification complete...</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-card card-5 accent-card">
+                <div class="holographic-overlay"></div>
+                <div class="card-content centered">
+                    <div class="stats-large">847,392</div>
+                    <div class="stats-label">TRACKED OBJECTS</div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number">12</div>
+                            <div class="stat-name">Sectors</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">4.2M</div>
+                            <div class="stat-name">Light Years</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">99.7%</div>
+                            <div class="stat-name">Uptime</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="terminal-section">
+            <div class="terminal-header">
+                <span>SYSTEM LOGS // システムログ</span>
+                <span class="terminal-controls">
+                    <span class="control-dot"></span>
+                    <span class="control-dot"></span>
+                    <span class="control-dot"></span>
+                </span>
+            </div>
+            <div class="terminal-content">
+                <div class="terminal-line"><span class="prompt">$</span> initialize deep_space_scan --sector all</div>
+                <div class="terminal-line success">✓ Scan initialized successfully</div>
+                <div class="terminal-line"><span class="prompt">$</span> analyze gravitational_anomaly --id GW-1203</div>
+                <div class="terminal-line success">✓ Analysis complete: Black hole detected</div>
+                <div class="terminal-line"><span class="prompt">$</span> sync neural_network --priority high</div>
+                <div class="terminal-line success">✓ Network synchronization at 99.7%</div>
+                <div class="terminal-line"><span class="prompt">$</span> <span class="cursor">_</span></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-title">NEON TOKYO OBSERVATORY</div>
+                <div class="footer-subtitle">東京データ観測所 // 深宇宙監視システム</div>
+            </div>
+            <div class="footer-section">
+                <div class="footer-links">
+                    <a href="#" class="footer-link">DOCUMENTATION</a>
+                    <a href="#" class="footer-link">API ACCESS</a>
+                    <a href="#" class="footer-link">NEURAL NET</a>
+                    <a href="#" class="footer-link">QUANTUM CORE</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <div class="footer-copyright">© 2157 SECTOR-7 SYSTEMS</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
