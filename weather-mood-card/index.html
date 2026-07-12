@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Mood Spirit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="scene" data-weather="sunny">
+        <!-- Atmospheric effects container -->
+        <div class="atmosphere">
+            <!-- Sun rays -->
+            <div class="sun-container">
+                <div class="sun-ray"></div>
+                <div class="sun-ray"></div>
+                <div class="sun-ray"></div>
+                <div class="sun-ray"></div>
+                <div class="sun-ray"></div>
+                <div class="sun-ray"></div>
+                <div class="sun-ray"></div>
+                <div class="sun-ray"></div>
+                <div class="sun-core"></div>
+            </div>
+
+            <!-- Rain drops -->
+            <div class="rain-container">
+                <div class="raindrop" style="--delay: 0s; --x: 10%;"></div>
+                <div class="raindrop" style="--delay: 0.3s; --x: 25%;"></div>
+                <div class="raindrop" style="--delay: 0.1s; --x: 40%;"></div>
+                <div class="raindrop" style="--delay: 0.5s; --x: 55%;"></div>
+                <div class="raindrop" style="--delay: 0.2s; --x: 70%;"></div>
+                <div class="raindrop" style="--delay: 0.4s; --x: 85%;"></div>
+                <div class="raindrop" style="--delay: 0.6s; --x: 15%;"></div>
+                <div class="raindrop" style="--delay: 0.35s; --x: 60%;"></div>
+                <div class="raindrop" style="--delay: 0.15s; --x: 80%;"></div>
+                <div class="raindrop" style="--delay: 0.45s; --x: 35%;"></div>
+            </div>
+
+            <!-- Clouds -->
+            <div class="clouds-container">
+                <div class="cloud cloud-1"></div>
+                <div class="cloud cloud-2"></div>
+                <div class="cloud cloud-3"></div>
+            </div>
+
+            <!-- Lightning -->
+            <div class="lightning-container">
+                <svg class="lightning-bolt" viewBox="0 0 50 100">
+                    <path d="M25 0 L15 40 L25 40 L10 100 L35 50 L25 50 L40 0 Z" fill="currentColor"/>
+                </svg>
+            </div>
+
+            <!-- Snowflakes -->
+            <div class="snow-container">
+                <div class="snowflake" style="--delay: 0s; --x: 10%; --size: 0.8;"></div>
+                <div class="snowflake" style="--delay: 1s; --x: 20%; --size: 1.2;"></div>
+                <div class="snowflake" style="--delay: 0.5s; --x: 35%; --size: 0.6;"></div>
+                <div class="snowflake" style="--delay: 1.5s; --x: 50%; --size: 1;"></div>
+                <div class="snowflake" style="--delay: 0.3s; --x: 65%; --size: 0.9;"></div>
+                <div class="snowflake" style="--delay: 0.8s; --x: 75%; --size: 1.1;"></div>
+                <div class="snowflake" style="--delay: 1.2s; --x: 85%; --size: 0.7;"></div>
+                <div class="snowflake" style="--delay: 0.6s; --x: 45%; --size: 1.3;"></div>
+            </div>
+        </div>
+
+        <!-- The weather card -->
+        <div class="card">
+            <div class="card-inner">
+                <!-- Temperature display -->
+                <div class="temperature">
+                    <span class="temp-value">24</span>
+                    <span class="temp-unit">°</span>
+                </div>
+
+                <!-- Weather label -->
+                <div class="weather-label">Sunny</div>
+
+                <!-- The Spirit Character -->
+                <div class="spirit-container">
+                    <div class="spirit">
+                        <!-- Spirit body glow -->
+                        <div class="spirit-glow"></div>
+
+                        <!-- Spirit body -->
+                        <div class="spirit-body">
+                            <!-- Blush marks (for cozy states) -->
+                            <div class="blush blush-left"></div>
+                            <div class="blush blush-right"></div>
+
+                            <!-- Eyes -->
+                            <div class="eyes">
+                                <div class="eye eye-left">
+                                    <div class="pupil"></div>
+                                    <div class="eye-shine"></div>
+                                    <div class="tear"></div>
+                                </div>
+                                <div class="eye eye-right">
+                                    <div class="pupil"></div>
+                                    <div class="eye-shine"></div>
+                                    <div class="tear"></div>
+                                </div>
+                            </div>
+
+                            <!-- Mouth -->
+                            <div class="mouth">
+                                <div class="mouth-inner"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weather info -->
+                <div class="weather-info">
+                    <div class="info-item">
+                        <span class="info-icon">💧</span>
+                        <span class="info-value">45%</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">💨</span>
+                        <span class="info-value">12 km/h</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weather control buttons -->
+        <div class="controls">
+            <button class="weather-btn active" data-weather="sunny" aria-label="Sunny">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/>
+                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+            </button>
+            <button class="weather-btn" data-weather="cloudy" aria-label="Cloudy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+                </svg>
+            </button>
+            <button class="weather-btn" data-weather="rainy" aria-label="Rainy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 13v8M8 13v8M12 15v8M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/>
+                </svg>
+            </button>
+            <button class="weather-btn" data-weather="stormy" aria-label="Stormy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 16.9A5 5 0 0 0 18 7h-1.26a8 8 0 1 0-11.62 9"/>
+                    <polyline points="13 11 9 17 15 17 11 23"/>
+                </svg>
+            </button>
+            <button class="weather-btn" data-weather="snowy" aria-label="Snowy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 17.58A5 5 0 0 0 18 8h-1.26A8 8 0 1 0 4 16.25"/>
+                    <line x1="8" y1="16" x2="8.01" y2="16"/>
+                    <line x1="8" y1="20" x2="8.01" y2="20"/>
+                    <line x1="12" y1="18" x2="12.01" y2="18"/>
+                    <line x1="12" y1="22" x2="12.01" y2="22"/>
+                    <line x1="16" y1="16" x2="16.01" y2="16"/>
+                    <line x1="16" y1="20" x2="16.01" y2="20"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

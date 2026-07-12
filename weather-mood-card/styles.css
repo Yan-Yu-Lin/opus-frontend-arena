@@ -1,0 +1,1000 @@
+/* ========================================
+   WEATHER MOOD SPIRIT - CSS
+   A playful weather card with personality
+   ======================================== */
+
+:root {
+    /* Sunny palette */
+    --sunny-bg-1: #fff8e7;
+    --sunny-bg-2: #ffe4a0;
+    --sunny-accent: #ffb347;
+    --sunny-glow: #ffd700;
+    --sunny-spirit: #fff5d4;
+
+    /* Cloudy palette */
+    --cloudy-bg-1: #e8eef5;
+    --cloudy-bg-2: #c5d5e8;
+    --cloudy-accent: #8fa4bd;
+    --cloudy-glow: #b8c9dc;
+    --cloudy-spirit: #f0f4f8;
+
+    /* Rainy palette */
+    --rainy-bg-1: #d4e5f7;
+    --rainy-bg-2: #a3c4e8;
+    --rainy-accent: #5b8bb4;
+    --rainy-glow: #7ba3c9;
+    --rainy-spirit: #e0ecf7;
+
+    /* Stormy palette */
+    --stormy-bg-1: #4a4e69;
+    --stormy-bg-2: #22223b;
+    --stormy-accent: #9d8df1;
+    --stormy-glow: #c9b1ff;
+    --stormy-spirit: #8b85b8;
+
+    /* Snowy palette */
+    --snowy-bg-1: #f0f5ff;
+    --snowy-bg-2: #d6e5f5;
+    --snowy-accent: #a8c5e2;
+    --snowy-glow: #e0f0ff;
+    --snowy-spirit: #ffffff;
+
+    /* Current state (defaults to sunny) */
+    --bg-1: var(--sunny-bg-1);
+    --bg-2: var(--sunny-bg-2);
+    --accent: var(--sunny-accent);
+    --glow: var(--sunny-glow);
+    --spirit-color: var(--sunny-spirit);
+
+    /* Transitions */
+    --transition-slow: 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-medium: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* ========================================
+   SCENE CONTAINER
+   ======================================== */
+
+.scene {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: 2rem;
+    background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+    transition: background var(--transition-slow);
+}
+
+/* ========================================
+   ATMOSPHERE EFFECTS
+   ======================================== */
+
+.atmosphere {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* --- Sun Effects --- */
+.sun-container {
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 200px;
+    height: 200px;
+    opacity: 0;
+    transform: scale(0.5) rotate(-180deg);
+    transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.scene[data-weather="sunny"] .sun-container {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}
+
+.sun-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle, #fff7c0 0%, #ffd700 50%, #ffb347 100%);
+    border-radius: 50%;
+    box-shadow:
+        0 0 60px rgba(255, 215, 0, 0.6),
+        0 0 100px rgba(255, 179, 71, 0.4);
+}
+
+.sun-ray {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 40px;
+    background: linear-gradient(to top, rgba(255, 215, 0, 0.8), transparent);
+    border-radius: 2px;
+    transform-origin: center 70px;
+    animation: sunPulse 3s ease-in-out infinite;
+}
+
+.sun-ray:nth-child(1) { transform: rotate(0deg) translateY(-70px); animation-delay: 0s; }
+.sun-ray:nth-child(2) { transform: rotate(45deg) translateY(-70px); animation-delay: 0.2s; }
+.sun-ray:nth-child(3) { transform: rotate(90deg) translateY(-70px); animation-delay: 0.4s; }
+.sun-ray:nth-child(4) { transform: rotate(135deg) translateY(-70px); animation-delay: 0.6s; }
+.sun-ray:nth-child(5) { transform: rotate(180deg) translateY(-70px); animation-delay: 0.8s; }
+.sun-ray:nth-child(6) { transform: rotate(225deg) translateY(-70px); animation-delay: 1s; }
+.sun-ray:nth-child(7) { transform: rotate(270deg) translateY(-70px); animation-delay: 1.2s; }
+.sun-ray:nth-child(8) { transform: rotate(315deg) translateY(-70px); animation-delay: 1.4s; }
+
+@keyframes sunPulse {
+    0%, 100% { opacity: 0.6; height: 40px; }
+    50% { opacity: 1; height: 55px; }
+}
+
+.scene[data-weather="sunny"] .sun-container {
+    animation: sunRotate 60s linear infinite;
+}
+
+@keyframes sunRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* --- Rain Effects --- */
+.rain-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity var(--transition-medium);
+}
+
+.scene[data-weather="rainy"] .rain-container {
+    opacity: 1;
+}
+
+.raindrop {
+    position: absolute;
+    top: -20px;
+    left: var(--x);
+    width: 3px;
+    height: 20px;
+    background: linear-gradient(to bottom, transparent, rgba(91, 139, 180, 0.7));
+    border-radius: 0 0 3px 3px;
+    animation: rainFall 1s linear infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes rainFall {
+    0% {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+
+/* --- Cloud Effects --- */
+.clouds-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity var(--transition-slow);
+}
+
+.scene[data-weather="cloudy"] .clouds-container,
+.scene[data-weather="rainy"] .clouds-container,
+.scene[data-weather="stormy"] .clouds-container,
+.scene[data-weather="snowy"] .clouds-container {
+    opacity: 1;
+}
+
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 100px;
+    filter: blur(2px);
+}
+
+.cloud::before,
+.cloud::after {
+    content: '';
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.cloud-1 {
+    top: 10%;
+    left: -20%;
+    width: 200px;
+    height: 60px;
+    animation: cloudDrift 25s linear infinite;
+}
+
+.cloud-1::before {
+    width: 80px;
+    height: 80px;
+    top: -40px;
+    left: 30px;
+}
+
+.cloud-1::after {
+    width: 60px;
+    height: 60px;
+    top: -30px;
+    left: 90px;
+}
+
+.cloud-2 {
+    top: 20%;
+    left: -30%;
+    width: 150px;
+    height: 45px;
+    animation: cloudDrift 30s linear infinite;
+    animation-delay: -10s;
+}
+
+.cloud-2::before {
+    width: 60px;
+    height: 60px;
+    top: -30px;
+    left: 25px;
+}
+
+.cloud-2::after {
+    width: 45px;
+    height: 45px;
+    top: -22px;
+    left: 70px;
+}
+
+.cloud-3 {
+    top: 5%;
+    left: -25%;
+    width: 180px;
+    height: 55px;
+    animation: cloudDrift 35s linear infinite;
+    animation-delay: -20s;
+}
+
+.cloud-3::before {
+    width: 70px;
+    height: 70px;
+    top: -35px;
+    left: 35px;
+}
+
+.cloud-3::after {
+    width: 55px;
+    height: 55px;
+    top: -28px;
+    left: 95px;
+}
+
+@keyframes cloudDrift {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(100vw + 300px)); }
+}
+
+/* Storm clouds are darker */
+.scene[data-weather="stormy"] .cloud {
+    background: rgba(100, 100, 130, 0.8);
+}
+
+/* --- Lightning Effects --- */
+.lightning-container {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.scene[data-weather="stormy"] .lightning-container {
+    animation: lightningFlash 4s ease-in-out infinite;
+}
+
+.lightning-bolt {
+    width: 50px;
+    height: 100px;
+    color: #fff;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.8))
+            drop-shadow(0 0 40px rgba(157, 141, 241, 0.6));
+}
+
+@keyframes lightningFlash {
+    0%, 100% { opacity: 0; }
+    1% { opacity: 1; }
+    2% { opacity: 0; }
+    3% { opacity: 0.8; }
+    4% { opacity: 0; }
+    50% { opacity: 0; }
+    51% { opacity: 1; }
+    52% { opacity: 0; }
+}
+
+/* Screen flash effect */
+.scene[data-weather="stormy"]::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    animation: screenFlash 4s ease-in-out infinite;
+}
+
+@keyframes screenFlash {
+    0%, 100% { opacity: 0; }
+    1% { opacity: 0.3; }
+    2% { opacity: 0; }
+    3% { opacity: 0.2; }
+    4% { opacity: 0; }
+    50% { opacity: 0; }
+    51% { opacity: 0.3; }
+    52% { opacity: 0; }
+}
+
+/* --- Snow Effects --- */
+.snow-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity var(--transition-medium);
+}
+
+.scene[data-weather="snowy"] .snow-container {
+    opacity: 1;
+}
+
+.snowflake {
+    position: absolute;
+    top: -20px;
+    left: var(--x);
+    width: calc(10px * var(--size));
+    height: calc(10px * var(--size));
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    animation: snowFall 5s linear infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes snowFall {
+    0% {
+        transform: translateY(-20px) rotate(0deg) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg) translateX(30px);
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   WEATHER CARD
+   ======================================== */
+
+.card {
+    position: relative;
+    z-index: 10;
+    width: 320px;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.1),
+        0 2px 8px rgba(0, 0, 0, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    overflow: hidden;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.15),
+        0 4px 12px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.card-inner {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Temperature */
+.temperature {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 4rem;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1;
+    display: flex;
+    align-items: flex-start;
+    transition: color var(--transition-medium);
+}
+
+.temp-unit {
+    font-size: 2rem;
+    margin-top: 0.5rem;
+}
+
+/* Weather label */
+.weather-label {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--accent);
+    text-transform: capitalize;
+    opacity: 0.9;
+    transition: color var(--transition-medium);
+}
+
+/* ========================================
+   THE SPIRIT CHARACTER
+   ======================================== */
+
+.spirit-container {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin: 1rem 0;
+}
+
+.spirit {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    animation: spiritFloat 4s ease-in-out infinite;
+}
+
+@keyframes spiritFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.spirit-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 140px;
+    height: 120px;
+    background: radial-gradient(ellipse, var(--glow) 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0.6;
+    filter: blur(15px);
+    transition: background var(--transition-medium);
+    animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+    0%, 100% { opacity: 0.4; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+.spirit-body {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120px;
+    height: 100px;
+    background: linear-gradient(180deg, var(--spirit-color) 0%, rgba(255,255,255,0.9) 100%);
+    border-radius: 60px 60px 50px 50px / 50px 50px 50px 50px;
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.1),
+        inset 0 -10px 30px rgba(0, 0, 0, 0.05),
+        inset 0 10px 20px rgba(255, 255, 255, 0.8);
+    transition: background var(--transition-medium), transform var(--transition-fast);
+}
+
+/* Blush marks */
+.blush {
+    position: absolute;
+    width: 20px;
+    height: 12px;
+    background: rgba(255, 150, 150, 0);
+    border-radius: 50%;
+    top: 55%;
+    opacity: 0;
+    transition: opacity var(--transition-medium), background var(--transition-medium);
+}
+
+.blush-left { left: 10px; }
+.blush-right { right: 10px; }
+
+.scene[data-weather="snowy"] .blush,
+.scene[data-weather="sunny"] .blush {
+    opacity: 1;
+    background: rgba(255, 150, 150, 0.5);
+}
+
+/* Eyes */
+.eyes {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 25px;
+}
+
+.eye {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    background: #2d2d2d;
+    border-radius: 50%;
+    transition: all var(--transition-medium);
+    overflow: hidden;
+}
+
+.pupil {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 10px;
+    height: 10px;
+    background: #000;
+    border-radius: 50%;
+    transition: all var(--transition-fast);
+}
+
+.eye-shine {
+    position: absolute;
+    top: 25%;
+    left: 25%;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    transition: all var(--transition-fast);
+}
+
+/* Tears */
+.tear {
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 12px;
+    background: linear-gradient(to bottom, rgba(91, 139, 180, 0.8), rgba(91, 139, 180, 0.4));
+    border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+    opacity: 0;
+    transition: opacity var(--transition-medium);
+}
+
+.scene[data-weather="rainy"] .tear {
+    opacity: 1;
+    animation: tearDrop 1.5s ease-in-out infinite;
+}
+
+.eye-left .tear { animation-delay: 0s; }
+.eye-right .tear { animation-delay: 0.5s; }
+
+@keyframes tearDrop {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    80% { opacity: 1; }
+    100% {
+        transform: translateX(-50%) translateY(20px);
+        opacity: 0;
+    }
+}
+
+/* Mouth */
+.mouth {
+    position: absolute;
+    bottom: 25%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 15px;
+    transition: all var(--transition-medium);
+}
+
+.mouth-inner {
+    width: 100%;
+    height: 100%;
+    background: #e85a5a;
+    border-radius: 0 0 30px 30px;
+    transition: all var(--transition-medium);
+    position: relative;
+    overflow: hidden;
+}
+
+.mouth-inner::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 15px;
+    height: 8px;
+    background: #ff8a8a;
+    border-radius: 50% 50% 0 0;
+}
+
+/* ========================================
+   WEATHER-SPECIFIC EXPRESSIONS
+   ======================================== */
+
+/* SUNNY - Happy squinty eyes, big smile */
+.scene[data-weather="sunny"] .eye {
+    height: 8px;
+    border-radius: 8px 8px 0 0;
+    background: #2d2d2d;
+}
+
+.scene[data-weather="sunny"] .pupil,
+.scene[data-weather="sunny"] .eye-shine {
+    opacity: 0;
+}
+
+.scene[data-weather="sunny"] .mouth {
+    width: 40px;
+    height: 20px;
+}
+
+.scene[data-weather="sunny"] .mouth-inner {
+    border-radius: 0 0 40px 40px;
+}
+
+/* CLOUDY - Sleepy half-closed eyes, neutral mouth */
+.scene[data-weather="cloudy"] .eye {
+    height: 12px;
+}
+
+.scene[data-weather="cloudy"] .pupil {
+    top: 60%;
+}
+
+.scene[data-weather="cloudy"] .mouth {
+    width: 20px;
+    height: 8px;
+}
+
+.scene[data-weather="cloudy"] .mouth-inner {
+    background: #c9a3a3;
+    border-radius: 20px;
+}
+
+.scene[data-weather="cloudy"] .spirit {
+    animation: spiritFloat 5s ease-in-out infinite;
+}
+
+/* RAINY - Sad droopy eyes, frown */
+.scene[data-weather="rainy"] .eye {
+    transform: rotate(-10deg);
+}
+
+.scene[data-weather="rainy"] .eye-right {
+    transform: rotate(10deg);
+}
+
+.scene[data-weather="rainy"] .pupil {
+    top: 60%;
+}
+
+.scene[data-weather="rainy"] .mouth {
+    width: 25px;
+    height: 12px;
+}
+
+.scene[data-weather="rainy"] .mouth-inner {
+    border-radius: 30px 30px 0 0;
+    background: #c9a3a3;
+}
+
+.scene[data-weather="rainy"] .mouth-inner::after {
+    display: none;
+}
+
+.scene[data-weather="rainy"] .spirit {
+    animation: spiritSad 3s ease-in-out infinite;
+}
+
+@keyframes spiritSad {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-5px) rotate(2deg); }
+}
+
+/* STORMY - Wide excited/scared eyes, zigzag mouth */
+.scene[data-weather="stormy"] .eye {
+    width: 28px;
+    height: 28px;
+    background: #fff;
+    border: 3px solid #2d2d2d;
+}
+
+.scene[data-weather="stormy"] .pupil {
+    width: 14px;
+    height: 14px;
+    animation: stormyLook 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes stormyLook {
+    0% { transform: translate(-70%, -50%); }
+    100% { transform: translate(-30%, -50%); }
+}
+
+.scene[data-weather="stormy"] .eye-shine {
+    width: 6px;
+    height: 6px;
+}
+
+.scene[data-weather="stormy"] .mouth {
+    width: 35px;
+    height: 12px;
+}
+
+.scene[data-weather="stormy"] .mouth-inner {
+    background: transparent;
+    border-radius: 0;
+    clip-path: polygon(0% 50%, 20% 0%, 40% 100%, 60% 0%, 80% 100%, 100% 50%);
+    background: #2d2d2d;
+}
+
+.scene[data-weather="stormy"] .mouth-inner::after {
+    display: none;
+}
+
+.scene[data-weather="stormy"] .spirit {
+    animation: spiritShake 0.3s ease-in-out infinite;
+}
+
+@keyframes spiritShake {
+    0%, 100% { transform: translateX(-2px) rotate(-1deg); }
+    50% { transform: translateX(2px) rotate(1deg); }
+}
+
+.scene[data-weather="stormy"] .spirit-body {
+    background: linear-gradient(180deg, #d4d0eb 0%, #b8b4d4 100%);
+}
+
+/* SNOWY - Cozy closed eyes, warm smile */
+.scene[data-weather="snowy"] .eye {
+    height: 4px;
+    border-radius: 0 0 12px 12px;
+    background: #2d2d2d;
+}
+
+.scene[data-weather="snowy"] .pupil,
+.scene[data-weather="snowy"] .eye-shine {
+    opacity: 0;
+}
+
+.scene[data-weather="snowy"] .mouth {
+    width: 25px;
+    height: 12px;
+}
+
+.scene[data-weather="snowy"] .mouth-inner {
+    border-radius: 0 0 25px 25px;
+    background: #e89090;
+}
+
+.scene[data-weather="snowy"] .spirit {
+    animation: spiritCozy 4s ease-in-out infinite;
+}
+
+@keyframes spiritCozy {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-8px) scale(1.02); }
+}
+
+/* ========================================
+   WEATHER INFO
+   ======================================== */
+
+.weather-info {
+    display: flex;
+    gap: 2rem;
+    margin-top: 0.5rem;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: rgba(0, 0, 0, 0.6);
+}
+
+.info-icon {
+    font-size: 1rem;
+}
+
+.info-value {
+    font-weight: 600;
+}
+
+/* ========================================
+   CONTROL BUTTONS
+   ======================================== */
+
+.controls {
+    display: flex;
+    gap: 0.75rem;
+    z-index: 10;
+}
+
+.weather-btn {
+    width: 52px;
+    height: 52px;
+    border: none;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.weather-btn svg {
+    width: 24px;
+    height: 24px;
+    color: rgba(0, 0, 0, 0.5);
+    transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.weather-btn:hover {
+    background: rgba(255, 255, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.weather-btn:hover svg {
+    color: rgba(0, 0, 0, 0.7);
+    transform: scale(1.1);
+}
+
+.weather-btn.active {
+    background: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.weather-btn.active svg {
+    color: var(--accent);
+}
+
+/* ========================================
+   STATE-SPECIFIC THEME VARIABLES
+   ======================================== */
+
+.scene[data-weather="sunny"] {
+    --bg-1: var(--sunny-bg-1);
+    --bg-2: var(--sunny-bg-2);
+    --accent: var(--sunny-accent);
+    --glow: var(--sunny-glow);
+    --spirit-color: var(--sunny-spirit);
+}
+
+.scene[data-weather="cloudy"] {
+    --bg-1: var(--cloudy-bg-1);
+    --bg-2: var(--cloudy-bg-2);
+    --accent: var(--cloudy-accent);
+    --glow: var(--cloudy-glow);
+    --spirit-color: var(--cloudy-spirit);
+}
+
+.scene[data-weather="rainy"] {
+    --bg-1: var(--rainy-bg-1);
+    --bg-2: var(--rainy-bg-2);
+    --accent: var(--rainy-accent);
+    --glow: var(--rainy-glow);
+    --spirit-color: var(--rainy-spirit);
+}
+
+.scene[data-weather="stormy"] {
+    --bg-1: var(--stormy-bg-1);
+    --bg-2: var(--stormy-bg-2);
+    --accent: var(--stormy-accent);
+    --glow: var(--stormy-glow);
+    --spirit-color: var(--stormy-spirit);
+}
+
+.scene[data-weather="snowy"] {
+    --bg-1: var(--snowy-bg-1);
+    --bg-2: var(--snowy-bg-2);
+    --accent: var(--snowy-accent);
+    --glow: var(--snowy-glow);
+    --spirit-color: var(--snowy-spirit);
+}
+
+/* Stormy text should be light */
+.scene[data-weather="stormy"] .temperature,
+.scene[data-weather="stormy"] .weather-label {
+    color: var(--stormy-glow);
+}
+
+.scene[data-weather="stormy"] .info-item {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 400px) {
+    .card {
+        width: 280px;
+    }
+
+    .controls {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .weather-btn {
+        width: 46px;
+        height: 46px;
+    }
+}
